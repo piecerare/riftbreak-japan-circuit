@@ -1,0 +1,1962 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Riftbreak — Japan Circuit</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#101a28;color:#eef5ff;font-family:Inter,Segoe UI,Arial,sans-serif}button{font:inherit;color:inherit;cursor:pointer}#world{position:absolute;inset:0;width:100%;height:100%;display:block}#vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 43%,transparent 43%,#07132355 100%)}#hud{position:absolute;inset:0;pointer-events:none;text-shadow:0 1px 6px #081322} .glass{background:linear-gradient(135deg,#102336d9,#101d2ab8);border:1px solid #b9d8ec35;box-shadow:0 6px 24px #07111d45;backdrop-filter:blur(12px)}.eyebrow{font-size:10px;font-weight:700;letter-spacing:2.4px;color:#8edcff;text-transform:uppercase}.top{position:absolute;top:22px;left:24px;display:flex;align-items:center;gap:14px}.mark{width:37px;height:37px;display:grid;place-items:center;border:1px solid #7ed8ff99;transform:rotate(45deg);background:#102b40ad}.mark span{transform:rotate(-45deg);font-size:21px;color:#8de5ff;font-weight:900}.brand{font-weight:900;letter-spacing:3px;font-size:20px;line-height:1}.sub{font-size:10px;color:#a7c4d8;letter-spacing:2px;margin-top:5px}.location{position:absolute;top:21px;right:24px;border-radius:12px;padding:12px 16px;width:188px}.location strong{display:block;font-size:19px;margin:4px 0 2px}.location small{color:#b6cbd9;font-size:11px}.mapwrap{position:absolute;top:112px;right:24px;width:140px;height:140px;border-radius:50%;overflow:hidden;border:2px solid #9bdfff8a;background:#122b3aab;box-shadow:0 0 0 5px #11223555}.mapwrap canvas{width:100%;height:100%}.compass{position:absolute;top:23px;left:50%;transform:translateX(-50%);text-align:center;min-width:200px}.compass .ticks{font-family:Consolas,monospace;color:#d6ecfc;font-size:13px;letter-spacing:5px}.compass b{display:block;color:#8edcff;font-size:11px;margin-top:4px}.cross{position:absolute;left:50%;top:50%;width:30px;height:30px;transform:translate(-50%,-50%)}.cross:before,.cross:after{content:"";position:absolute;background:#effaff;box-shadow:0 0 5px #061728}.cross:before{width:2px;height:24px;left:14px;top:3px}.cross:after{height:2px;width:24px;top:14px;left:3px}.cross i{position:absolute;inset:10px;border-radius:50%;border:1px solid #143b50;background:#dffbff;z-index:1}.status{position:absolute;bottom:24px;left:24px;border-radius:12px;padding:15px 18px;min-width:180px}.status strong{font-size:25px;font-variant-numeric:tabular-nums;display:block;margin:3px 0}.status small{color:#a9c5d7;font-size:11px}.tools{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);display:flex;gap:6px}.slot{width:74px;height:66px;border-radius:10px;border:1px solid #b4d6ed3b;background:#102235c9;text-align:center;padding:5px 3px;color:#c0d4df;font-size:10px}.slot.active{border-color:#85dfff;background:#174563e3;box-shadow:0 0 16px #4ac9ff42;color:white}.slot svg{width:43px;height:27px;display:block;margin:1px auto 3px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}.slot kbd{font-size:9px;color:#8edcff;margin-right:3px}.help{position:absolute;right:24px;bottom:25px;text-align:right;font-size:11px;line-height:1.8;color:#d4e6f0}.notice{position:absolute;top:24%;left:50%;transform:translateX(-50%);padding:9px 16px;border-radius:8px;font-size:13px;color:#d7f4ff;opacity:0;transition:opacity .18s}.hit{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(ellipse,transparent 42%,#ffb75a36 100%)}.overlay{position:absolute;inset:0;display:flex;align-items:center;background:linear-gradient(90deg,#071522e8 0%,#0a192acc 30%,#0a192a30 66%,#0a192a08 100%);z-index:4}.overlay[hidden]{display:none}.panel{margin-left:clamp(24px,6vw,100px);width:min(500px,calc(100vw - 48px));padding:30px 0}.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid #8ee0ff66;color:#9be7ff;background:#15446166;border-radius:30px;padding:7px 12px;font-size:10px;letter-spacing:2px;font-weight:700}.dot{width:7px;height:7px;border-radius:50%;background:#83f0d0;box-shadow:0 0 9px #83f0d0}.title{font-size:clamp(47px,7.4vw,108px);font-weight:950;letter-spacing:-.075em;line-height:.9;margin:20px 0 8px;text-shadow:0 4px 28px #07132299}.title em{font-style:normal;color:#8ddfff}.tag{font-size:13px;letter-spacing:4px;color:#b1d0e2;font-weight:700}.desc{font-size:15px;line-height:1.55;color:#c4d6e2;max-width:420px;margin:22px 0}.section{margin:20px 0 10px}.cities{display:grid;grid-template-columns:1fr 1fr;gap:8px}.city{border:1px solid #9fc8df38;background:#102437bd;text-align:left;padding:11px 13px;border-radius:10px;min-height:59px}.city strong{display:block;font-size:15px}.city small{font-size:11px;color:#a8c3d6}.city.selected,.city:hover{border-color:#7bdcff;background:#174661e6}.launch{margin-top:18px;border:0;background:linear-gradient(110deg,#9deaff,#59c9f6);color:#092335;font-weight:800;letter-spacing:1px;border-radius:10px;padding:14px 23px;min-width:190px;box-shadow:0 5px 26px #43b7ef44}.foot{font-size:11px;color:#a7c3d7;margin-top:14px;line-height:1.5}.dialog{position:absolute;inset:0;z-index:5;display:grid;place-items:center;background:#071321a6;backdrop-filter:blur(8px)}.dialog[hidden]{display:none}.dialog .box{width:min(450px,calc(100vw - 32px));padding:24px;border-radius:16px}.box h2{margin:6px 0 14px;font-size:26px}.close{float:right;background:transparent;border:1px solid #8db8cc66;border-radius:8px;padding:6px 10px}.weaponview{position:absolute;bottom:-8px;right:3%;width:min(29vw,420px);pointer-events:none;filter:drop-shadow(0 8px 12px #06111cc9);transform-origin:80% 90%}.weaponview svg{width:100%;display:block}.recoil{animation:kick .13s ease-out}@keyframes kick{0%{transform:translate(8px,10px) rotate(3deg)}40%{transform:translate(2px,-7px) rotate(-2deg)}100%{transform:none}}.hintbar{position:absolute;left:50%;bottom:110px;transform:translateX(-50%);font-size:11px;color:#d2e5f2;white-space:nowrap;letter-spacing:.3px}.hidden{display:none!important}#error{position:absolute;z-index:10;inset:0;background:#142335;display:grid;place-items:center;padding:25px}#error[hidden]{display:none}
+@media(max-width:800px){.help,.compass,.weaponview,.hintbar{display:none}.status{bottom:100px;left:12px;padding:8px 12px;min-width:120px}.top{left:14px;top:15px}.location{right:12px;top:12px;width:135px;padding:8px}.mapwrap{right:12px;top:90px;width:95px;height:95px}.tools{bottom:12px}.slot{width:61px;height:57px}.panel{margin-left:24px}.overlay{background:#081725ac}}
+body:has(#start:not([hidden])) #hud{display:none}
+.dialog .box{max-height:92vh;overflow:auto}.cityscroll{max-height:260px;overflow:auto;padding-right:4px}.field{width:100%;padding:10px 12px;border:1px solid #9fc8df55;border-radius:8px;background:#102437;color:#eef5ff;font:inherit;margin:0 0 9px}.custom{border-top:1px solid #a6d1e333;padding-top:12px;margin-top:12px}.customrow{display:flex;gap:7px}.customrow select{width:95px}.customrow input{min-width:0;flex:1}.custom button{width:100%;padding:9px;min-height:0}.custom .eyebrow{margin-bottom:8px}
+.quick{position:absolute;top:70px;left:24px;display:flex;gap:6px;pointer-events:auto}.quick button{border:1px solid #a6d1e355;background:#102437d9;border-radius:7px;padding:7px 10px;font-size:11px;color:#d8ecf8}.tools{pointer-events:auto}.slot{cursor:pointer}.weaponview .altdevice{display:none}.weaponview[data-tool="1"] #viewDefault,.weaponview[data-tool="3"] #viewDefault,.weaponview[data-tool="4"] #viewDefault{display:none}.weaponview[data-tool="1"] #viewRpg,.weaponview[data-tool="3"] #viewMissile,.weaponview[data-tool="4"] #viewNova{display:block}
+#notice{max-width:min(620px,90vw);text-align:center;line-height:1.45}.talkhint{position:absolute;left:50%;top:57%;transform:translateX(-50%);padding:6px 10px;border-radius:7px;font-size:12px;color:#dff5ff}.location strong{font-size:clamp(13px,1.5vw,19px);overflow-wrap:anywhere}
+.mousemode{position:absolute;left:24px;top:112px;font-size:11px;color:#d5edfa;background:#102437b8;border:1px solid #a6d1e344;border-radius:7px;padding:5px 9px}
+.quick{flex-wrap:wrap;max-width:240px}.worldbox{width:min(590px,94vw)!important}.worldmap{display:block;width:100%;max-height:57vh;object-fit:contain;border-radius:10px;cursor:crosshair;background:#152c3b}.mapactions{display:flex;gap:8px;margin-top:10px}.mapactions button{flex:1;min-height:36px}.mission{position:absolute;left:24px;top:150px;padding:10px 14px;max-width:240px;border-radius:10px}.mission strong{display:block;font-size:14px;margin:4px 0}.mission small{color:#bbd3e2}.roundButtons{display:flex;gap:9px;align-items:center}.secondary{margin-top:18px;background:#163349;border:1px solid #83bad077;border-radius:10px;padding:13px 17px}.credit a{color:#94dfff}
+.worldmap{width:min(100%,57vh);height:auto;margin:auto}.tools{gap:4px}.slot{width:59px;font-size:9px}.mission[hidden],.dialog[hidden]{display:none}.roundButtons .launch,.roundButtons .secondary{min-width:0}.roundButtons .secondary{margin-top:18px}
+@media(max-width:800px){.slot{width:49px;height:50px}.slot svg{width:29px;height:20px}.mission{left:12px;top:126px;max-width:160px;padding:6px 8px}.mousemode{top:112px}}
+@media(max-width:520px){.quick{max-width:190px}.mousemode{top:96px}.mission{top:125px}.tools{gap:2px}.slot{width:12.5%;font-size:8px;padding:2px 0}.slot kbd{display:none}}
+@media(max-width:800px){.mousemode{left:14px;top:91px}}@media(max-width:520px){.mousemode{left:10px;top:78px;font-size:9px;padding:4px 6px}}
+@media(max-width:800px){.quick{left:14px;top:58px}.quick button{padding:5px 8px}}
+@media(max-width:520px){
+ .top{left:10px;top:12px;gap:7px}.mark{width:25px;height:25px}.mark span{font-size:15px}
+ .brand{font-size:13px;letter-spacing:1.4px}.sub{font-size:8px;letter-spacing:1px;margin-top:3px}
+ .location{right:8px;top:9px;width:105px;padding:7px 8px}.location .eyebrow{font-size:8px;letter-spacing:1px}
+ .location strong{font-size:14px;margin:2px 0}.location small{display:none}
+ .mapwrap{right:9px;top:65px;width:72px;height:72px}
+ .quick{left:10px;top:49px}.quick button{font-size:10px;padding:4px 6px}
+ .tools{width:calc(100% - 12px);gap:3px;justify-content:center;bottom:8px}
+ .slot{width:20%;max-width:61px;min-width:0;padding:3px 0;font-size:9px;height:51px}
+ .slot svg{width:32px;height:23px}.slot kbd{margin-right:1px}
+ .status{bottom:73px;left:10px;min-width:110px}.status .eyebrow{font-size:8px;letter-spacing:1px}
+ .status strong{font-size:19px}.status small{font-size:9px}
+ .overlay{align-items:flex-start;overflow:auto}.panel{margin:0 18px;width:calc(100% - 36px);padding:22px 0}
+ .title{font-size:clamp(42px,12vw,62px);margin:13px 0 5px}.desc{margin:14px 0;font-size:13px}
+ .city{padding:8px;min-height:47px}.city strong{font-size:13px}.city small{font-size:10px}
+ .section{margin:12px 0 7px}.launch{margin-top:12px;padding:11px 15px}.foot{margin-top:8px}
+}
+.worldbox{width:min(880px,96vw)!important;max-height:96vh!important;padding:18px!important}
+.worldbox h2{margin:3px 0 8px;font-size:22px}
+.worldmap{width:min(100%,76vh);height:auto;max-height:none;display:block;margin:auto;touch-action:none;cursor:crosshair;border:1px solid #7898ad66}
+.atlasControls,.atlasLegend{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:7px 0}
+.atlasControls button{border:1px solid #7094a9;background:#17374b;border-radius:7px;padding:6px 11px;font-size:12px}
+.atlasControls span{margin-left:auto;font:12px monospace;color:#a9cbdd}
+.atlasLegend{font-size:11px;color:#c5d8e5}
+.atlasLegend span:nth-child(1){color:#70e2ff}.atlasLegend span:nth-child(2){color:#ffd36d}
+.atlasLegend span:nth-child(3){color:#aab9c7}.atlasLegend span:nth-child(4){color:#80b98a}.atlasLegend span:nth-child(5){color:#fa89cf}
+body.photoMode #hud,body.photoMode #vignette{display:none}
+</style>
+</head>
+<body>
+<canvas id="world"></canvas><div id="vignette"></div><div id="flash" class="hit"></div>
+<div id="hud">
+<div class="top"><div class="mark"><span>R</span></div><div><div class="brand">RIFTBREAK</div><div class="sub">CITY SANDBOX</div></div></div>
+<div class="quick"><button id="quickMap">Cities · T</button><button id="quickWorldMap">Map · M</button><button id="quickMenu">Menu</button></div>
+<div class="mousemode" id="mouseMode">Mouse locked · Shift to free</div>
+<div class="mission glass" id="mission" hidden><div class="eyebrow">Circuit run</div><strong id="missionGoal"></strong><small id="missionStats"></small></div>
+<div class="compass"><div class="ticks" id="ticks">W · N · E</div><b id="bearing">N</b></div>
+<div class="location glass"><div class="eyebrow">Active zone</div><strong id="zone">Tokyo</strong><small id="country">Japan · Metropolitan district</small></div>
+<div class="mapwrap"><canvas id="mini" width="280" height="280"></canvas></div>
+<div class="cross"><i></i></div>
+<div id="device" class="weaponview">
+<svg id="viewDefault" viewBox="0 0 420 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs><linearGradient id="metal" x2=".8" y2="1"><stop stop-color="#698391"/><stop offset=".35" stop-color="#354c5c"/><stop offset=".7" stop-color="#182835"/><stop offset="1" stop-color="#0a1420"/></linearGradient><linearGradient id="edge" x2="1" y2="1"><stop stop-color="#9db5c3"/><stop offset="1" stop-color="#293d4d"/></linearGradient></defs>
+<path d="M128 72 L181 49 297 90 262 119Z" fill="url(#edge)" stroke="#101e2a" stroke-width="3"/>
+<path d="M128 72 L262 119 254 176 134 125 105 99Z" fill="url(#metal)" stroke="#0c1923" stroke-width="3"/>
+<path d="M262 119 L297 90 315 141 254 176Z" fill="#263a49" stroke="#0c1923" stroke-width="3"/>
+<path d="M137 80 L92 64 64 78 69 104 111 119 133 109Z" fill="url(#metal)" stroke="#10202c" stroke-width="3"/>
+<path d="M65 78 L40 71 25 81 27 94 69 104Z" fill="#253948" stroke="#0e1b25" stroke-width="3"/>
+<path d="M151 124 L168 162 227 190 235 170Z" fill="#182b38" stroke="#0a1620" stroke-width="3"/>
+<path d="M253 173 L301 145 390 180 420 235 420 260 324 260Z" fill="url(#metal)" stroke="#0e1a24" stroke-width="4"/>
+<path d="M301 145 L390 180 411 213 327 186 253 173Z" fill="url(#edge)"/>
+<path d="M144 88 L235 120 231 135 141 104Z" fill="#102733" stroke="#78dbff" stroke-width="2"/>
+<path d="M155 94 L220 117 M154 100 L216 122" stroke="#6ee1ff" stroke-width="2"/>
+<path d="M175 66 L193 59 246 78 231 86Z" fill="#233746" stroke="#9cb3bd" stroke-width="2"/>
+<path d="M190 66 L231 80" stroke="#8ce8ff" stroke-width="3"/>
+<path d="M278 130 L296 116 M282 139 L300 125 M286 148 L304 134" stroke="#0c1922" stroke-width="4"/>
+<circle cx="241" cy="143" r="5" fill="#69dfff"/><circle cx="241" cy="143" r="2" fill="#eaffff"/>
+<path d="M26 78l35 10 5 21-39-12z" fill="#152630" stroke="#748c99" stroke-width="2"/>
+<g fill="#080f19" stroke="#6998ad" stroke-width="1.5"><ellipse cx="34" cy="85" rx="4" ry="5"/><ellipse cx="45" cy="89" rx="4" ry="5"/><ellipse cx="55" cy="93" rx="4" ry="5"/><ellipse cx="38" cy="95" rx="4" ry="5"/><ellipse cx="49" cy="99" rx="4" ry="5"/><ellipse cx="59" cy="103" rx="4" ry="5"/></g>
+</svg>
+<svg class="altdevice" id="viewRpg" viewBox="0 0 420 260" aria-hidden="true">
+<path d="M53 75L93 55 250 91 292 130 266 169 104 119 49 101Z" fill="url(#metal)" stroke="#101d27" stroke-width="4"/>
+<path d="M53 75L93 55 250 91 226 109 84 76Z" fill="url(#edge)"/>
+<path d="M49 78L79 87 88 112 58 104 40 91Z" fill="#293a47" stroke="#0c1823" stroke-width="4"/>
+<path d="M44 82L62 89 68 101 50 96Z" fill="#9ad9ed"/>
+<path d="M105 73L124 63 188 79 173 90Z" fill="#203340" stroke="#a0b4bf" stroke-width="2"/>
+<path d="M119 91L218 116 209 133 114 109Z" fill="#18313e" stroke="#e3ad62" stroke-width="2"/>
+<path d="M125 98L202 119 M124 104L194 123" stroke="#ffbc70" stroke-width="2"/>
+<path d="M219 136L262 117 312 147 420 200 420 260 334 260 267 190Z" fill="url(#metal)" stroke="#101d27" stroke-width="4"/>
+<path d="M165 121L181 158 225 178 240 156 218 133Z" fill="#263946" stroke="#0c1923" stroke-width="3"/>
+<path d="M276 149L314 151 390 190 363 196Z" fill="url(#edge)"/>
+</svg>
+<svg class="altdevice" id="viewMissile" viewBox="0 0 420 260" aria-hidden="true">
+<path d="M65 68L106 53 246 91 282 118 259 163 119 124 62 100Z" fill="url(#metal)" stroke="#0e1b25" stroke-width="4"/>
+<path d="M65 68L106 53 246 91 217 105 87 75Z" fill="url(#edge)"/>
+<path d="M64 68L83 75 94 105 65 99 52 84Z" fill="#233847" stroke="#15232d" stroke-width="3"/>
+<path d="M111 70L141 58 195 72 171 85Z" fill="#122635" stroke="#6acdf5" stroke-width="3"/>
+<path d="M119 89L209 115 203 131 116 105Z" fill="#143041" stroke="#70dfff" stroke-width="2"/>
+<path d="M125 94L195 115 M123 100L188 119" stroke="#73dcff" stroke-width="2"/>
+<path d="M215 111L260 94 300 121 276 161 237 158Z" fill="url(#edge)" stroke="#122431" stroke-width="3"/>
+<path d="M257 155L295 136 420 205 420 260 323 260Z" fill="url(#metal)" stroke="#10202d" stroke-width="4"/>
+<path d="M154 119L177 153 221 172 239 150 204 135Z" fill="#273d4a" stroke="#0e1c27" stroke-width="3"/>
+</svg>
+<svg class="altdevice" id="viewNova" viewBox="0 0 420 260" aria-hidden="true">
+<path d="M54 80L112 51 214 75 254 110 236 151 147 140 67 110Z" fill="url(#metal)" stroke="#0b1c29" stroke-width="4"/>
+<path d="M54 80L112 51 214 75 195 91 99 72Z" fill="url(#edge)"/>
+<path d="M66 83L103 92 130 115 96 120 68 105Z" fill="#152e3f" stroke="#73e7ed" stroke-width="3"/>
+<path d="M119 79L150 74 185 86 192 111 164 120 137 103Z" fill="#225c70" stroke="#a2f7ff" stroke-width="3"/>
+<path d="M145 87L158 80 178 91 172 105 156 109 145 99Z" fill="#9af5ff"/>
+<path d="M225 130L270 108 309 151 420 207 420 260 326 260 254 185Z" fill="url(#metal)" stroke="#10202d" stroke-width="4"/>
+<path d="M270 108L309 151 380 184 326 173 238 147Z" fill="url(#edge)"/>
+<path d="M179 126L190 159 235 179 251 151 221 134Z" fill="#1b3343" stroke="#0c1923" stroke-width="3"/>
+</svg>
+</div>
+<div class="status glass"><div class="eyebrow">Demolition score</div><strong id="score">000000</strong><small id="blocks">0 blocks cleared</small></div>
+<div class="tools" id="tools"></div>
+<div class="hintbar">1–8 Select · T Cities · M Map · F Fly · R Reset</div>
+<div class="talkhint glass" id="talkHint" hidden> E · Greet</div>
+<div class="help">W A S D Move · Mouse Look<br>Click / hold Activate · Space Jump<br>Shift Sprint / tap Mouse · M Map · F1 Menu</div>
+<div class="notice glass" id="notice"></div>
+</div>
+<div class="overlay" id="start">
+<div class="panel"><div class="pill"><span class="dot"></span> WEBGL 3D SANDBOX</div>
+<div class="title">RIFT<em>BREAK</em></div><div class="tag">JAPAN CIRCUIT</div>
+<p class="desc">Explore Japan-inspired districts. Break structures to collect energy, then reach each glowing relay and press E to reconnect it. Finish all three before time runs out.</p>
+<div class="eyebrow section">Choose a starting zone</div><div class="cities" id="startCities"></div>
+<div class="roundButtons"><button class="launch" id="launch">START CIRCUIT →</button><button class="secondary" id="sandboxLaunch">Free roam</button></div>
+<div class="foot">Desktop keyboard and mouse recommended. Tap Shift for mouse lock, hold Shift to sprint. Esc opens the menu.</div>
+</div></div>
+<div class="dialog" id="mapDialog" hidden><div class="box glass"><button class="close" id="closeMap">Esc</button><div class="eyebrow">Japan transit network</div><h2>Teleport to city</h2><input class="field" id="citySearch" placeholder="Search city, town or prefecture…" aria-label="Search cities"><div class="cityscroll"><div class="cities" id="mapCities"></div></div><div class="custom"><div class="eyebrow">Create a town zone</div><div class="customrow"><input class="field" id="customTown" maxlength="40" placeholder="Japanese town name" aria-label="Town name"></div><button class="city" id="createTown">Visit custom town →</button></div><p class="foot">Municipality names use a 2024 snapshot. Districts are procedural interpretations.</p></div></div>
+<div class="dialog" id="worldDialog" hidden><div class="box glass worldbox"><button class="close" id="closeWorld">Esc</button><div class="eyebrow">District atlas</div><h2 id="mapTitle">Tokyo</h2><div class="atlasControls"><button id="mapZoomOut" aria-label="Zoom out">−</button><button id="mapZoomIn" aria-label="Zoom in">+</button><button id="mapCenter">Locate me</button><button id="mapFit">Full district</button><span id="mapScale"></span></div><canvas class="worldmap" id="worldMap" width="760" height="620" aria-label="Interactive district map"></canvas><div class="atlasLegend"><span>● You</span><span>● Relay</span><span>■ Buildings</span><span>■ Parks</span><span>● Waypoint</span></div><div class="mapactions"><button class="city" id="clearWaypoint">Clear marker</button><button class="city" id="goWaypoint">Travel to marker</button></div><p class="foot" id="mapInfo">Click to mark a street · Drag to pan · Scroll to zoom</p></div></div>
+<div class="dialog" id="finishDialog" hidden><div class="box glass"><div class="eyebrow">Circuit complete</div><h2>Power restored</h2><p id="finishStats"></p><button class="launch" id="playAgain">PLAY AGAIN →</button><button class="secondary" id="finishFree">Free roam</button></div></div>
+<div class="dialog" id="pause" hidden><div class="box glass"><div class="eyebrow">Sandbox paused</div><h2>Game menu</h2><button class="launch" id="resume">RESUME →</button><p><button class="city" id="openMap">Teleport</button> <button class="city" id="reset">Reset city</button></p><p class="foot">WASD / arrows move · Mouse look · Click or hold to fire<br>Tap Shift for mouse lock, hold Shift to sprint · Right-drag to look when free<br>1–8 select · T cities · M map · F fly · V rover · R reset<br>Space jump / fly up · C fly down · E connect relay / greet<br>F1 menu · F2 cities · F3 graphics · F4 fly · F6 rover<br>F7 slow motion (free roam) · F8 photo HUD · F9 day / dusk / night nearby pedestrians</p><p class="foot">Graphics quality <select id="quality"><option value="1">High</option><option value=".75">Balanced</option><option value=".55">Performance</option></select></p><p class="foot">Interface language <select id="uiLanguage"><option value="en">English</option><option value="local">Japanese</option></select></p><p class="foot credit">Municipality names from <a href="https://github.com/nobuf/list-of-cities-in-japan" target="_blank" rel="noopener">Nobu Funaki’s MIT-licensed list</a>. Districts are procedural interpretations.</p></div></div>
+<div id="error" hidden><div><h2>WebGL 2 is unavailable</h2><p>Open this file in a desktop browser with hardware acceleration enabled.</p></div></div>
+<script>
+/*
+Japanese municipality data: https://github.com/nobuf/list-of-cities-in-japan
+Source snapshot: cities_in_japan_2024.csv
+
+The MIT License (MIT)
+Copyright (c) 2017 Nobu Funaki
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+*/
+(() => {
+'use strict';
+const $=id=>document.getElementById(id);
+const canvas=$('world'), gl=canvas.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'});
+if(!gl){$('error').hidden=false;return;}
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const add=(a,b)=>a.map((v,i)=>v+b[i]), sub=(a,b)=>a.map((v,i)=>v-b[i]);
+const mul=(a,k)=>a.map(v=>v*k), dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0);
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const norm=a=>mul(a,1/(Math.hypot(...a)||1));
+function mm(a,b){let o=new Float32Array(16);for(let c=0;c<4;c++)for(let r=0;r<4;r++)for(let k=0;k<4;k++)o[c*4+r]+=a[k*4+r]*b[c*4+k];return o;}
+function view(eye,target,up=[0,1,0]){
+ const z=norm(sub(eye,target)),x=norm(cross(up,z)),y=cross(z,x);
+ return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-dot(x,eye),-dot(y,eye),-dot(z,eye),1]);
+}
+function persp(fov,aspect,n,f){let t=1/Math.tan(fov/2);return new Float32Array([t/aspect,0,0,0,0,t,0,0,0,0,(f+n)/(n-f),-1,0,0,2*f*n/(n-f),0]);}
+function ortho(l,r,b,t,n,f){return new Float32Array([2/(r-l),0,0,0,0,2/(t-b),0,0,0,0,-2/(f-n),0,-(r+l)/(r-l),-(t+b)/(t-b),-(f+n)/(f-n),1]);}
+function model(p,s,y=0,x=0,z=0){
+ const cy=Math.cos(y),sy=Math.sin(y),cx=Math.cos(x),sx=Math.sin(x),cz=Math.cos(z),sz=Math.sin(z);
+ return new Float32Array([
+ (cy*cz+sy*sx*sz)*s[0],cx*sz*s[0],(-sy*cz+cy*sx*sz)*s[0],0,
+ (-cy*sz+sy*sx*cz)*s[1],cx*cz*s[1],(sy*sz+cy*sx*cz)*s[1],0,
+ sy*cx*s[2],-sx*s[2],cy*cx*s[2],0,p[0],p[1],p[2],1]);
+}
+function color(h){if(Array.isArray(h))return h;let n=parseInt(h.replace('#',''),16);return [(n>>16&255)/255,(n>>8&255)/255,(n&255)/255];}
+function program(v,f){
+ const compile=(type,src)=>{let s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;};
+ let p=gl.createProgram();gl.attachShader(p,compile(gl.VERTEX_SHADER,v));gl.attachShader(p,compile(gl.FRAGMENT_SHADER,f));gl.linkProgram(p);
+ if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));return p;
+}
+const vs=`#version 300 es
+precision highp float;
+layout(location=0) in vec3 pos;
+layout(location=1) in vec3 normal;
+layout(location=2) in mat4 M;
+layout(location=6) in vec4 col;
+layout(location=7) in vec4 dat;
+layout(location=8) in vec2 uv;
+uniform mat4 VP, Light;
+out vec3 W,N;out vec4 C,D,S;out vec2 U;
+void main(){vec4 w=M*vec4(pos,1.);W=w.xyz;
+mat3 m=mat3(M);vec3 ss=vec3(dot(m[0],m[0]),dot(m[1],m[1]),dot(m[2],m[2]));
+N=normalize(m*(normal/max(ss,vec3(.00001))));C=col;D=dat;U=uv;S=Light*w;gl_Position=VP*w;}
+`;
+const fs=`#version 300 es
+precision highp float;
+in vec3 W,N;in vec4 C,D,S;in vec2 U;
+uniform vec3 Eye,Sun,Fog;uniform float Evening,Clock,Night;
+uniform sampler2D Shadow,Atlas;
+uniform vec4 Lights[4];
+out vec4 outColor;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+1.),f.x),f.y);}
+float shadow(vec3 n){
+ vec3 p=S.xyz/S.w*.5+.5;
+ if(p.z>1.||p.x<0.||p.x>1.||p.y<0.||p.y>1.)return 1.;
+ float bias=max(.00045,.0019*(1.-max(dot(n,Sun),0.)));
+ float a=0.;for(int x=-1;x<=1;x++)for(int y=-1;y<=1;y++){
+ float d=texture(Shadow,p.xy+vec2(float(x),float(y))/2048.).r;
+ a+=step(p.z-bias,d);
+ }return mix(.30,1.,a/9.);
+}
+void main(){
+ vec3 n=normalize(N),base=C.rgb;float kind=D.x,em=0.;
+ vec2 plane=abs(n.x)>.6?W.zy:W.xy;
+ if(kind>.5&&kind<1.5){
+   if(abs(n.y)<.6){
+    vec2 grid=plane/vec2(2.15,3.15);vec2 f=fract(grid);
+    float win=step(.18,f.x)*step(f.x,.83)*step(.23,f.y)*step(f.y,.79);
+    float pane=hash(floor(grid)+D.y*17.);
+    vec3 glass=mix(vec3(.10,.21,.28),vec3(.40,.61,.70),pane*.56+.18);
+    glass+=vec3(.10,.13,.14)*smoothstep(.24,.29,f.y+f.x*.14);
+    float curtain=step(.72,pane)*step(f.x,.38+fract(pane*13.)*.25);
+    float blinds=step(.78,fract(f.y*13.))*(1.-smoothstep(.04,.18,length(fwidth(grid))));
+    glass=mix(glass,vec3(.55,.50,.41)*(1.-blinds*.24),curtain*.48);
+    float frame=step(.20,f.x)*step(f.x,.81)*step(.25,f.y)*step(f.y,.77);
+    glass=mix(glass*.65,glass,frame);
+    glass=mix(glass,vec3(.60,.36,.18),step(.88,pane)*(.35+Evening*.55));
+    float detail=1.-smoothstep(.07,.30,length(fwidth(grid)));
+    float sash=(1.-smoothstep(.012,.025,abs(f.x-.50)))*detail;
+    glass*=1.-sash*.36;
+    base=mix(base*(.94+.08*noise(plane*3.)),glass,win);
+    em=win*step(.82,pane)*(.04+Evening*.55);
+    float ledge=step(.91,f.y);base*=1.-ledge*.19;
+   }else base*=.88+.12*noise(W.xz*2.);
+ }else if(kind>1.5&&kind<2.5){
+   if(abs(n.y)<.6){
+    vec2 g=plane/vec2(1.65,3.15),f=fract(g);
+    vec3 refl=reflect(normalize(W-Eye),n);
+    float fres=pow(1.-abs(dot(n,normalize(Eye-W))),3.);
+    float band=hash(floor(vec2(atan(refl.x,refl.z)*48.,D.y)));
+    float silhouette=step(refl.y,.025+band*.14);
+    vec3 env=mix(vec3(.47,.68,.78),vec3(.16,.25,.32),silhouette);
+    env+=noise(W.xz*.17+W.y*.03)*.035;
+    base=mix(base*.58,env,.48+fres*.30);
+    float pane=hash(floor(g)+D.y*9.);
+    base*=.84+pane*.22;
+    float mullion=1.-step(.045,f.x)*step(.045,1.-f.x)*step(.065,f.y)*step(.065,1.-f.y);
+    base=mix(base,vec3(.20,.27,.31),mullion*.88);
+    em=step(.94,pane)*(1.-mullion)*Evening*.65;
+   }
+ }else if(kind>2.5&&kind<3.5){
+   float detail=1.-smoothstep(.025,.18,length(fwidth(W.xz)));
+   float grain=(noise(W.xz*17.)-.5)*.18*detail;
+   float patches=noise(W.xz*.19)*.13+noise(W.xz*1.7)*.055;
+   base*=.84+patches+grain;
+   float damp=smoothstep(.61,.78,noise(W.xz*.075)*.65+noise(W.xz*.31)*.35);
+   float grazing=pow(1.-abs(dot(n,normalize(Eye-W))),4.);
+   base=mix(base,base*.75+Fog*.17,damp*(.18+grazing*.38));
+ }else if(kind>3.5&&kind<4.5){
+   base*=.69+.25*noise(W.xz*4.+W.y*2.)+.15*noise(W.xy*11.+W.z*3.);
+ }else if(kind>4.5&&kind<5.5){
+   vec2 tile=vec2(mod(D.w,4.),3.-floor(D.w/4.));
+   vec2 u=(tile+clamp(U,vec2(.015),vec2(.985)))/4.;
+   vec3 signcol=texture(Atlas,u).rgb;base=signcol;em=.20+Evening*.75;
+ }else if(kind>5.5&&kind<6.5){
+   vec2 g=fract(W.xz*1.4);float seam=step(.95,g.x)+step(.95,g.y);
+   base*=.92+.08*noise(W.xz*5.)-.13*min(seam,1.);
+ }else if(kind>11.5){
+   float wave=noise(W.xz*vec2(.7,2.7)+vec2(Clock*.25,Clock*.15));
+   float ripple=noise(W.xz*vec2(2.1,5.5)-vec2(Clock*.17,0.));
+   float glint=pow(max(0.,dot(reflect(-Sun,normalize(vec3((wave-.5)*.25,1.,(ripple-.5)*.20))),normalize(Eye-W))),48.);
+   base=mix(vec3(.12,.37,.43),vec3(.32,.56,.60),wave*.65+ripple*.35)+vec3(.85,.68,.37)*glint;
+ }else if(kind>10.5){
+   float along=abs(n.x)>abs(n.z)?W.z:W.x;
+   float ribs=pow(.5+.5*cos(along*19.),8.);
+   base*=.88+.13*ribs+.07*noise(W.xz*5.);
+ }else if(kind>9.5){
+   vec2 q=abs(n.y)>.6?W.xz:plane;
+   vec2 g=fract(q*vec2(1.35,2.1));
+   float joint=1.-step(.035,g.x)*step(.035,g.y);
+   base*=.91+.13*noise(q*4.)-.10*joint;
+ }else if(kind>8.5){em=1.1;}
+ float direct=max(dot(n,Sun),0.);
+ float sh=shadow(n);
+ vec3 ambient=mix(vec3(.30,.36,.43),vec3(.55,.64,.70),n.y*.5+.5);
+ vec3 sunlight=mix(vec3(1.02,.90,.73),vec3(.85,.78,.89),Evening);
+ ambient*=mix(1.,.31,Night);sunlight*=mix(1.,.16,Night);
+ vec3 lit=base*(ambient+sunlight*direct*sh)+base*em;
+ if(Night>.01&&(kind>2.5&&kind<3.5||kind>5.5&&kind<6.5)){
+ vec2 local=mod(W.xz+24.,48.)-24.;
+ float pool=min(length(local-vec2(7.,11.)),length(local+vec2(7.,11.)));
+ lit+=base*vec3(1.,.68,.35)*Night*max(0.,1.-pool/7.)*.50;
+ }
+ vec3 V=normalize(Eye-W),H=normalize(V+Sun);
+ float rough=(kind>1.5&&kind<2.5)?.25:.68;
+ float spec=pow(max(dot(n,H),0.),mix(12.,100.,1.-rough));
+ lit+=sunlight*spec*sh*(.025+(1.-rough)*.17);
+ for(int i=0;i<4;i++){float d=length(W-Lights[i].xyz);lit+=base*vec3(1.,.40,.09)*Lights[i].w*max(0.,1.-d/13.)*1.2;}
+ float dist=length(Eye-W);float fog=1.-exp(-dist*dist*.000014);
+ lit=mix(lit,Fog,clamp(fog,0.,.93));
+ outColor=vec4(pow(max(lit,vec3(0.)),vec3(.90)),1.);
+}
+`;
+let scene,depth,sky;
+try{
+ scene=program(vs,fs);
+ depth=program(`#version 300 es
+ layout(location=0) in vec3 pos;layout(location=2) in mat4 M;uniform mat4 VP;
+ void main(){gl_Position=VP*M*vec4(pos,1.);}`,
+ `#version 300 es
+ precision highp float;void main(){}`);
+ sky=program(`#version 300 es
+ out vec2 q;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);q=p*2.-1.;gl_Position=vec4(q,1.,1.);}`,
+ `#version 300 es
+ precision highp float;in vec2 q;out vec4 O;
+ uniform vec3 Dir,Right,Up,Sun,Fog;uniform float Aspect,Spread,Time,Evening,Night;
+ float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+ float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+ float fb(vec2 p){return n(p)*.55+n(p*2.03)*.27+n(p*4.07)*.13+n(p*8.1)*.05;}
+ void main(){
+ vec3 r=normalize(Dir+Right*q.x*Aspect*Spread+Up*q.y*Spread);
+ float y=max(r.y,0.);vec3 zen=mix(vec3(.20,.48,.72),vec3(.25,.32,.53),Evening);
+ vec3 c=mix(Fog,zen,pow(y,.55));float sd=max(dot(r,Sun),0.);
+ c+=vec3(1.,.78,.44)*pow(sd,90.)*.45+vec3(1.,.88,.63)*smoothstep(.9990,.9997,sd);
+ if(r.y>.035){vec2 p=r.xz/max(r.y,.06)*2.1+vec2(Time*.008,0.);
+ float cloud=smoothstep(.52,.76,fb(p))*smoothstep(.035,.24,r.y);
+ c=mix(c,mix(vec3(.84,.89,.90),vec3(.78,.70,.73),Evening),cloud*.68);}
+ c=mix(c,c*vec3(.20,.25,.39),Night);
+ if(r.y>.10&&Night>.5){
+ vec2 st=vec2(atan(r.x,r.z),r.y)*550.;float star=step(.9975,h(floor(st)))*(1.-smoothstep(.08,.30,length(fract(st)-.5)));
+ c+=vec3(.65,.77,.94)*star*Night;
+ }
+ O=vec4(c,1.);
+ }`);
+}catch(e){$('error').hidden=false;$('error').firstElementChild.innerHTML='<h2>Graphics initialization failed</h2><p>Try another WebGL 2 browser.</p>';console.error(e);return;}
+const locs=new Map();
+function loc(p,n){let key=locs.get(p);if(!key){key={};locs.set(p,key);}if(!(n in key))key[n]=gl.getUniformLocation(p,n);return key[n];}
+const uni3=(p,n,v)=>gl.uniform3fv(loc(p,n),v), uni1=(p,n,v)=>gl.uniform1f(loc(p,n),v), mat=(p,n,v)=>gl.uniformMatrix4fv(loc(p,n),false,v);
+function mesh(vertices,indices){
+ let vao=gl.createVertexArray();gl.bindVertexArray(vao);
+ let vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(vertices),gl.STATIC_DRAW);
+ for(let [l,size,off] of [[0,3,0],[1,3,12],[8,2,24]]){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,size,gl.FLOAT,false,32,off);}
+ let ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(indices),gl.STATIC_DRAW);
+ let inst=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,inst);
+ for(let l=2;l<=7;l++){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,4,gl.FLOAT,false,96,(l-2)*16);gl.vertexAttribDivisor(l,1);}
+ return {vao,inst,count:indices.length,staticBuf:null,number:0};
+}
+function cube(){
+ let v=[],ix=[];
+ let faces=[
+ [[1,0,0],[0,0,-1],[0,1,0]],[[-1,0,0],[0,0,1],[0,1,0]],
+ [[0,1,0],[1,0,0],[0,0,-1]],[[0,-1,0],[1,0,0],[0,0,1]],
+ [[0,0,1],[1,0,0],[0,1,0]],[[0,0,-1],[-1,0,0],[0,1,0]]];
+ for(let [n,a,b] of faces){let i=v.length/8;for(let [u,w] of [[0,0],[1,0],[1,1],[0,1]]){
+ let p=add(mul(n,.5),add(mul(a,u-.5),mul(b,w-.5)));v.push(...p,...n,u,w);}
+ ix.push(i,i+1,i+2,i,i+2,i+3);}
+ return mesh(v,ix);
+}
+function roundMesh(cone=false,sphere=false){
+ let v=[],ix=[],N=12;
+ if(sphere){let H=8;for(let j=0;j<=H;j++)for(let i=0;i<=N;i++){
+ let a=i/N*Math.PI*2,b=j/H*Math.PI,n=[Math.sin(b)*Math.cos(a),Math.cos(b),Math.sin(b)*Math.sin(a)];
+ v.push(...mul(n,.5),...n,i/N,j/H);
+ }for(let j=0;j<H;j++)for(let i=0;i<N;i++){let k=j*(N+1)+i;ix.push(k,k+1,k+N+2,k,k+N+2,k+N+1);}
+ }else{
+ for(let i=0;i<=N;i++){let a=i/N*6.2831853,x=Math.cos(a),z=Math.sin(a),n=norm([x,cone?.5:0,z]);
+ v.push(x*.5,-.5,z*.5,...n,i/N,0, x*(cone?0:.5),.5,z*(cone?0:.5),...n,i/N,1);}
+ for(let i=0;i<N;i++){let k=i*2;ix.push(k,k+1,k+2,k+2,k+1,k+3);}
+ for(let side of [-1,1]){if(cone&&side===1)continue;let k=v.length/8;v.push(0,side*.5,0,0,side,0,.5,.5);
+ for(let i=0;i<=N;i++){let a=i/N*6.2831853;v.push(.5*Math.cos(a),side*.5,.5*Math.sin(a),0,side,0,.5+.5*Math.cos(a),.5+.5*Math.sin(a));}
+ for(let i=0;i<N;i++)ix.push(k,k+1+i,k+2+i);}
+ }return mesh(v,ix);
+}
+const meshes={box:cube(),round:roundMesh(),cone:roundMesh(true),ball:roundMesh(false,true)};
+function hipRoof(){
+ let v=[],ix=[];
+ let rings=[[.5,-.5],[.49,-.34],[.39,-.13],[.32,.5]];
+ function point(r,y,side,t){
+ let a=(t*2-1)*r;
+ return side===0?[a,y,r]:side===1?[r,y,-a]:side===2?[-a,y,-r]:[-r,y,a];
+ }
+ for(let side=0;side<4;side++)for(let j=0;j<rings.length-1;j++){
+ let [r,y]=rings[j],[s,z]=rings[j+1],a=point(r,y,side,0),b=point(r,y,side,1),c=point(s,z,side,1),d=point(s,z,side,0);
+ let n=norm(cross(sub(b,a),sub(d,a))),i=v.length/8;
+ for(let [p,u,w] of [[a,0,0],[b,1,0],[c,1,1],[d,0,1]])v.push(...p,...n,u,w);
+ ix.push(i,i+1,i+2,i,i+2,i+3);
+ }
+ let i=v.length/8;
+ for(let [x,z] of [[-.32,-.32],[-.32,.32],[.32,.32],[.32,-.32]])v.push(x,.5,z,0,1,0,x+.5,z+.5);
+ ix.push(i,i+1,i+2,i,i+2,i+3);return mesh(v,ix);
+}
+meshes.hip=hipRoof();
+function atlas(){
+ let c=document.createElement('canvas');c.width=c.height=1024;let x=c.getContext('2d');
+ x.fillStyle='#344d60';x.fillRect(0,0,1024,1024);
+ let t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.generateMipmap(gl.TEXTURE_2D);return t;
+}
+const atlasTex=atlas();
+const shadowTex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,shadowTex);
+gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,2048,2048,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
+for(let p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,gl.NEAREST);
+for(let p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE);
+const shadowFbo=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,shadowFbo);
+gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,shadowTex,0);gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+// Screen-space shading and edge smoothing.
+const post=program(`#version 300 es
+ out vec2 uv;void main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);uv=p;gl_Position=vec4(p*2.-1.,0.,1.);}`,
+ `#version 300 es
+ precision highp float;in vec2 uv;out vec4 O;
+ uniform sampler2D ColorTex,DepthTex;uniform vec2 Pixel;uniform float HDR;
+ float lum(vec3 c){return dot(c,vec3(.299,.587,.114));}
+ float linearDepth(float d){return .08*520./(520.-d*(520.-.08));}
+ void main(){
+ vec3 c=texture(ColorTex,uv).rgb;
+ vec3 n=texture(ColorTex,uv+vec2(0.,Pixel.y)).rgb;
+ vec3 s=texture(ColorTex,uv-vec2(0.,Pixel.y)).rgb;
+ vec3 e=texture(ColorTex,uv+vec2(Pixel.x,0.)).rgb;
+ vec3 w=texture(ColorTex,uv-vec2(Pixel.x,0.)).rgb;
+ float edge=max(max(lum(n),lum(s)),max(lum(e),lum(w)))-min(min(lum(n),lum(s)),min(lum(e),lum(w)));
+ c=mix(c,(n+s+e+w)*.25,smoothstep(.12,.55,edge)*.36);
+ float d=linearDepth(texture(DepthTex,uv).r),occ=0.;vec3 bloom=vec3(0.);
+ for(int i=0;i<8;i++){
+ float a=float(i)*.785398;vec2 dir=vec2(cos(a),sin(a));
+ vec2 off=dir*Pixel*clamp(18./max(d,1.),2.,9.);
+ float nd=linearDepth(texture(DepthTex,uv+off).r);
+ float delta=d-nd;
+ occ+=smoothstep(.025,.20,delta)*(1.-smoothstep(.4,1.8,delta));
+ vec3 b=texture(ColorTex,uv+dir*Pixel*5.).rgb;
+ bloom+=max(b-vec3(mix(.86,1.02,HDR)),vec3(0.));
+ }
+ c*=1.-occ*.035;c+=bloom*.055;
+ c=mix(c,c/(1.+max(c-1.,vec3(0.))*.65),HDR);
+ float l=lum(c);c=mix(vec3(l),c,1.07);
+ c=(c-.5)*1.035+.5;O=vec4(clamp(c,0.,1.),1.);
+ }`);
+const sceneFbo=gl.createFramebuffer(),sceneColor=gl.createTexture(),sceneDepth=gl.createTexture();
+let hdr=!!gl.getExtension('EXT_color_buffer_float'),targetW=0,targetH=0;
+function resizeTargets(w,h){
+ if(w===targetW&&h===targetH)return;
+ targetW=w;targetH=h;
+ function alloc(tex,internal,format,type,filter){
+ gl.bindTexture(gl.TEXTURE_2D,tex);gl.texImage2D(gl.TEXTURE_2D,0,internal,w,h,0,format,type,null);
+ for(let p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,p,filter);
+ for(let p of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE);
+ }
+ alloc(sceneColor,hdr?gl.RGBA16F:gl.RGBA8,gl.RGBA,hdr?gl.HALF_FLOAT:gl.UNSIGNED_BYTE,gl.LINEAR);
+ alloc(sceneDepth,gl.DEPTH_COMPONENT24,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,gl.NEAREST);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,sceneFbo);
+ gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,sceneColor,0);
+ gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,sceneDepth,0);
+ if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE&&hdr){
+ hdr=false;alloc(sceneColor,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,gl.LINEAR);
+ }
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+}
+// Japanese municipality names adapted from list-of-cities-in-japan (2024).
+// Copyright (c) 2017 Nobu Funaki. MIT license.
+// https://github.com/nobuf/list-of-cities-in-japan
+const jpMunicipalities=[["01100","01","Sapporo","札幌市"],["01101","01","Chūō-ku, Sapporo","札幌市中央区"],["01102","01","Kita-ku, Sapporo","札幌市北区"],["01103","01","Higashi-ku, Sapporo","札幌市東区"],["01104","01","Shiroishi-ku, Sapporo","札幌市白石区"],["01105","01","Toyohira-ku, Sapporo","札幌市豊平区"],["01106","01","Minami-ku, Sapporo","札幌市南区"],["01107","01","Nishi-ku, Sapporo","札幌市西区"],["01108","01","Atsubetsu-ku, Sapporo","札幌市厚別区"],["01109","01","Teine-ku, Sapporo","札幌市手稲区"],["01110","01","Kiyota-ku, Sapporo","札幌市清田区"],["01202","01","Hakodate","函館市"],["01203","01","Otaru","小樽市"],["01204","01","Asahikawa","旭川市"],["01205","01","Muroran","室蘭市"],["01206","01","Kushiro","釧路市"],["01207","01","Obihiro","帯広市"],["01208","01","Kitami","北見市"],["01209","01","Yūbari, Hokkaido","夕張市"],["01210","01","Iwamizawa","岩見沢市"],["01211","01","Abashiri","網走市"],["01212","01","Rumoi, Hokkaido","留萌市"],["01213","01","Tomakomai","苫小牧市"],["01214","01","Wakkanai","稚内市"],["01215","01","Bibai","美唄市"],["01216","01","Ashibetsu","芦別市"],["01217","01","Ebetsu","江別市"],["01218","01","Akabira","赤平市"],["01219","01","Monbetsu, Hokkaido","紋別市"],["01220","01","Shibetsu, Hokkaido","士別市"],["01221","01","Nayoro","名寄市"],["01222","01","Mikasa, Hokkaido","三笠市"],["01223","01","Nemuro, Hokkaido","根室市"],["01224","01","Chitose, Hokkaido","千歳市"],["01225","01","Takikawa, Hokkaido","滝川市"],["01226","01","Sunagawa, Hokkaido","砂川市"],["01227","01","Utashinai","歌志内市"],["01228","01","Fukagawa, Hokkaido","深川市"],["01229","01","Furano, Hokkaido","富良野市"],["01230","01","Noboribetsu","登別市"],["01231","01","Eniwa, Hokkaido","恵庭市"],["01233","01","Date, Hokkaido","伊達市"],["01234","01","Kitahiroshima, Hokkaido","北広島市"],["01235","01","Ishikari, Hokkaido","石狩市"],["01236","01","Hokuto, Hokkaido","北斗市"],["01303","01","Tōbetsu, Hokkaido","当別町"],["01304","01","Shinshinotsu, Hokkaido","新篠津村"],["01331","01","Matsumae, Hokkaido","松前町"],["01332","01","Fukushima, Hokkaido","福島町"],["01333","01","Shiriuchi, Hokkaido","知内町"],["01334","01","Kikonai, Hokkaido","木古内町"],["01337","01","Nanae, Hokkaido","七飯町"],["01343","01","Shikabe, Hokkaido","鹿部町"],["01345","01","Mori, Hokkaido","森町"],["01346","01","Yakumo, Hokkaido","八雲町"],["01347","01","Oshamambe, Hokkaido","長万部町"],["01361","01","Esashi, Hokkaido (Hiyama)","江差町"],["01362","01","Kaminokuni, Hokkaido","上ノ国町"],["01363","01","Assabu, Hokkaido","厚沢部町"],["01364","01","Otobe, Hokkaido","乙部町"],["01367","01","Okushiri, Hokkaido","奥尻町"],["01370","01","Imakane, Hokkaido","今金町"],["01371","01","Setana, Hokkaido","せたな町"],["01391","01","Shimamaki, Hokkaido","島牧村"],["01392","01","Suttsu, Hokkaido","寿都町"],["01393","01","Kuromatsunai, Hokkaido","黒松内町"],["01394","01","Rankoshi, Hokkaido","蘭越町"],["01395","01","Niseko, Hokkaido","ニセコ町"],["01396","01","Makkari, Hokkaido","真狩村"],["01397","01","Rusutsu, Hokkaido","留寿都村"],["01398","01","Kimobetsu, Hokkaido","喜茂別町"],["01399","01","Kyōgoku, Hokkaido","京極町"],["01400","01","Kutchan, Hokkaido","倶知安町"],["01401","01","Kyōwa, Hokkaido","共和町"],["01402","01","Iwanai, Hokkaido","岩内町"],["01403","01","Tomari, Hokkaido","泊村"],["01404","01","Kamoenai, Hokkaido","神恵内村"],["01405","01","Shakotan, Hokkaido","積丹町"],["01406","01","Furubira, Hokkaido","古平町"],["01407","01","Niki, Hokkaido","仁木町"],["01408","01","Yoichi, Hokkaido","余市町"],["01409","01","Akaigawa, Hokkaido","赤井川村"],["01423","01","Nanporo, Hokkaido","南幌町"],["01424","01","Naie, Hokkaido","奈井江町"],["01425","01","Kamisunagawa, Hokkaido","上砂川町"],["01427","01","Yuni, Hokkaido","由仁町"],["01428","01","Naganuma, Hokkaido","長沼町"],["01429","01","Kuriyama, Hokkaido","栗山町"],["01430","01","Tsukigata, Hokkaido","月形町"],["01431","01","Urausu, Hokkaido","浦臼町"],["01432","01","Shintotsukawa, Hokkaido","新十津川町"],["01433","01","Moseushi, Hokkaido","妹背牛町"],["01434","01","Chippubetsu, Hokkaido","秩父別町"],["01436","01","Uryū, Hokkaido","雨竜町"],["01437","01","Hokuryū, Hokkaido","北竜町"],["01438","01","Numata, Hokkaido","沼田町"],["01452","01","Takasu, Hokkaido","鷹栖町"],["01453","01","Higashikagura, Hokkaido","東神楽町"],["01454","01","Tōma, Hokkaido","当麻町"],["01455","01","Pippu, Hokkaido","比布町"],["01456","01","Aibetsu, Hokkaido","愛別町"],["01457","01","Kamikawa, Hokkaido","上川町"],["01458","01","Higashikawa, Hokkaido","東川町"],["01459","01","Biei, Hokkaido","美瑛町"],["01460","01","Kamifurano, Hokkaido","上富良野町"],["01461","01","Nakafurano, Hokkaido","中富良野町"],["01462","01","Minamifurano, Hokkaido","南富良野町"],["01463","01","Shimukappu","占冠村"],["01464","01","Wassamu, Hokkaido","和寒町"],["01465","01","Kenbuchi, Hokkaido","剣淵町"],["01468","01","Shimokawa, Hokkaido","下川町"],["01469","01","Bifuka, Hokkaido","美深町"],["01470","01","Otoineppu, Hokkaido","音威子府村"],["01471","01","Nakagawa, Hokkaido","中川町"],["01472","01","Horokanai, Hokkaido","幌加内町"],["01481","01","Mashike, Hokkaido","増毛町"],["01482","01","Obira, Hokkaido","小平町"],["01483","01","Tomamae, Hokkaido","苫前町"],["01484","01","Haboro, Hokkaido","羽幌町"],["01485","01","Shosanbetsu, Hokkaido","初山別村"],["01486","01","Enbetsu, Hokkaido","遠別町"],["01487","01","Teshio, Hokkaido","天塩町"],["01511","01","Sarufutsu, Hokkaido","猿払村"],["01512","01","Hamatonbetsu, Hokkaido","浜頓別町"],["01513","01","Nakatonbetsu, Hokkaido","中頓別町"],["01514","01","Esashi, Hokkaido (Sōya)","枝幸町"],["01516","01","Toyotomi, Hokkaido","豊富町"],["01517","01","Rebun, Hokkaido","礼文町"],["01518","01","Rishiri, Hokkaido","利尻町"],["01519","01","Rishirifuji, Hokkaido","利尻富士町"],["01520","01","Horonobe, Hokkaido","幌延町"],["01543","01","Bihoro, Hokkaido","美幌町"],["01544","01","Tsubetsu, Hokkaido","津別町"],["01545","01","Shari, Hokkaido","斜里町"],["01546","01","Kiyosato, Hokkaido","清里町"],["01547","01","Koshimizu, Hokkaido","小清水町"],["01549","01","Kunneppu, Hokkaido","訓子府町"],["01550","01","Oketo, Hokkaido","置戸町"],["01552","01","Saroma, Hokkaido","佐呂間町"],["01555","01","Engaru, Hokkaido","遠軽町"],["01559","01","Yūbetsu, Hokkaido","湧別町"],["01560","01","Takinoue, Hokkaido","滝上町"],["01561","01","Okoppe, Hokkaido","興部町"],["01562","01","Nishiokoppe, Hokkaido","西興部村"],["01563","01","Ōmu, Hokkaido","雄武町"],["01564","01","Ōzora, Hokkaido","大空町"],["01571","01","Toyoura, Hokkaido","豊浦町"],["01575","01","Sōbetsu, Hokkaido","壮瞥町"],["01578","01","Shiraoi, Hokkaido","白老町"],["01581","01","Atsuma, Hokkaido","厚真町"],["01584","01","Tōyako, Hokkaido","洞爺湖町"],["01585","01","Abira, Hokkaido","安平町"],["01586","01","Mukawa, Hokkaido","むかわ町"],["01601","01","Hidaka, Hokkaido","日高町"],["01602","01","Biratori, Hokkaido","平取町"],["01604","01","Niikappu, Hokkaido","新冠町"],["01607","01","Urakawa, Hokkaido","浦河町"],["01608","01","Samani, Hokkaido","様似町"],["01609","01","Erimo, Hokkaido","えりも町"],["01610","01","Shinhidaka, Hokkaido","新ひだか町"],["01631","01","Otofuke, Hokkaido","音更町"],["01632","01","Shihoro, Hokkaido","士幌町"],["01633","01","Kamishihoro, Hokkaido","上士幌町"],["01634","01","Shikaoi, Hokkaido","鹿追町"],["01635","01","Shintoku, Hokkaido","新得町"],["01636","01","Shimizu, Hokkaido","清水町"],["01637","01","Memuro, Hokkaido","芽室町"],["01638","01","Nakasatsunai, Hokkaido","中札内村"],["01639","01","Sarabetsu, Hokkaido","更別村"],["01641","01","Taiki, Hokkaido","大樹町"],["01642","01","Hiroo, Hokkaido","広尾町"],["01643","01","Makubetsu, Hokkaido","幕別町"],["01644","01","Ikeda, Hokkaido","池田町"],["01645","01","Toyokoro, Hokkaido","豊頃町"],["01646","01","Honbetsu, Hokkaido","本別町"],["01647","01","Ashoro, Hokkaido","足寄町"],["01648","01","Rikubetsu, Hokkaido","陸別町"],["01649","01","Urahoro, Hokkaido","浦幌町"],["01661","01","Kushiro (town)","釧路町"],["01662","01","Akkeshi, Hokkaido","厚岸町"],["01663","01","Hamanaka, Hokkaido","浜中町"],["01664","01","Shibecha, Hokkaido","標茶町"],["01665","01","Teshikaga, Hokkaido","弟子屈町"],["01667","01","Tsurui","鶴居村"],["01668","01","Shiranuka, Hokkaido","白糠町"],["01691","01","Betsukai, Hokkaido","別海町"],["01692","01","Nakashibetsu, Hokkaido","中標津町"],["01693","01","Shibetsu, Hokkaido (Nemuro)","標津町"],["01694","01","Rausu, Hokkaido","羅臼町"],["01695","01","Shikotan, Hokkaido","色丹村"],["01696","01","Tomari, Hokkaido","泊村"],["01698","01","Rubetsu, Hokkaido","留別村"],["01699","01","Shana, Hokkaido","紗那村"],["02201","02","Aomori","青森市"],["02202","02","Hirosaki","弘前市"],["02203","02","Hachinohe","八戸市"],["02204","02","Kuroishi, Aomori","黒石市"],["02205","02","Goshogawara","五所川原市"],["02206","02","Towada","十和田市"],["02207","02","Misawa, Aomori","三沢市"],["02208","02","Mutsu, Aomori","むつ市"],["02209","02","Tsugaru, Aomori","つがる市"],["02210","02","Hirakawa, Aomori","平川市"],["02301","02","Hiranai","平内町"],["02303","02","Imabetsu","今別町"],["02304","02","Yomogita","蓬田村"],["02307","02","Sotogahama","外ヶ浜町"],["02321","02","Ajigasawa, Aomori","鰺ヶ沢町"],["02323","02","Fukaura","深浦町"],["02343","02","Nishimeya","西目屋村"],["02361","02","Fujisaki, Aomori","藤崎町"],["02362","02","Ōwani, Aomori","大鰐町"],["02367","02","Inakadate, Aomori","田舎館村"],["02381","02","Itayanagi, Aomori","板柳町"],["02384","02","Tsuruta, Aomori","鶴田町"],["02387","02","Nakadomari","中泊町"],["02401","02","Noheji","野辺地町"],["02402","02","Shichinohe","七戸町"],["02405","02","Rokunohe","六戸町"],["02406","02","Yokohama, Aomori","横浜町"],["02408","02","Tōhoku, Aomori","東北町"],["02411","02","Rokkasho","六ヶ所村"],["02412","02","Oirase","おいらせ町"],["02423","02","Ōma","大間町"],["02424","02","Higashidōri","東通村"],["02425","02","Kazamaura","風間浦村"],["02426","02","Sai, Aomori","佐井村"],["02441","02","Sannohe","三戸町"],["02442","02","Gonohe","五戸町"],["02443","02","Takko","田子町"],["02445","02","Nanbu, Aomori","南部町"],["02446","02","Hashikami","階上町"],["02450","02","Shingō, Aomori","新郷村"],["03201","03","Morioka","盛岡市"],["03202","03","Miyako, Iwate","宮古市"],["03203","03","Ōfunato","大船渡市"],["03205","03","Hanamaki, Iwate","花巻市"],["03206","03","Kitakami, Iwate","北上市"],["03207","03","Kuji, Iwate","久慈市"],["03208","03","Tōno, Iwate","遠野市"],["03209","03","Ichinoseki, Iwate","一関市"],["03210","03","Rikuzentakata, Iwate","陸前高田市"],["03211","03","Kamaishi, Iwate","釜石市"],["03213","03","Ninohe, Iwate","二戸市"],["03214","03","Hachimantai, Iwate","八幡平市"],["03215","03","Ōshū, Iwate","奥州市"],["03216","03","Takizawa, Iwate","滝沢市"],["03301","03","Shizukuishi","雫石町"],["03302","03","Kuzumaki, Iwate","葛巻町"],["03303","03","Iwate, Iwate","岩手町"],["03321","03","Shiwa, Iwate","紫波町"],["03322","03","Yahaba, Iwate","矢巾町"],["03366","03","Nishiwaga","西和賀町"],["03381","03","Kanegasaki, Iwate","金ケ崎町"],["03402","03","Hiraizumi","平泉町"],["03441","03","Sumita, Iwate","住田町"],["03461","03","Ōtsuchi, Iwate","大槌町"],["03482","03","Yamada, Iwate","山田町"],["03483","03","Iwaizumi, Iwate","岩泉町"],["03484","03","Tanohata, Iwate","田野畑村"],["03485","03","Fudai, Iwate","普代村"],["03501","03","Karumai, Iwate","軽米町"],["03503","03","Noda, Iwate","野田村"],["03506","03","Kunohe, Iwate","九戸村"],["03507","03","Hirono, Iwate","洋野町"],["03524","03","Ichinohe, Iwate","一戸町"],["04100","04","Sendai","仙台市"],["04101","04","Aoba-ku, Sendai","仙台市青葉区"],["04102","04","Miyagino-ku, Sendai","仙台市宮城野区"],["04103","04","Wakabayashi-ku, Sendai","仙台市若林区"],["04104","04","Taihaku-ku, Sendai","仙台市太白区"],["04105","04","Izumi-ku, Sendai","仙台市泉区"],["04202","04","Ishinomaki","石巻市"],["04203","04","Shiogama","塩竈市"],["04205","04","Kesennuma","気仙沼市"],["04206","04","Shiroishi, Miyagi","白石市"],["04207","04","Natori, Miyagi","名取市"],["04208","04","Kakuda, Miyagi","角田市"],["04209","04","Tagajō","多賀城市"],["04211","04","Iwanuma","岩沼市"],["04212","04","Tome, Miyagi","登米市"],["04213","04","Kurihara, Miyagi","栗原市"],["04214","04","Higashimatsushima","東松島市"],["04215","04","Ōsaki, Miyagi","大崎市"],["04216","04","Tomiya, Miyagi","富谷市"],["04301","04","Zaō, Miyagi","蔵王町"],["04302","04","Shichikashuku, Miyagi","七ヶ宿町"],["04321","04","Ōgawara, Miyagi","大河原町"],["04322","04","Murata, Miyagi","村田町"],["04323","04","Shibata, Miyagi","柴田町"],["04324","04","Kawasaki, Miyagi","川崎町"],["04341","04","Marumori, Miyagi","丸森町"],["04361","04","Watari, Miyagi","亘理町"],["04362","04","Yamamoto, Miyagi","山元町"],["04401","04","Matsushima, Miyagi","松島町"],["04404","04","Shichigahama","七ヶ浜町"],["04406","04","Rifu","利府町"],["04421","04","Taiwa, Miyagi","大和町"],["04422","04","Ōsato, Miyagi","大郷町"],["04424","04","Ōhira, Miyagi","大衡村"],["04444","04","Shikama, Miyagi","色麻町"],["04445","04","Kami, Miyagi","加美町"],["04501","04","Wakuya","涌谷町"],["04505","04","Misato, Miyagi","美里町"],["04581","04","Onagawa, Miyagi","女川町"],["04606","04","Minamisanriku","南三陸町"],["05201","05","Akita (city)","秋田市"],["05202","05","Noshiro, Akita","能代市"],["05203","05","Yokote, Akita","横手市"],["05204","05","Ōdate","大館市"],["05206","05","Oga, Akita","男鹿市"],["05207","05","Yuzawa, Akita","湯沢市"],["05209","05","Kazuno, Akita","鹿角市"],["05210","05","Yurihonjō","由利本荘市"],["05211","05","Katagami, Akita","潟上市"],["05212","05","Daisen, Akita","大仙市"],["05213","05","Kitaakita","北秋田市"],["05214","05","Nikaho, Akita","にかほ市"],["05215","05","Semboku, Akita","仙北市"],["05303","05","Kosaka, Akita","小坂町"],["05327","05","Kamikoani","上小阿仁村"],["05346","05","Fujisato, Akita","藤里町"],["05348","05","Mitane, Akita","三種町"],["05349","05","Happō, Akita","八峰町"],["05361","05","Gojōme","五城目町"],["05363","05","Hachirōgata, Akita","八郎潟町"],["05366","05","Ikawa, Akita","井川町"],["05368","05","Ōgata, Akita","大潟村"],["05434","05","Misato, Akita","美郷町"],["05463","05","Ugo, Akita","羽後町"],["05464","05","Higashinaruse, Akita","東成瀬村"],["06201","06","Yamagata (city)","山形市"],["06202","06","Yonezawa, Yamagata","米沢市"],["06203","06","Tsuruoka","鶴岡市"],["06204","06","Sakata, Yamagata","酒田市"],["06205","06","Shinjō, Yamagata","新庄市"],["06206","06","Sagae","寒河江市"],["06207","06","Kaminoyama","上山市"],["06208","06","Murayama, Yamagata","村山市"],["06209","06","Nagai, Yamagata","長井市"],["06210","06","Tendō, Yamagata","天童市"],["06211","06","Higashine","東根市"],["06212","06","Obanazawa","尾花沢市"],["06213","06","Nan'yō, Yamagata","南陽市"],["06301","06","Yamanobe, Yamagata","山辺町"],["06302","06","Nakayama, Yamagata","中山町"],["06321","06","Kahoku, Yamagata","河北町"],["06322","06","Nishikawa, Yamagata","西川町"],["06323","06","Asahi, Yamagata (Nishimurayama)","朝日町"],["06324","06","Ōe, Yamagata","大江町"],["06341","06","Ōishida","大石田町"],["06361","06","Kaneyama, Yamagata","金山町"],["06362","06","Mogami, Yamagata","最上町"],["06363","06","Funagata, Yamagata","舟形町"],["06364","06","Mamurogawa","真室川町"],["06365","06","Ōkura, Yamagata","大蔵村"],["06366","06","Sakegawa","鮭川村"],["06367","06","Tozawa, Yamagata","戸沢村"],["06381","06","Takahata, Yamagata","高畠町"],["06382","06","Kawanishi, Yamagata","川西町"],["06401","06","Oguni, Yamagata","小国町"],["06402","06","Shirataka","白鷹町"],["06403","06","Iide, Yamagata","飯豊町"],["06426","06","Mikawa, Yamagata","三川町"],["06428","06","Shōnai, Yamagata","庄内町"],["06461","06","Yuza","遊佐町"],["07201","07","Fukushima (city)","福島市"],["07202","07","Aizuwakamatsu","会津若松市"],["07203","07","Kōriyama","郡山市"],["07204","07","Iwaki, Fukushima","いわき市"],["07205","07","Shirakawa, Fukushima","白河市"],["07207","07","Sukagawa, Fukushima","須賀川市"],["07208","07","Kitakata, Fukushima","喜多方市"],["07209","07","Sōma, Fukushima","相馬市"],["07210","07","Nihonmatsu, Fukushima","二本松市"],["07211","07","Tamura, Fukushima","田村市"],["07212","07","Minamisōma","南相馬市"],["07213","07","Date, Fukushima","伊達市"],["07214","07","Motomiya, Fukushima","本宮市"],["07301","07","Koori, Fukushima","桑折町"],["07303","07","Kunimi, Fukushima","国見町"],["07308","07","Kawamata, Fukushima","川俣町"],["07322","07","Ōtama, Fukushima","大玉村"],["07342","07","Kagamiishi, Fukushima","鏡石町"],["07344","07","Ten-ei, Fukushima","天栄村"],["07362","07","Shimogō, Fukushima","下郷町"],["07364","07","Hinoemata, Fukushima","檜枝岐村"],["07367","07","Tadami, Fukushima","只見町"],["07368","07","Minamiaizu","南会津町"],["07402","07","Kitashiobara, Fukushima","北塩原村"],["07405","07","Nishiaizu, Fukushima","西会津町"],["07407","07","Bandai, Fukushima","磐梯町"],["07408","07","Inawashiro","猪苗代町"],["07421","07","Aizubange","会津坂下町"],["07422","07","Yugawa, Fukushima","湯川村"],["07423","07","Yanaizu, Fukushima","柳津町"],["07444","07","Mishima, Fukushima","三島町"],["07445","07","Kaneyama, Fukushima","金山町"],["07446","07","Shōwa, Fukushima","昭和村"],["07447","07","Aizumisato","会津美里町"],["07461","07","Nishigō, Fukushima","西郷村"],["07464","07","Izumizaki, Fukushima","泉崎村"],["07465","07","Nakajima, Fukushima","中島村"],["07466","07","Yabuki, Fukushima","矢吹町"],["07481","07","Tanagura, Fukushima","棚倉町"],["07482","07","Yamatsuri, Fukushima","矢祭町"],["07483","07","Hanawa, Fukushima","塙町"],["07484","07","Samegawa, Fukushima","鮫川村"],["07501","07","Ishikawa, Fukushima","石川町"],["07502","07","Tamakawa, Fukushima","玉川村"],["07503","07","Hirata, Fukushima","平田村"],["07504","07","Asakawa, Fukushima","浅川町"],["07505","07","Furudono, Fukushima","古殿町"],["07521","07","Miharu, Fukushima","三春町"],["07522","07","Ono, Fukushima","小野町"],["07541","07","Hirono, Fukushima","広野町"],["07542","07","Naraha, Fukushima","楢葉町"],["07543","07","Tomioka, Fukushima","富岡町"],["07544","07","Kawauchi, Fukushima","川内村"],["07545","07","Ōkuma, Fukushima","大熊町"],["07546","07","Futaba, Fukushima","双葉町"],["07547","07","Namie, Fukushima","浪江町"],["07548","07","Katsurao, Fukushima","葛尾村"],["07561","07","Shinchi, Fukushima","新地町"],["07564","07","Iitate, Fukushima","飯舘村"],["08201","08","Mito, Ibaraki","水戸市"],["08202","08","Hitachi, Ibaraki","日立市"],["08203","08","Tsuchiura","土浦市"],["08204","08","Koga, Ibaraki","古河市"],["08205","08","Ishioka, Ibaraki","石岡市"],["08207","08","Yūki, Ibaraki","結城市"],["08208","08","Ryūgasaki, Ibaraki","龍ケ崎市"],["08210","08","Shimotsuma, Ibaraki","下妻市"],["08211","08","Jōsō","常総市"],["08212","08","Hitachiōta, Ibaraki","常陸太田市"],["08214","08","Takahagi, Ibaraki","高萩市"],["08215","08","Kitaibaraki, Ibaraki","北茨城市"],["08216","08","Kasama, Ibaraki","笠間市"],["08217","08","Toride, Ibaraki","取手市"],["08219","08","Ushiku, Ibaraki","牛久市"],["08220","08","Tsukuba","つくば市"],["08221","08","Hitachinaka, Ibaraki","ひたちなか市"],["08222","08","Kashima, Ibaraki","鹿嶋市"],["08223","08","Itako, Ibaraki","潮来市"],["08224","08","Moriya, Ibaraki","守谷市"],["08225","08","Hitachiōmiya","常陸大宮市"],["08226","08","Naka, Ibaraki","那珂市"],["08227","08","Chikusei","筑西市"],["08228","08","Bandō, Ibaraki","坂東市"],["08229","08","Inashiki","稲敷市"],["08230","08","Kasumigaura, Ibaraki","かすみがうら市"],["08231","08","Sakuragawa, Ibaraki","桜川市"],["08232","08","Kamisu","神栖市"],["08233","08","Namegata","行方市"],["08234","08","Hokota, Ibaraki","鉾田市"],["08235","08","Tsukubamirai, Ibaraki","つくばみらい市"],["08236","08","Omitama","小美玉市"],["08302","08","Ibaraki, Ibaraki","茨城町"],["08309","08","Ōarai, Ibaraki","大洗町"],["08310","08","Shirosato, Ibaraki","城里町"],["08341","08","Tōkai, Ibaraki","東海村"],["08364","08","Daigo, Ibaraki","大子町"],["08442","08","Miho, Ibaraki","美浦村"],["08443","08","Ami, Ibaraki","阿見町"],["08447","08","Kawachi, Ibaraki","河内町"],["08521","08","Yachiyo, Ibaraki","八千代町"],["08542","08","Goka","五霞町"],["08546","08","Sakai, Ibaraki","境町"],["08564","08","Tone, Ibaraki","利根町"],["09201","09","Utsunomiya","宇都宮市"],["09202","09","Ashikaga, Tochigi","足利市"],["09203","09","Tochigi (city)","栃木市"],["09204","09","Sano, Tochigi","佐野市"],["09205","09","Kanuma, Tochigi","鹿沼市"],["09206","09","Nikkō","日光市"],["09208","09","Oyama, Tochigi","小山市"],["09209","09","Mooka, Tochigi","真岡市"],["09210","09","Ōtawara","大田原市"],["09211","09","Yaita","矢板市"],["09213","09","Nasushiobara","那須塩原市"],["09214","09","Sakura, Tochigi","さくら市"],["09215","09","Nasukarasuyama","那須烏山市"],["09216","09","Shimotsuke, Tochigi","下野市"],["09301","09","Kaminokawa, Tochigi","上三川町"],["09342","09","Mashiko, Tochigi","益子町"],["09343","09","Motegi, Tochigi","茂木町"],["09344","09","Ichikai, Tochigi","市貝町"],["09345","09","Haga, Tochigi","芳賀町"],["09361","09","Mibu, Tochigi","壬生町"],["09364","09","Nogi, Tochigi","野木町"],["09384","09","Shioya, Tochigi","塩谷町"],["09386","09","Takanezawa, Tochigi","高根沢町"],["09407","09","Nasu, Tochigi","那須町"],["09411","09","Nakagawa, Tochigi","那珂川町"],["10201","10","Maebashi","前橋市"],["10202","10","Takasaki","高崎市"],["10203","10","Kiryū, Gunma","桐生市"],["10204","10","Isesaki","伊勢崎市"],["10205","10","Ōta, Gunma","太田市"],["10206","10","Numata, Gunma","沼田市"],["10207","10","Tatebayashi, Gunma","館林市"],["10208","10","Shibukawa, Gunma","渋川市"],["10209","10","Fujioka, Gunma","藤岡市"],["10210","10","Tomioka, Gunma","富岡市"],["10211","10","Annaka, Gunma","安中市"],["10212","10","Midori, Gunma","みどり市"],["10344","10","Shintō, Gunma","榛東村"],["10345","10","Yoshioka, Gunma","吉岡町"],["10366","10","Ueno, Gunma","上野村"],["10367","10","Kanna, Gunma","神流町"],["10382","10","Shimonita, Gunma","下仁田町"],["10383","10","Nanmoku, Gunma","南牧村"],["10384","10","Kanra, Gunma","甘楽町"],["10421","10","Nakanojō, Gunma","中之条町"],["10424","10","Naganohara","長野原町"],["10425","10","Tsumagoi","嬬恋村"],["10426","10","Kusatsu, Gunma","草津町"],["10428","10","Takayama, Gunma","高山村"],["10429","10","Higashiagatsuma, Gunma","東吾妻町"],["10443","10","Katashina, Gunma","片品村"],["10444","10","Kawaba, Gunma","川場村"],["10448","10","Shōwa, Gunma","昭和村"],["10449","10","Minakami, Gunma","みなかみ町"],["10464","10","Tamamura","玉村町"],["10521","10","Itakura, Gunma","板倉町"],["10522","10","Meiwa, Gunma","明和町"],["10523","10","Chiyoda, Gunma","千代田町"],["10524","10","Ōizumi, Gunma","大泉町"],["10525","10","Ōra, Gunma","邑楽町"],["11100","11","Saitama (city)","さいたま市"],["11101","11","Nishi-ku, Saitama","さいたま市西区"],["11102","11","Kita-ku, Saitama","さいたま市北区"],["11103","11","Ōmiya-ku, Saitama","さいたま市大宮区"],["11104","11","Minuma-ku, Saitama","さいたま市見沼区"],["11105","11","Chūō-ku, Saitama","さいたま市中央区"],["11106","11","Sakura-ku, Saitama","さいたま市桜区"],["11107","11","Urawa-ku, Saitama","さいたま市浦和区"],["11108","11","Minami-ku, Saitama","さいたま市南区"],["11109","11","Midori-ku, Saitama","さいたま市緑区"],["11110","11","Iwatsuki-ku, Saitama","さいたま市岩槻区"],["11201","11","Kawagoe, Saitama","川越市"],["11202","11","Kumagaya","熊谷市"],["11203","11","Kawaguchi, Saitama","川口市"],["11206","11","Gyōda","行田市"],["11207","11","Chichibu, Saitama","秩父市"],["11208","11","Tokorozawa, Saitama","所沢市"],["11209","11","Hannō","飯能市"],["11210","11","Kazo, Saitama","加須市"],["11211","11","Honjō, Saitama","本庄市"],["11212","11","Higashimatsuyama, Saitama","東松山市"],["11214","11","Kasukabe, Saitama","春日部市"],["11215","11","Sayama","狭山市"],["11216","11","Hanyū, Saitama","羽生市"],["11217","11","Kōnosu","鴻巣市"],["11218","11","Fukaya, Saitama","深谷市"],["11219","11","Ageo","上尾市"],["11221","11","Sōka","草加市"],["11222","11","Koshigaya","越谷市"],["11223","11","Warabi, Saitama","蕨市"],["11224","11","Toda, Saitama","戸田市"],["11225","11","Iruma, Saitama","入間市"],["11227","11","Asaka, Saitama","朝霞市"],["11228","11","Shiki, Saitama","志木市"],["11229","11","Wakō, Saitama","和光市"],["11230","11","Niiza, Saitama","新座市"],["11231","11","Okegawa, Saitama","桶川市"],["11232","11","Kuki, Saitama","久喜市"],["11233","11","Kitamoto, Saitama","北本市"],["11234","11","Yashio, Saitama","八潮市"],["11235","11","Fujimi, Saitama","富士見市"],["11237","11","Misato, Saitama (city)","三郷市"],["11238","11","Hasuda, Saitama","蓮田市"],["11239","11","Sakado, Saitama","坂戸市"],["11240","11","Satte, Saitama","幸手市"],["11241","11","Tsurugashima, Saitama","鶴ヶ島市"],["11242","11","Hidaka, Saitama","日高市"],["11243","11","Yoshikawa, Saitama","吉川市"],["11245","11","Fujimino, Saitama","ふじみ野市"],["11246","11","Shiraoka, Saitama","白岡市"],["11301","11","Ina, Saitama","伊奈町"],["11324","11","Miyoshi, Saitama","三芳町"],["11326","11","Moroyama, Saitama","毛呂山町"],["11327","11","Ogose, Saitama","越生町"],["11341","11","Namegawa, Saitama","滑川町"],["11342","11","Ranzan, Saitama","嵐山町"],["11343","11","Ogawa, Saitama","小川町"],["11346","11","Kawajima, Saitama","川島町"],["11347","11","Yoshimi, Saitama","吉見町"],["11348","11","Hatoyama, Saitama","鳩山町"],["11349","11","Tokigawa, Saitama","ときがわ町"],["11361","11","Yokoze, Saitama","横瀬町"],["11362","11","Minano, Saitama","皆野町"],["11363","11","Nagatoro, Saitama","長瀞町"],["11365","11","Ogano, Saitama","小鹿野町"],["11369","11","Higashichichibu, Saitama","東秩父村"],["11381","11","Misato, Saitama (town)","美里町"],["11383","11","Kamikawa, Saitama","神川町"],["11385","11","Kamisato, Saitama","上里町"],["11408","11","Yorii, Saitama","寄居町"],["11442","11","Miyashiro, Saitama","宮代町"],["11464","11","Sugito, Saitama","杉戸町"],["11465","11","Matsubushi, Saitama","松伏町"],["12100","12","Chiba (city)","千葉市"],["12101","12","Chūō-ku, Chiba","千葉市中央区"],["12102","12","Hanamigawa-ku","千葉市花見川区"],["12103","12","Inage-ku","千葉市稲毛区"],["12104","12","Wakaba-ku","千葉市若葉区"],["12105","12","Midori-ku, Chiba","千葉市緑区"],["12106","12","Mihama-ku","千葉市美浜区"],["12202","12","Chōshi","銚子市"],["12203","12","Ichikawa, Chiba","市川市"],["12204","12","Funabashi","船橋市"],["12205","12","Tateyama, Chiba","館山市"],["12206","12","Kisarazu","木更津市"],["12207","12","Matsudo","松戸市"],["12208","12","Noda, Chiba","野田市"],["12210","12","Mobara","茂原市"],["12211","12","Narita, Chiba","成田市"],["12212","12","Sakura, Chiba","佐倉市"],["12213","12","Tōgane","東金市"],["12215","12","Asahi, Chiba","旭市"],["12216","12","Narashino","習志野市"],["12217","12","Kashiwa","柏市"],["12218","12","Katsuura, Chiba","勝浦市"],["12219","12","Ichihara, Chiba","市原市"],["12220","12","Nagareyama","流山市"],["12221","12","Yachiyo, Chiba","八千代市"],["12222","12","Abiko, Chiba","我孫子市"],["12223","12","Kamogawa, Chiba","鴨川市"],["12224","12","Kamagaya","鎌ケ谷市"],["12225","12","Kimitsu","君津市"],["12226","12","Futtsu","富津市"],["12227","12","Urayasu","浦安市"],["12228","12","Yotsukaidō","四街道市"],["12229","12","Sodegaura","袖ケ浦市"],["12230","12","Yachimata","八街市"],["12231","12","Inzai","印西市"],["12232","12","Shiroi","白井市"],["12233","12","Tomisato","富里市"],["12234","12","Minamibōsō","南房総市"],["12235","12","Sōsa","匝瑳市"],["12236","12","Katori, Chiba","香取市"],["12237","12","Sanmu","山武市"],["12238","12","Isumi","いすみ市"],["12239","12","Ōamishirasato","大網白里市"],["12322","12","Shisui","酒々井町"],["12329","12","Sakae, Chiba","栄町"],["12342","12","Kōzaki","神崎町"],["12347","12","Tako, Chiba","多古町"],["12349","12","Tōnoshō, Chiba","東庄町"],["12403","12","Kujūkuri","九十九里町"],["12409","12","Shibayama, Chiba","芝山町"],["12410","12","Yokoshibahikari","横芝光町"],["12421","12","Ichinomiya, Chiba","一宮町"],["12422","12","Mutsuzawa","睦沢町"],["12423","12","Chōsei","長生村"],["12424","12","Shirako","白子町"],["12426","12","Nagara, Chiba","長柄町"],["12427","12","Chōnan","長南町"],["12441","12","Ōtaki, Chiba","大多喜町"],["12443","12","Onjuku","御宿町"],["12463","12","Kyonan","鋸南町"],["13101","13","Chiyoda, Tokyo","千代田区"],["13102","13","Chūō, Tokyo","中央区"],["13103","13","Minato, Tokyo","港区"],["13104","13","Shinjuku","新宿区"],["13105","13","Bunkyō","文京区"],["13106","13","Taitō","台東区"],["13107","13","Sumida, Tokyo","墨田区"],["13108","13","Kōtō","江東区"],["13109","13","Shinagawa","品川区"],["13110","13","Meguro","目黒区"],["13111","13","Ōta, Tokyo","大田区"],["13112","13","Setagaya","世田谷区"],["13113","13","Shibuya","渋谷区"],["13114","13","Nakano, Tokyo","中野区"],["13115","13","Suginami","杉並区"],["13116","13","Toshima","豊島区"],["13117","13","Kita, Tokyo","北区"],["13118","13","Arakawa, Tokyo","荒川区"],["13119","13","Itabashi","板橋区"],["13120","13","Nerima","練馬区"],["13121","13","Adachi, Tokyo","足立区"],["13122","13","Katsushika","葛飾区"],["13123","13","Edogawa, Tokyo","江戸川区"],["13201","13","Hachiōji","八王子市"],["13202","13","Tachikawa, Tokyo","立川市"],["13203","13","Musashino, Tokyo","武蔵野市"],["13204","13","Mitaka, Tokyo","三鷹市"],["13205","13","Ōme, Tokyo","青梅市"],["13206","13","Fuchū, Tokyo","府中市"],["13207","13","Akishima, Tokyo","昭島市"],["13208","13","Chōfu","調布市"],["13209","13","Machida, Tokyo","町田市"],["13210","13","Koganei, Tokyo","小金井市"],["13211","13","Kodaira, Tokyo","小平市"],["13212","13","Hino, Tokyo","日野市"],["13213","13","Higashimurayama, Tokyo","東村山市"],["13214","13","Kokubunji, Tokyo","国分寺市"],["13215","13","Kunitachi, Tokyo","国立市"],["13218","13","Fussa, Tokyo","福生市"],["13219","13","Komae, Tokyo","狛江市"],["13220","13","Higashiyamato, Tokyo","東大和市"],["13221","13","Kiyose, Tokyo","清瀬市"],["13222","13","Higashikurume, Tokyo","東久留米市"],["13223","13","Musashimurayama, Tokyo","武蔵村山市"],["13224","13","Tama, Tokyo","多摩市"],["13225","13","Inagi","稲城市"],["13227","13","Hamura, Tokyo","羽村市"],["13228","13","Akiruno, Tokyo","あきる野市"],["13229","13","Nishitokyo","西東京市"],["13303","13","Mizuho, Tokyo","瑞穂町"],["13305","13","Hinode, Tokyo","日の出町"],["13307","13","Hinohara","檜原村"],["13308","13","Okutama, Tokyo","奥多摩町"],["13361","13","Ōshima, Tokyo","大島町"],["13362","13","To-shima, Tokyo","利島村"],["13363","13","Niijima, Tokyo","新島村"],["13364","13","Kōzushima, Tokyo","神津島村"],["13381","13","Miyake, Tokyo","三宅村"],["13382","13","Mikurajima, Tokyo","御蔵島村"],["13401","13","Hachijō, Tokyo","八丈町"],["13402","13","Aogashima, Tokyo","青ヶ島村"],["13421","13","Ogasawara, Tokyo","小笠原村"],["14100","14","Yokohama","横浜市"],["14101","14","Tsurumi-ku, Yokohama","横浜市鶴見区"],["14102","14","Kanagawa-ku, Yokohama","横浜市神奈川区"],["14103","14","Nishi-ku, Yokohama","横浜市西区"],["14104","14","Naka-ku, Yokohama","横浜市中区"],["14105","14","Minami-ku, Yokohama","横浜市南区"],["14106","14","Hodogaya-ku, Yokohama","横浜市保土ケ谷区"],["14107","14","Isogo-ku, Yokohama","横浜市磯子区"],["14108","14","Kanazawa-ku, Yokohama","横浜市金沢区"],["14109","14","Kōhoku-ku, Yokohama","横浜市港北区"],["14110","14","Totsuka-ku, Yokohama","横浜市戸塚区"],["14111","14","Kōnan-ku, Yokohama","横浜市港南区"],["14112","14","Asahi-ku, Yokohama","横浜市旭区"],["14113","14","Midori-ku, Yokohama","横浜市緑区"],["14114","14","Seya-ku, Yokohama","横浜市瀬谷区"],["14115","14","Sakae-ku, Yokohama","横浜市栄区"],["14116","14","Izumi-ku, Yokohama","横浜市泉区"],["14117","14","Aoba-ku, Yokohama","横浜市青葉区"],["14118","14","Tsuzuki-ku, Yokohama","横浜市都筑区"],["14130","14","Kawasaki, Kanagawa","川崎市"],["14131","14","Kawasaki-ku, Kawasaki","川崎市川崎区"],["14132","14","Saiwai-ku, Kawasaki","川崎市幸区"],["14133","14","Nakahara-ku, Kawasaki","川崎市中原区"],["14134","14","Takatsu-ku, Kawasaki","川崎市高津区"],["14135","14","Tama-ku, Kawasaki","川崎市多摩区"],["14136","14","Miyamae-ku, Kawasaki","川崎市宮前区"],["14137","14","Asao-ku, Kawasaki","川崎市麻生区"],["14150","14","Sagamihara","相模原市"],["14151","14","Midori-ku, Sagamihara","相模原市緑区"],["14152","14","Chūō-ku, Sagamihara","相模原市中央区"],["14153","14","Minami-ku, Sagamihara","相模原市南区"],["14201","14","Yokosuka","横須賀市"],["14203","14","Hiratsuka","平塚市"],["14204","14","Kamakura","鎌倉市"],["14205","14","Fujisawa, Kanagawa","藤沢市"],["14206","14","Odawara","小田原市"],["14207","14","Chigasaki, Kanagawa","茅ヶ崎市"],["14208","14","Zushi, Kanagawa","逗子市"],["14210","14","Miura, Kanagawa","三浦市"],["14211","14","Hadano, Kanagawa","秦野市"],["14212","14","Atsugi","厚木市"],["14213","14","Yamato, Kanagawa","大和市"],["14214","14","Isehara, Kanagawa","伊勢原市"],["14215","14","Ebina, Kanagawa","海老名市"],["14216","14","Zama, Kanagawa","座間市"],["14217","14","Minamiashigara, Kanagawa","南足柄市"],["14218","14","Ayase, Kanagawa","綾瀬市"],["14301","14","Hayama, Kanagawa","葉山町"],["14321","14","Samukawa","寒川町"],["14341","14","Ōiso","大磯町"],["14342","14","Ninomiya, Kanagawa","二宮町"],["14361","14","Nakai, Kanagawa","中井町"],["14362","14","Ōi, Kanagawa","大井町"],["14363","14","Matsuda, Kanagawa","松田町"],["14364","14","Yamakita, Kanagawa","山北町"],["14366","14","Kaisei, Kanagawa","開成町"],["14382","14","Hakone","箱根町"],["14383","14","Manazuru, Kanagawa","真鶴町"],["14384","14","Yugawara","湯河原町"],["14401","14","Aikawa, Kanagawa","愛川町"],["14402","14","Kiyokawa, Kanagawa","清川村"],["15100","15","Niigata (city)","新潟市"],["15101","15","Kita-ku, Niigata","新潟市北区"],["15102","15","Higashi-ku, Niigata","新潟市東区"],["15103","15","Chūō-ku, Niigata","新潟市中央区"],["15104","15","Kōnan-ku, Niigata","新潟市江南区"],["15105","15","Akiha-ku, Niigata","新潟市秋葉区"],["15106","15","Minami-ku, Niigata","新潟市南区"],["15107","15","Nishi-ku, Niigata","新潟市西区"],["15108","15","Nishikan-ku, Niigata","新潟市西蒲区"],["15202","15","Nagaoka, Niigata","長岡市"],["15204","15","Sanjō, Niigata","三条市"],["15205","15","Kashiwazaki, Niigata","柏崎市"],["15206","15","Shibata, Niigata","新発田市"],["15208","15","Ojiya, Niigata","小千谷市"],["15209","15","Kamo, Niigata","加茂市"],["15210","15","Tōkamachi","十日町市"],["15211","15","Mitsuke","見附市"],["15212","15","Murakami, Niigata","村上市"],["15213","15","Tsubame, Niigata","燕市"],["15216","15","Itoigawa","糸魚川市"],["15217","15","Myōkō, Niigata","妙高市"],["15218","15","Gosen, Niigata","五泉市"],["15222","15","Jōetsu, Niigata","上越市"],["15223","15","Agano, Niigata","阿賀野市"],["15224","15","Sado, Niigata","佐渡市"],["15225","15","Uonuma","魚沼市"],["15226","15","Minamiuonuma","南魚沼市"],["15227","15","Tainai","胎内市"],["15307","15","Seirō, Niigata","聖籠町"],["15342","15","Yahiko, Niigata","弥彦村"],["15361","15","Tagami, Niigata","田上町"],["15385","15","Aga, Niigata","阿賀町"],["15405","15","Izumozaki","出雲崎町"],["15461","15","Yuzawa, Niigata","湯沢町"],["15482","15","Tsunan","津南町"],["15504","15","Kariwa","刈羽村"],["15581","15","Sekikawa","関川村"],["15586","15","Awashimaura","粟島浦村"],["16201","16","Toyama (city)","富山市"],["16202","16","Takaoka, Toyama","高岡市"],["16204","16","Uozu, Toyama","魚津市"],["16205","16","Himi, Toyama","氷見市"],["16206","16","Namerikawa, Toyama","滑川市"],["16207","16","Kurobe, Toyama","黒部市"],["16208","16","Tonami, Toyama","砺波市"],["16209","16","Oyabe, Toyama","小矢部市"],["16210","16","Nanto, Toyama","南砺市"],["16211","16","Imizu","射水市"],["16321","16","Funahashi","舟橋村"],["16322","16","Kamiichi, Toyama","上市町"],["16323","16","Tateyama, Toyama","立山町"],["16342","16","Nyūzen","入善町"],["16343","16","Asahi, Toyama","朝日町"],["17201","17","Kanazawa","金沢市"],["17202","17","Nanao, Ishikawa","七尾市"],["17203","17","Komatsu, Ishikawa","小松市"],["17204","17","Wajima, Ishikawa","輪島市"],["17205","17","Suzu, Ishikawa","珠洲市"],["17206","17","Kaga, Ishikawa","加賀市"],["17207","17","Hakui, Ishikawa","羽咋市"],["17209","17","Kahoku, Ishikawa","かほく市"],["17210","17","Hakusan, Ishikawa","白山市"],["17211","17","Nomi, Ishikawa","能美市"],["17212","17","Nonoichi, Ishikawa","野々市市"],["17324","17","Kawakita, Ishikawa","川北町"],["17361","17","Tsubata, Ishikawa","津幡町"],["17365","17","Uchinada, Ishikawa","内灘町"],["17384","17","Shika, Ishikawa","志賀町"],["17386","17","Hōdatsushimizu, Ishikawa","宝達志水町"],["17407","17","Nakanoto, Ishikawa","中能登町"],["17461","17","Anamizu, Ishikawa","穴水町"],["17463","17","Noto, Ishikawa","能登町"],["18201","18","Fukui (city)","福井市"],["18202","18","Tsuruga, Fukui","敦賀市"],["18204","18","Obama, Fukui","小浜市"],["18205","18","Ōno, Fukui","大野市"],["18206","18","Katsuyama, Fukui","勝山市"],["18207","18","Sabae, Fukui","鯖江市"],["18208","18","Awara, Fukui","あわら市"],["18209","18","Echizen, Fukui","越前市"],["18210","18","Sakai, Fukui","坂井市"],["18322","18","Eiheiji, Fukui","永平寺町"],["18382","18","Ikeda, Fukui","池田町"],["18404","18","Minamiechizen, Fukui","南越前町"],["18423","18","Echizen, Fukui (town)","越前町"],["18442","18","Mihama, Fukui","美浜町"],["18481","18","Takahama, Fukui","高浜町"],["18483","18","Ōi, Fukui","おおい町"],["18501","18","Wakasa, Fukui","若狭町"],["19201","19","Kōfu","甲府市"],["19202","19","Fujiyoshida","富士吉田市"],["19204","19","Tsuru, Yamanashi","都留市"],["19205","19","Yamanashi (city)","山梨市"],["19206","19","Ōtsuki, Yamanashi","大月市"],["19207","19","Nirasaki, Yamanashi","韮崎市"],["19208","19","Minami-Alps, Yamanashi","南アルプス市"],["19209","19","Hokuto, Yamanashi","北杜市"],["19210","19","Kai, Yamanashi","甲斐市"],["19211","19","Fuefuki","笛吹市"],["19212","19","Uenohara","上野原市"],["19213","19","Kōshū, Yamanashi","甲州市"],["19214","19","Chūō, Yamanashi","中央市"],["19346","19","Ichikawamisato","市川三郷町"],["19364","19","Hayakawa, Yamanashi","早川町"],["19365","19","Minobu, Yamanashi","身延町"],["19366","19","Nanbu, Yamanashi","南部町"],["19368","19","Fujikawa, Yamanashi","富士川町"],["19384","19","Shōwa, Yamanashi","昭和町"],["19422","19","Dōshi","道志村"],["19423","19","Nishikatsura","西桂町"],["19424","19","Oshino, Yamanashi","忍野村"],["19425","19","Yamanakako","山中湖村"],["19429","19","Narusawa, Yamanashi","鳴沢村"],["19430","19","Fujikawaguchiko","富士河口湖町"],["19442","19","Kosuge","小菅村"],["19443","19","Tabayama","丹波山村"],["20201","20","Nagano (city)","長野市"],["20202","20","Matsumoto, Nagano","松本市"],["20203","20","Ueda, Nagano","上田市"],["20204","20","Okaya, Nagano","岡谷市"],["20205","20","Iida, Nagano","飯田市"],["20206","20","Suwa, Nagano","諏訪市"],["20207","20","Suzaka, Nagano","須坂市"],["20208","20","Komoro, Nagano","小諸市"],["20209","20","Ina, Nagano","伊那市"],["20210","20","Komagane, Nagano","駒ヶ根市"],["20211","20","Nakano, Nagano","中野市"],["20212","20","Ōmachi, Nagano","大町市"],["20213","20","Iiyama, Nagano","飯山市"],["20214","20","Chino, Nagano","茅野市"],["20215","20","Shiojiri, Nagano","塩尻市"],["20217","20","Saku, Nagano","佐久市"],["20218","20","Chikuma, Nagano","千曲市"],["20219","20","Tōmi, Nagano","東御市"],["20220","20","Azumino","安曇野市"],["20303","20","Koumi, Nagano","小海町"],["20304","20","Kawakami, Nagano","川上村"],["20305","20","Minamimaki, Nagano","南牧村"],["20306","20","Minamiaiki, Nagano","南相木村"],["20307","20","Kitaaiki","北相木村"],["20309","20","Sakuho, Nagano","佐久穂町"],["20321","20","Karuizawa, Nagano","軽井沢町"],["20323","20","Miyota, Nagano","御代田町"],["20324","20","Tateshina, Nagano","立科町"],["20349","20","Aoki, Nagano","青木村"],["20350","20","Nagawa, Nagano","長和町"],["20361","20","Shimosuwa","下諏訪町"],["20362","20","Fujimi, Nagano","富士見町"],["20363","20","Hara, Nagano","原村"],["20382","20","Tatsuno, Nagano","辰野町"],["20383","20","Minowa, Nagano","箕輪町"],["20384","20","Iijima, Nagano","飯島町"],["20385","20","Minamiminowa","南箕輪村"],["20386","20","Nakagawa, Nagano","中川村"],["20388","20","Miyada","宮田村"],["20402","20","Matsukawa, Nagano (Shimoina)","松川町"],["20403","20","Takamori, Nagano","高森町"],["20404","20","Anan, Nagano","阿南町"],["20407","20","Achi, Nagano","阿智村"],["20409","20","Hiraya, Nagano","平谷村"],["20410","20","Neba, Nagano","根羽村"],["20411","20","Shimojō","下條村"],["20412","20","Urugi","売木村"],["20413","20","Tenryū, Nagano","天龍村"],["20414","20","Yasuoka, Nagano","泰阜村"],["20415","20","Takagi, Nagano","喬木村"],["20416","20","Toyooka, Nagano","豊丘村"],["20417","20","Ōshika, Nagano","大鹿村"],["20422","20","Agematsu","上松町"],["20423","20","Nagiso","南木曽町"],["20425","20","Kiso, Nagano (village)","木祖村"],["20429","20","Ōtaki, Nagano","王滝村"],["20430","20","Ōkuwa","大桑村"],["20432","20","Kiso, Nagano (town)","木曽町"],["20446","20","Omi, Nagano","麻績村"],["20448","20","Ikusaka","生坂村"],["20450","20","Yamagata, Nagano","山形村"],["20451","20","Asahi, Nagano","朝日村"],["20452","20","Chikuhoku","筑北村"],["20481","20","Ikeda, Nagano","池田町"],["20482","20","Matsukawa, Nagano (Kitaazumi)","松川村"],["20485","20","Hakuba","白馬村"],["20486","20","Otari, Nagano","小谷村"],["20521","20","Sakaki, Nagano","坂城町"],["20541","20","Obuse","小布施町"],["20543","20","Takayama, Nagano","高山村"],["20561","20","Yamanouchi, Nagano","山ノ内町"],["20562","20","Kijimadaira","木島平村"],["20563","20","Nozawaonsen","野沢温泉村"],["20583","20","Shinano, Nagano","信濃町"],["20588","20","Ogawa, Nagano","小川村"],["20590","20","Iizuna","飯綱町"],["20602","20","Sakae, Nagano","栄村"],["21201","21","Gifu","岐阜市"],["21202","21","Ōgaki","大垣市"],["21203","21","Takayama, Gifu","高山市"],["21204","21","Tajimi","多治見市"],["21205","21","Seki, Gifu","関市"],["21206","21","Nakatsugawa","中津川市"],["21207","21","Mino, Gifu","美濃市"],["21208","21","Mizunami, Gifu","瑞浪市"],["21209","21","Hashima, Gifu","羽島市"],["21210","21","Ena, Gifu","恵那市"],["21211","21","Minokamo, Gifu","美濃加茂市"],["21212","21","Toki, Gifu","土岐市"],["21213","21","Kakamigahara","各務原市"],["21214","21","Kani, Gifu","可児市"],["21215","21","Yamagata, Gifu","山県市"],["21216","21","Mizuho, Gifu","瑞穂市"],["21217","21","Hida, Gifu","飛騨市"],["21218","21","Motosu, Gifu","本巣市"],["21219","21","Gujō, Gifu","郡上市"],["21220","21","Gero, Gifu","下呂市"],["21221","21","Kaizu","海津市"],["21302","21","Ginan, Gifu","岐南町"],["21303","21","Kasamatsu, Gifu","笠松町"],["21341","21","Yōrō, Gifu","養老町"],["21361","21","Tarui, Gifu","垂井町"],["21362","21","Sekigahara, Gifu","関ケ原町"],["21381","21","Gōdo, Gifu","神戸町"],["21382","21","Wanouchi, Gifu","輪之内町"],["21383","21","Anpachi, Gifu","安八町"],["21401","21","Ibigawa","揖斐川町"],["21403","21","Ōno, Gifu","大野町"],["21404","21","Ikeda, Gifu","池田町"],["21421","21","Kitagata, Gifu","北方町"],["21501","21","Sakahogi, Gifu","坂祝町"],["21502","21","Tomika, Gifu","富加町"],["21503","21","Kawabe, Gifu","川辺町"],["21504","21","Hichisō, Gifu","七宗町"],["21505","21","Yaotsu","八百津町"],["21506","21","Shirakawa, Gifu (town)","白川町"],["21507","21","Higashishirakawa, Gifu","東白川村"],["21521","21","Mitake, Gifu","御嵩町"],["21604","21","Shirakawa, Gifu (village)","白川村"],["22100","22","Shizuoka (city)","静岡市"],["22101","22","Aoi-ku, Shizuoka","静岡市葵区"],["22102","22","Suruga-ku, Shizuoka","静岡市駿河区"],["22103","22","Shimizu-ku, Shizuoka","静岡市清水区"],["22130","22","Hamamatsu","浜松市"],["22138","22","Chūō-ku, Hamamatsu","浜松市中央区"],["22139","22","Hamana-ku, Hamamatsu","浜松市浜名区"],["22140","22","Tenryū-ku","浜松市天竜区"],["22203","22","Numazu","沼津市"],["22205","22","Atami","熱海市"],["22206","22","Mishima, Shizuoka","三島市"],["22207","22","Fujinomiya, Shizuoka","富士宮市"],["22208","22","Itō, Shizuoka","伊東市"],["22209","22","Shimada, Shizuoka","島田市"],["22210","22","Fuji, Shizuoka","富士市"],["22211","22","Iwata, Shizuoka","磐田市"],["22212","22","Yaizu","焼津市"],["22213","22","Kakegawa, Shizuoka","掛川市"],["22214","22","Fujieda, Shizuoka","藤枝市"],["22215","22","Gotemba, Shizuoka","御殿場市"],["22216","22","Fukuroi, Shizuoka","袋井市"],["22219","22","Shimoda, Shizuoka","下田市"],["22220","22","Susono","裾野市"],["22221","22","Kosai, Shizuoka","湖西市"],["22222","22","Izu, Shizuoka","伊豆市"],["22223","22","Omaezaki","御前崎市"],["22224","22","Kikugawa","菊川市"],["22225","22","Izunokuni","伊豆の国市"],["22226","22","Makinohara","牧之原市"],["22301","22","Higashiizu","東伊豆町"],["22302","22","Kawazu, Shizuoka","河津町"],["22304","22","Minamiizu","南伊豆町"],["22305","22","Matsuzaki, Shizuoka","松崎町"],["22306","22","Nishiizu","西伊豆町"],["22325","22","Kannami","函南町"],["22341","22","Shimizu, Shizuoka","清水町"],["22342","22","Nagaizumi","長泉町"],["22344","22","Oyama, Shizuoka","小山町"],["22424","22","Yoshida, Shizuoka","吉田町"],["22429","22","Kawanehon","川根本町"],["22461","22","Mori, Shizuoka","森町"],["23100","23","Nagoya","名古屋市"],["23101","23","Chikusa-ku, Nagoya","名古屋市千種区"],["23102","23","Higashi-ku, Nagoya","名古屋市東区"],["23103","23","Kita-ku, Nagoya","名古屋市北区"],["23104","23","Nishi-ku, Nagoya","名古屋市西区"],["23105","23","Nakamura-ku, Nagoya","名古屋市中村区"],["23106","23","Naka-ku, Nagoya","名古屋市中区"],["23107","23","Shōwa-ku","名古屋市昭和区"],["23108","23","Mizuho-ku, Nagoya","名古屋市瑞穂区"],["23109","23","Atsuta-ku, Nagoya","名古屋市熱田区"],["23110","23","Nakagawa-ku, Nagoya","名古屋市中川区"],["23111","23","Minato-ku, Nagoya","名古屋市港区"],["23112","23","Minami-ku, Nagoya","名古屋市南区"],["23113","23","Moriyama-ku, Nagoya","名古屋市守山区"],["23114","23","Midori-ku, Nagoya","名古屋市緑区"],["23115","23","Meitō-ku, Nagoya","名古屋市名東区"],["23116","23","Tenpaku-ku","名古屋市天白区"],["23201","23","Toyohashi","豊橋市"],["23202","23","Okazaki, Aichi","岡崎市"],["23203","23","Ichinomiya, Aichi","一宮市"],["23204","23","Seto, Aichi","瀬戸市"],["23205","23","Handa, Aichi","半田市"],["23206","23","Kasugai, Aichi","春日井市"],["23207","23","Toyokawa, Aichi","豊川市"],["23208","23","Tsushima, Aichi","津島市"],["23209","23","Hekinan","碧南市"],["23210","23","Kariya, Aichi","刈谷市"],["23211","23","Toyota, Aichi","豊田市"],["23212","23","Anjō","安城市"],["23213","23","Nishio","西尾市"],["23214","23","Gamagōri","蒲郡市"],["23215","23","Inuyama, Aichi","犬山市"],["23216","23","Tokoname","常滑市"],["23217","23","Kōnan, Aichi","江南市"],["23219","23","Komaki","小牧市"],["23220","23","Inazawa","稲沢市"],["23221","23","Shinshiro","新城市"],["23222","23","Tōkai, Aichi","東海市"],["23223","23","Ōbu","大府市"],["23224","23","Chita, Aichi","知多市"],["23225","23","Chiryū","知立市"],["23226","23","Owariasahi","尾張旭市"],["23227","23","Takahama, Aichi","高浜市"],["23228","23","Iwakura, Aichi","岩倉市"],["23229","23","Toyoake","豊明市"],["23230","23","Nisshin, Aichi","日進市"],["23231","23","Tahara, Aichi","田原市"],["23232","23","Aisai","愛西市"],["23233","23","Kiyosu","清須市"],["23234","23","Kitanagoya","北名古屋市"],["23235","23","Yatomi","弥富市"],["23236","23","Miyoshi, Aichi","みよし市"],["23237","23","Ama, Aichi","あま市"],["23238","23","Nagakute","長久手市"],["23302","23","Tōgō, Aichi","東郷町"],["23342","23","Toyoyama","豊山町"],["23361","23","Ōguchi","大口町"],["23362","23","Fusō, Aichi","扶桑町"],["23424","23","Ōharu","大治町"],["23425","23","Kanie","蟹江町"],["23427","23","Tobishima","飛島村"],["23441","23","Agui, Aichi","阿久比町"],["23442","23","Higashiura","東浦町"],["23445","23","Minamichita","南知多町"],["23446","23","Mihama, Aichi","美浜町"],["23447","23","Taketoyo","武豊町"],["23501","23","Kōta, Aichi","幸田町"],["23561","23","Shitara, Aichi","設楽町"],["23562","23","Tōei, Aichi","東栄町"],["23563","23","Toyone","豊根村"],["24201","24","Tsu, Mie","津市"],["24202","24","Yokkaichi","四日市市"],["24203","24","Ise, Mie","伊勢市"],["24204","24","Matsusaka","松阪市"],["24205","24","Kuwana, Mie","桑名市"],["24207","24","Suzuka, Mie","鈴鹿市"],["24208","24","Nabari, Mie","名張市"],["24209","24","Owase","尾鷲市"],["24210","24","Kameyama, Mie","亀山市"],["24211","24","Toba, Mie","鳥羽市"],["24212","24","Kumano, Mie","熊野市"],["24214","24","Inabe","いなべ市"],["24215","24","Shima, Mie","志摩市"],["24216","24","Iga, Mie","伊賀市"],["24303","24","Kisosaki","木曽岬町"],["24324","24","Tōin, Mie","東員町"],["24341","24","Komono","菰野町"],["24343","24","Asahi, Mie","朝日町"],["24344","24","Kawagoe, Mie","川越町"],["24441","24","Taki, Mie","多気町"],["24442","24","Meiwa, Mie","明和町"],["24443","24","Ōdai","大台町"],["24461","24","Tamaki, Mie","玉城町"],["24470","24","Watarai","度会町"],["24471","24","Taiki, Mie","大紀町"],["24472","24","Minamiise, Mie","南伊勢町"],["24543","24","Kihoku, Mie","紀北町"],["24561","24","Mihama, Mie","御浜町"],["24562","24","Kihō","紀宝町"],["25201","25","Ōtsu","大津市"],["25202","25","Hikone, Shiga","彦根市"],["25203","25","Nagahama, Shiga","長浜市"],["25204","25","Ōmihachiman","近江八幡市"],["25206","25","Kusatsu, Shiga","草津市"],["25207","25","Moriyama, Shiga","守山市"],["25208","25","Rittō, Shiga","栗東市"],["25209","25","Kōka, Shiga","甲賀市"],["25210","25","Yasu, Shiga","野洲市"],["25211","25","Konan, Shiga","湖南市"],["25212","25","Takashima, Shiga","高島市"],["25213","25","Higashiōmi","東近江市"],["25214","25","Maibara, Shiga","米原市"],["25383","25","Hino, Shiga","日野町"],["25384","25","Ryūō, Shiga","竜王町"],["25425","25","Aishō, Shiga","愛荘町"],["25441","25","Toyosato, Shiga","豊郷町"],["25442","25","Kōra, Shiga","甲良町"],["25443","25","Taga, Shiga","多賀町"],["26100","26","Kyoto","京都市"],["26101","26","Kita-ku, Kyoto","京都市北区"],["26102","26","Kamigyō-ku, Kyoto","京都市上京区"],["26103","26","Sakyō-ku, Kyoto","京都市左京区"],["26104","26","Nakagyō-ku, Kyoto","京都市中京区"],["26105","26","Higashiyama-ku, Kyoto","京都市東山区"],["26106","26","Shimogyō-ku, Kyoto","京都市下京区"],["26107","26","Minami-ku, Kyoto","京都市南区"],["26108","26","Ukyō-ku, Kyoto","京都市右京区"],["26109","26","Fushimi-ku, Kyoto","京都市伏見区"],["26110","26","Yamashina-ku, Kyoto","京都市山科区"],["26111","26","Nishikyō-ku, Kyoto","京都市西京区"],["26201","26","Fukuchiyama, Kyoto","福知山市"],["26202","26","Maizuru","舞鶴市"],["26203","26","Ayabe, Kyoto","綾部市"],["26204","26","Uji","宇治市"],["26205","26","Miyazu, Kyoto","宮津市"],["26206","26","Kameoka, Kyoto","亀岡市"],["26207","26","Jōyō, Kyoto","城陽市"],["26208","26","Mukō","向日市"],["26209","26","Nagaokakyō, Kyoto","長岡京市"],["26210","26","Yawata","八幡市"],["26211","26","Kyōtanabe, Kyoto","京田辺市"],["26212","26","Kyōtango","京丹後市"],["26213","26","Nantan, Kyoto","南丹市"],["26214","26","Kizugawa, Kyoto","木津川市"],["26303","26","Ōyamazaki, Kyoto","大山崎町"],["26322","26","Kumiyama, Kyoto","久御山町"],["26343","26","Ide, Kyoto","井手町"],["26344","26","Ujitawara","宇治田原町"],["26364","26","Kasagi, Kyoto","笠置町"],["26365","26","Wazuka","和束町"],["26366","26","Seika, Kyoto","精華町"],["26367","26","Minamiyamashiro, Kyoto","南山城村"],["26407","26","Kyōtamba, Kyoto","京丹波町"],["26463","26","Ine, Kyoto","伊根町"],["26465","26","Yosano, Kyoto","与謝野町"],["27100","27","Osaka","大阪市"],["27102","27","Miyakojima-ku, Osaka","大阪市都島区"],["27103","27","Fukushima-ku, Osaka","大阪市福島区"],["27104","27","Konohana-ku, Osaka","大阪市此花区"],["27106","27","Nishi-ku, Osaka","大阪市西区"],["27107","27","Minato-ku, Osaka","大阪市港区"],["27108","27","Taishō-ku, Osaka","大阪市大正区"],["27109","27","Tennōji-ku, Osaka","大阪市天王寺区"],["27111","27","Naniwa-ku, Osaka","大阪市浪速区"],["27113","27","Nishiyodogawa-ku, Osaka","大阪市西淀川区"],["27114","27","Higashiyodogawa-ku, Osaka","大阪市東淀川区"],["27115","27","Higashinari-ku, Osaka","大阪市東成区"],["27116","27","Ikuno-ku, Osaka","大阪市生野区"],["27117","27","Asahi-ku, Osaka","大阪市旭区"],["27118","27","Jōtō-ku, Osaka","大阪市城東区"],["27119","27","Abeno-ku, Osaka","大阪市阿倍野区"],["27120","27","Sumiyoshi-ku, Osaka","大阪市住吉区"],["27121","27","Higashisumiyoshi-ku, Osaka","大阪市東住吉区"],["27122","27","Nishinari-ku, Osaka","大阪市西成区"],["27123","27","Yodogawa-ku, Osaka","大阪市淀川区"],["27124","27","Tsurumi-ku, Osaka","大阪市鶴見区"],["27125","27","Suminoe-ku, Osaka","大阪市住之江区"],["27126","27","Hirano-ku, Osaka","大阪市平野区"],["27127","27","Kita-ku, Osaka","大阪市北区"],["27128","27","Chūō-ku, Osaka","大阪市中央区"],["27140","27","Sakai","堺市"],["27141","27","Sakai-ku, Sakai","堺市堺区"],["27142","27","Naka-ku, Sakai","堺市中区"],["27143","27","Higashi-ku, Sakai","堺市東区"],["27144","27","Nishi-ku, Sakai","堺市西区"],["27145","27","Minami-ku, Sakai","堺市南区"],["27146","27","Kita-ku, Sakai","堺市北区"],["27147","27","Mihara-ku, Sakai","堺市美原区"],["27202","27","Kishiwada, Osaka","岸和田市"],["27203","27","Toyonaka","豊中市"],["27204","27","Ikeda, Osaka","池田市"],["27205","27","Suita","吹田市"],["27206","27","Izumiōtsu","泉大津市"],["27207","27","Takatsuki","高槻市"],["27208","27","Kaizuka, Osaka","貝塚市"],["27209","27","Moriguchi, Osaka","守口市"],["27210","27","Hirakata","枚方市"],["27211","27","Ibaraki, Osaka","茨木市"],["27212","27","Yao, Osaka","八尾市"],["27213","27","Izumisano","泉佐野市"],["27214","27","Tondabayashi","富田林市"],["27215","27","Neyagawa, Osaka","寝屋川市"],["27216","27","Kawachinagano","河内長野市"],["27217","27","Matsubara","松原市"],["27218","27","Daitō, Osaka","大東市"],["27219","27","Izumi, Osaka","和泉市"],["27220","27","Minoh","箕面市"],["27221","27","Kashiwara","柏原市"],["27222","27","Habikino","羽曳野市"],["27223","27","Kadoma, Osaka","門真市"],["27224","27","Settsu, Osaka","摂津市"],["27225","27","Takaishi, Osaka","高石市"],["27226","27","Fujiidera","藤井寺市"],["27227","27","Higashiōsaka","東大阪市"],["27228","27","Sennan, Osaka","泉南市"],["27229","27","Shijōnawate","四條畷市"],["27230","27","Katano","交野市"],["27231","27","Ōsakasayama","大阪狭山市"],["27232","27","Hannan, Osaka","阪南市"],["27301","27","Shimamoto, Osaka","島本町"],["27321","27","Toyono, Osaka","豊能町"],["27322","27","Nose, Osaka","能勢町"],["27341","27","Tadaoka, Osaka","忠岡町"],["27361","27","Kumatori, Osaka","熊取町"],["27362","27","Tajiri, Osaka","田尻町"],["27366","27","Misaki, Osaka","岬町"],["27381","27","Taishi, Osaka","太子町"],["27382","27","Kanan, Osaka","河南町"],["27383","27","Chihayaakasaka","千早赤阪村"],["28100","28","Kobe","神戸市"],["28101","28","Higashinada-ku, Kobe","神戸市東灘区"],["28102","28","Nada-ku, Kobe","神戸市灘区"],["28105","28","Hyōgo-ku, Kobe","神戸市兵庫区"],["28106","28","Nagata-ku, Kobe","神戸市長田区"],["28107","28","Suma-ku, Kobe","神戸市須磨区"],["28108","28","Tarumi-ku, Kobe","神戸市垂水区"],["28109","28","Kita-ku, Kobe","神戸市北区"],["28110","28","Chūō-ku, Kobe","神戸市中央区"],["28111","28","Nishi-ku, Kobe","神戸市西区"],["28201","28","Himeji","姫路市"],["28202","28","Amagasaki","尼崎市"],["28203","28","Akashi, Hyōgo","明石市"],["28204","28","Nishinomiya","西宮市"],["28205","28","Sumoto, Hyōgo","洲本市"],["28206","28","Ashiya, Hyōgo","芦屋市"],["28207","28","Itami","伊丹市"],["28208","28","Aioi, Hyōgo","相生市"],["28209","28","Toyooka, Hyōgo","豊岡市"],["28210","28","Kakogawa, Hyōgo","加古川市"],["28212","28","Akō, Hyōgo","赤穂市"],["28213","28","Nishiwaki, Hyōgo","西脇市"],["28214","28","Takarazuka, Hyōgo","宝塚市"],["28215","28","Miki, Hyōgo","三木市"],["28216","28","Takasago, Hyōgo","高砂市"],["28217","28","Kawanishi, Hyōgo","川西市"],["28218","28","Ono, Hyōgo","小野市"],["28219","28","Sanda, Hyōgo","三田市"],["28220","28","Kasai, Hyōgo","加西市"],["28221","28","Tamba-Sasayama","丹波篠山市"],["28222","28","Yabu, Hyōgo","養父市"],["28223","28","Tamba, Hyōgo","丹波市"],["28224","28","Minamiawaji","南あわじ市"],["28225","28","Asago, Hyōgo","朝来市"],["28226","28","Awaji, Hyōgo","淡路市"],["28227","28","Shisō, Hyōgo","宍粟市"],["28228","28","Katō, Hyōgo","加東市"],["28229","28","Tatsuno, Hyōgo","たつの市"],["28301","28","Inagawa, Hyōgo","猪名川町"],["28365","28","Taka, Hyōgo","多可町"],["28381","28","Inami, Hyōgo","稲美町"],["28382","28","Harima, Hyōgo","播磨町"],["28442","28","Ichikawa, Hyōgo","市川町"],["28443","28","Fukusaki, Hyōgo","福崎町"],["28446","28","Kamikawa, Hyōgo","神河町"],["28464","28","Taishi, Hyōgo","太子町"],["28481","28","Kamigōri, Hyōgo","上郡町"],["28501","28","Sayō, Hyōgo","佐用町"],["28585","28","Kami, Hyōgo (Mikata)","香美町"],["28586","28","Shin'onsen, Hyōgo","新温泉町"],["29201","29","Nara (city)","奈良市"],["29202","29","Yamatotakada, Nara","大和高田市"],["29203","29","Yamatokōriyama","大和郡山市"],["29204","29","Tenri, Nara","天理市"],["29205","29","Kashihara, Nara","橿原市"],["29206","29","Sakurai, Nara","桜井市"],["29207","29","Gojō, Nara","五條市"],["29208","29","Gose, Nara","御所市"],["29209","29","Ikoma, Nara","生駒市"],["29210","29","Kashiba, Nara","香芝市"],["29211","29","Katsuragi, Nara","葛城市"],["29212","29","Uda, Nara","宇陀市"],["29322","29","Yamazoe","山添村"],["29342","29","Heguri, Nara","平群町"],["29343","29","Sangō, Nara","三郷町"],["29344","29","Ikaruga, Nara","斑鳩町"],["29345","29","Ando, Nara","安堵町"],["29361","29","Kawanishi, Nara","川西町"],["29362","29","Miyake, Nara","三宅町"],["29363","29","Tawaramoto, Nara","田原本町"],["29385","29","Soni, Nara","曽爾村"],["29386","29","Mitsue, Nara","御杖村"],["29401","29","Takatori, Nara","高取町"],["29402","29","Asuka, Nara","明日香村"],["29424","29","Kanmaki, Nara","上牧町"],["29425","29","Ōji, Nara","王寺町"],["29426","29","Kōryō, Nara","広陵町"],["29427","29","Kawai, Nara","河合町"],["29441","29","Yoshino, Nara","吉野町"],["29442","29","Ōyodo, Nara","大淀町"],["29443","29","Shimoichi, Nara","下市町"],["29444","29","Kurotaki, Nara","黒滝村"],["29446","29","Tenkawa, Nara","天川村"],["29447","29","Nosegawa, Nara","野迫川村"],["29449","29","Totsukawa","十津川村"],["29450","29","Shimokitayama, Nara","下北山村"],["29451","29","Kamikitayama","上北山村"],["29452","29","Kawakami, Nara","川上村"],["29453","29","Higashiyoshino, Nara","東吉野村"],["30201","30","Wakayama (city)","和歌山市"],["30202","30","Kainan, Wakayama","海南市"],["30203","30","Hashimoto, Wakayama","橋本市"],["30204","30","Arida, Wakayama","有田市"],["30205","30","Gobō, Wakayama","御坊市"],["30206","30","Tanabe, Wakayama","田辺市"],["30207","30","Shingū, Wakayama","新宮市"],["30208","30","Kinokawa, Wakayama","紀の川市"],["30209","30","Iwade, Wakayama","岩出市"],["30304","30","Kimino, Wakayama","紀美野町"],["30341","30","Katsuragi, Wakayama","かつらぎ町"],["30343","30","Kudoyama","九度山町"],["30344","30","Kōya, Wakayama","高野町"],["30361","30","Yuasa, Wakayama","湯浅町"],["30362","30","Hirogawa, Wakayama","広川町"],["30366","30","Aridagawa, Wakayama","有田川町"],["30381","30","Mihama, Wakayama","美浜町"],["30382","30","Hidaka, Wakayama","日高町"],["30383","30","Yura, Wakayama","由良町"],["30390","30","Inami, Wakayama","印南町"],["30391","30","Minabe, Wakayama","みなべ町"],["30392","30","Hidakagawa, Wakayama","日高川町"],["30401","30","Shirahama, Wakayama","白浜町"],["30404","30","Kamitonda, Wakayama","上富田町"],["30406","30","Susami, Wakayama","すさみ町"],["30421","30","Nachikatsuura","那智勝浦町"],["30422","30","Taiji, Wakayama","太地町"],["30424","30","Kozagawa, Wakayama","古座川町"],["30427","30","Kitayama, Wakayama","北山村"],["30428","30","Kushimoto, Wakayama","串本町"],["31201","31","Tottori (city)","鳥取市"],["31202","31","Yonago","米子市"],["31203","31","Kurayoshi, Tottori","倉吉市"],["31204","31","Sakaiminato, Tottori","境港市"],["31302","31","Iwami, Tottori","岩美町"],["31325","31","Wakasa, Tottori","若桜町"],["31328","31","Chizu, Tottori","智頭町"],["31329","31","Yazu","八頭町"],["31364","31","Misasa, Tottori","三朝町"],["31370","31","Yurihama, Tottori","湯梨浜町"],["31371","31","Kotoura, Tottori","琴浦町"],["31372","31","Hokuei, Tottori","北栄町"],["31384","31","Hiezu, Tottori","日吉津村"],["31386","31","Daisen, Tottori","大山町"],["31389","31","Nanbu, Tottori","南部町"],["31390","31","Hōki, Tottori","伯耆町"],["31401","31","Nichinan, Tottori","日南町"],["31402","31","Hino, Tottori","日野町"],["31403","31","Kōfu, Tottori","江府町"],["32201","32","Matsue","松江市"],["32202","32","Hamada, Shimane","浜田市"],["32203","32","Izumo, Shimane","出雲市"],["32204","32","Masuda, Shimane","益田市"],["32205","32","Ōda, Shimane","大田市"],["32206","32","Yasugi, Shimane","安来市"],["32207","32","Gōtsu, Shimane","江津市"],["32209","32","Unnan","雲南市"],["32343","32","Okuizumo","奥出雲町"],["32386","32","Iinan, Shimane","飯南町"],["32441","32","Kawamoto, Shimane","川本町"],["32448","32","Misato, Shimane","美郷町"],["32449","32","Ōnan, Shimane","邑南町"],["32501","32","Tsuwano, Shimane","津和野町"],["32505","32","Yoshika, Shimane","吉賀町"],["32525","32","Ama, Shimane","海士町"],["32526","32","Nishinoshima, Shimane","西ノ島町"],["32527","32","Chibu, Shimane","知夫村"],["32528","32","Okinoshima, Shimane","隠岐の島町"],["33100","33","Okayama","岡山市"],["33101","33","Kita-ku, Okayama","岡山市北区"],["33102","33","Naka-ku, Okayama","岡山市中区"],["33103","33","Higashi-ku, Okayama","岡山市東区"],["33104","33","Minami-ku, Okayama","岡山市南区"],["33202","33","Kurashiki","倉敷市"],["33203","33","Tsuyama","津山市"],["33204","33","Tamano","玉野市"],["33205","33","Kasaoka","笠岡市"],["33207","33","Ibara","井原市"],["33208","33","Sōja","総社市"],["33209","33","Takahashi, Okayama","高梁市"],["33210","33","Niimi","新見市"],["33211","33","Bizen, Okayama","備前市"],["33212","33","Setouchi, Okayama","瀬戸内市"],["33213","33","Akaiwa","赤磐市"],["33214","33","Maniwa","真庭市"],["33215","33","Mimasaka, Okayama","美作市"],["33216","33","Asakuchi","浅口市"],["33346","33","Wake, Okayama","和気町"],["33423","33","Hayashima","早島町"],["33445","33","Satoshō","里庄町"],["33461","33","Yakage, Okayama","矢掛町"],["33586","33","Shinjō, Okayama","新庄村"],["33606","33","Kagamino","鏡野町"],["33622","33","Shōō","勝央町"],["33623","33","Nagi, Okayama","奈義町"],["33643","33","Nishiawakura","西粟倉村"],["33663","33","Kumenan","久米南町"],["33666","33","Misaki, Okayama","美咲町"],["33681","33","Kibichūō","吉備中央町"],["34100","34","Hiroshima","広島市"],["34101","34","Naka-ku, Hiroshima","広島市中区"],["34102","34","Higashi-ku, Hiroshima","広島市東区"],["34103","34","Minami-ku, Hiroshima","広島市南区"],["34104","34","Nishi-ku, Hiroshima","広島市西区"],["34105","34","Asaminami-ku, Hiroshima","広島市安佐南区"],["34106","34","Asakita-ku, Hiroshima","広島市安佐北区"],["34107","34","Aki-ku, Hiroshima","広島市安芸区"],["34108","34","Saeki-ku, Hiroshima","広島市佐伯区"],["34202","34","Kure, Hiroshima","呉市"],["34203","34","Takehara, Hiroshima","竹原市"],["34204","34","Mihara, Hiroshima","三原市"],["34205","34","Onomichi","尾道市"],["34207","34","Fukuyama, Hiroshima","福山市"],["34208","34","Fuchū, Hiroshima","府中市"],["34209","34","Miyoshi, Hiroshima","三次市"],["34210","34","Shōbara","庄原市"],["34211","34","Ōtake, Hiroshima","大竹市"],["34212","34","Higashihiroshima","東広島市"],["34213","34","Hatsukaichi","廿日市市"],["34214","34","Akitakata","安芸高田市"],["34215","34","Etajima, Hiroshima","江田島市"],["34302","34","Fuchū, Hiroshima (town)","府中町"],["34304","34","Kaita, Hiroshima","海田町"],["34307","34","Kumano, Hiroshima","熊野町"],["34309","34","Saka, Hiroshima","坂町"],["34368","34","Akiōta, Hiroshima","安芸太田町"],["34369","34","Kitahiroshima, Hiroshima","北広島町"],["34431","34","Ōsakikamijima, Hiroshima","大崎上島町"],["34462","34","Sera, Hiroshima","世羅町"],["34545","34","Jinsekikōgen, Hiroshima","神石高原町"],["35201","35","Shimonoseki","下関市"],["35202","35","Ube, Yamaguchi","宇部市"],["35203","35","Yamaguchi (city)","山口市"],["35204","35","Hagi, Yamaguchi","萩市"],["35206","35","Hōfu","防府市"],["35207","35","Kudamatsu","下松市"],["35208","35","Iwakuni","岩国市"],["35210","35","Hikari, Yamaguchi","光市"],["35211","35","Nagato, Yamaguchi","長門市"],["35212","35","Yanai, Yamaguchi","柳井市"],["35213","35","Mine, Yamaguchi","美祢市"],["35215","35","Shūnan","周南市"],["35216","35","San'yō-Onoda","山陽小野田市"],["35305","35","Suō-Ōshima","周防大島町"],["35321","35","Waki, Yamaguchi","和木町"],["35341","35","Kaminoseki","上関町"],["35343","35","Tabuse","田布施町"],["35344","35","Hirao","平生町"],["35502","35","Abu, Yamaguchi","阿武町"],["36201","36","Tokushima (city)","徳島市"],["36202","36","Naruto, Tokushima","鳴門市"],["36203","36","Komatsushima, Tokushima","小松島市"],["36204","36","Anan, Tokushima","阿南市"],["36205","36","Yoshinogawa, Tokushima","吉野川市"],["36206","36","Awa, Tokushima","阿波市"],["36207","36","Mima, Tokushima","美馬市"],["36208","36","Miyoshi, Tokushima","三好市"],["36301","36","Katsuura, Tokushima","勝浦町"],["36302","36","Kamikatsu, Tokushima","上勝町"],["36321","36","Sanagōchi, Tokushima","佐那河内村"],["36341","36","Ishii, Tokushima","石井町"],["36342","36","Kamiyama, Tokushima","神山町"],["36368","36","Naka, Tokushima","那賀町"],["36383","36","Mugi, Tokushima","牟岐町"],["36387","36","Minami, Tokushima","美波町"],["36388","36","Kaiyō, Tokushima","海陽町"],["36401","36","Matsushige, Tokushima","松茂町"],["36402","36","Kitajima, Tokushima","北島町"],["36403","36","Aizumi, Tokushima","藍住町"],["36404","36","Itano, Tokushima","板野町"],["36405","36","Kamiita, Tokushima","上板町"],["36468","36","Tsurugi, Tokushima","つるぎ町"],["36489","36","Higashimiyoshi","東みよし町"],["37201","37","Takamatsu","高松市"],["37202","37","Marugame, Kagawa","丸亀市"],["37203","37","Sakaide, Kagawa","坂出市"],["37204","37","Zentsūji, Kagawa","善通寺市"],["37205","37","Kan'onji, Kagawa","観音寺市"],["37206","37","Sanuki, Kagawa","さぬき市"],["37207","37","Higashikagawa, Kagawa","東かがわ市"],["37208","37","Mitoyo, Kagawa","三豊市"],["37322","37","Tonoshō, Kagawa","土庄町"],["37324","37","Shōdoshima, Kagawa","小豆島町"],["37341","37","Miki, Kagawa","三木町"],["37364","37","Naoshima, Kagawa","直島町"],["37386","37","Utazu","宇多津町"],["37387","37","Ayagawa, Kagawa","綾川町"],["37403","37","Kotohira, Kagawa","琴平町"],["37404","37","Tadotsu, Kagawa","多度津町"],["37406","37","Mannō, Kagawa","まんのう町"],["38201","38","Matsuyama","松山市"],["38202","38","Imabari, Ehime","今治市"],["38203","38","Uwajima, Ehime","宇和島市"],["38204","38","Yawatahama","八幡浜市"],["38205","38","Niihama","新居浜市"],["38206","38","Saijō, Ehime","西条市"],["38207","38","Ōzu, Ehime","大洲市"],["38210","38","Iyo, Ehime","伊予市"],["38213","38","Shikokuchūō","四国中央市"],["38214","38","Seiyo, Ehime","西予市"],["38215","38","Tōon, Ehime","東温市"],["38356","38","Kamijima, Ehime","上島町"],["38386","38","Kumakōgen, Ehime","久万高原町"],["38401","38","Masaki, Ehime","松前町"],["38402","38","Tobe, Ehime","砥部町"],["38422","38","Uchiko, Ehime","内子町"],["38442","38","Ikata","伊方町"],["38484","38","Matsuno, Ehime","松野町"],["38488","38","Kihoku, Ehime","鬼北町"],["38506","38","Ainan, Ehime","愛南町"],["39201","39","Kōchi, Kōchi","高知市"],["39202","39","Muroto, Kōchi","室戸市"],["39203","39","Aki, Kōchi","安芸市"],["39204","39","Nankoku, Kōchi","南国市"],["39205","39","Tosa, Kōchi","土佐市"],["39206","39","Susaki, Kōchi","須崎市"],["39208","39","Sukumo, Kōchi","宿毛市"],["39209","39","Tosashimizu, Kōchi","土佐清水市"],["39210","39","Shimanto, Kōchi (city)","四万十市"],["39211","39","Kōnan, Kōchi","香南市"],["39212","39","Kami, Kōchi","香美市"],["39301","39","Tōyō, Kōchi","東洋町"],["39302","39","Nahari, Kōchi","奈半利町"],["39303","39","Tano, Kōchi","田野町"],["39304","39","Yasuda, Kōchi","安田町"],["39305","39","Kitagawa, Kōchi","北川村"],["39306","39","Umaji, Kōchi","馬路村"],["39307","39","Geisei, Kōchi","芸西村"],["39341","39","Motoyama, Kōchi","本山町"],["39344","39","Ōtoyo, Kōchi","大豊町"],["39363","39","Tosa, Kōchi (town)","土佐町"],["39364","39","Ōkawa, Kōchi","大川村"],["39386","39","Ino, Kōchi","いの町"],["39387","39","Niyodogawa","仁淀川町"],["39401","39","Nakatosa","中土佐町"],["39402","39","Sakawa, Kōchi","佐川町"],["39403","39","Ochi, Kōchi","越知町"],["39405","39","Yusuhara","梼原町"],["39410","39","Hidaka, Kōchi","日高村"],["39411","39","Tsuno, Kōchi","津野町"],["39412","39","Shimanto, Kōchi (town)","四万十町"],["39424","39","Ōtsuki, Kōchi","大月町"],["39427","39","Mihara, Kōchi","三原村"],["39428","39","Kuroshio, Kōchi","黒潮町"],["40100","40","Kitakyushu","北九州市"],["40101","40","Moji-ku, Kitakyūshū","北九州市門司区"],["40103","40","Wakamatsu-ku, Kitakyūshū","北九州市若松区"],["40105","40","Tobata-ku, Kitakyūshū","北九州市戸畑区"],["40106","40","Kokurakita-ku, Kitakyūshū","北九州市小倉北区"],["40107","40","Kokuraminami-ku, Kitakyūshū","北九州市小倉南区"],["40108","40","Yahatahigashi-ku, Kitakyūshū","北九州市八幡東区"],["40109","40","Yahatanishi-ku, Kitakyūshū","北九州市八幡西区"],["40130","40","Fukuoka","福岡市"],["40131","40","Higashi-ku, Fukuoka","福岡市東区"],["40132","40","Hakata-ku, Fukuoka","福岡市博多区"],["40133","40","Chūō-ku, Fukuoka","福岡市中央区"],["40134","40","Minami-ku, Fukuoka","福岡市南区"],["40135","40","Nishi-ku, Fukuoka","福岡市西区"],["40136","40","Jōnan-ku, Fukuoka","福岡市城南区"],["40137","40","Sawara-ku, Fukuoka","福岡市早良区"],["40202","40","Ōmuta, Fukuoka","大牟田市"],["40203","40","Kurume","久留米市"],["40204","40","Nōgata, Fukuoka","直方市"],["40205","40","Iizuka, Fukuoka","飯塚市"],["40206","40","Tagawa, Fukuoka","田川市"],["40207","40","Yanagawa, Fukuoka","柳川市"],["40210","40","Yame","八女市"],["40211","40","Chikugo, Fukuoka","筑後市"],["40212","40","Ōkawa, Fukuoka","大川市"],["40213","40","Yukuhashi, Fukuoka","行橋市"],["40214","40","Buzen, Fukuoka","豊前市"],["40215","40","Nakama, Fukuoka","中間市"],["40216","40","Ogōri, Fukuoka","小郡市"],["40217","40","Chikushino, Fukuoka","筑紫野市"],["40218","40","Kasuga, Fukuoka","春日市"],["40219","40","Ōnojō","大野城市"],["40220","40","Munakata, Fukuoka","宗像市"],["40221","40","Dazaifu, Fukuoka","太宰府市"],["40223","40","Koga, Fukuoka","古賀市"],["40224","40","Fukutsu, Fukuoka","福津市"],["40225","40","Ukiha, Fukuoka","うきは市"],["40226","40","Miyawaka","宮若市"],["40227","40","Kama, Fukuoka","嘉麻市"],["40228","40","Asakura, Fukuoka","朝倉市"],["40229","40","Miyama, Fukuoka","みやま市"],["40230","40","Itoshima, Fukuoka","糸島市"],["40231","40","Nakagawa, Fukuoka","那珂川市"],["40341","40","Umi, Fukuoka","宇美町"],["40342","40","Sasaguri, Fukuoka","篠栗町"],["40343","40","Shime, Fukuoka","志免町"],["40344","40","Sue, Fukuoka","須恵町"],["40345","40","Shingū, Fukuoka","新宮町"],["40348","40","Hisayama, Fukuoka","久山町"],["40349","40","Kasuya, Fukuoka","粕屋町"],["40381","40","Ashiya, Fukuoka","芦屋町"],["40382","40","Mizumaki, Fukuoka","水巻町"],["40383","40","Okagaki, Fukuoka","岡垣町"],["40384","40","Onga, Fukuoka","遠賀町"],["40401","40","Kotake, Fukuoka","小竹町"],["40402","40","Kurate, Fukuoka","鞍手町"],["40421","40","Keisen, Fukuoka","桂川町"],["40447","40","Chikuzen, Fukuoka","筑前町"],["40448","40","Tōhō, Fukuoka","東峰村"],["40503","40","Tachiarai, Fukuoka","大刀洗町"],["40522","40","Ōki, Fukuoka","大木町"],["40544","40","Hirokawa, Fukuoka","広川町"],["40601","40","Kawara, Fukuoka","香春町"],["40602","40","Soeda, Fukuoka","添田町"],["40604","40","Itoda, Fukuoka","糸田町"],["40605","40","Kawasaki, Fukuoka","川崎町"],["40608","40","Ōtō, Fukuoka","大任町"],["40609","40","Aka, Fukuoka","赤村"],["40610","40","Fukuchi, Fukuoka","福智町"],["40621","40","Kanda, Fukuoka","苅田町"],["40625","40","Miyako, Fukuoka","みやこ町"],["40642","40","Yoshitomi, Fukuoka","吉富町"],["40646","40","Kōge, Fukuoka","上毛町"],["40647","40","Chikujō, Fukuoka","築上町"],["41201","41","Saga (city)","佐賀市"],["41202","41","Karatsu, Saga","唐津市"],["41203","41","Tosu, Saga","鳥栖市"],["41204","41","Taku, Saga","多久市"],["41205","41","Imari, Saga","伊万里市"],["41206","41","Takeo, Saga","武雄市"],["41207","41","Kashima, Saga","鹿島市"],["41208","41","Ogi, Saga","小城市"],["41209","41","Ureshino, Saga","嬉野市"],["41210","41","Kanzaki, Saga","神埼市"],["41327","41","Yoshinogari, Saga","吉野ヶ里町"],["41341","41","Kiyama, Saga","基山町"],["41345","41","Kamimine, Saga","上峰町"],["41346","41","Miyaki, Saga","みやき町"],["41387","41","Genkai, Saga","玄海町"],["41401","41","Arita, Saga","有田町"],["41423","41","Ōmachi, Saga","大町町"],["41424","41","Kōhoku, Saga","江北町"],["41425","41","Shiroishi, Saga","白石町"],["41441","41","Tara, Saga","太良町"],["42201","42","Nagasaki","長崎市"],["42202","42","Sasebo","佐世保市"],["42203","42","Shimabara, Nagasaki","島原市"],["42204","42","Isahaya, Nagasaki","諫早市"],["42205","42","Ōmura, Nagasaki","大村市"],["42207","42","Hirado, Nagasaki","平戸市"],["42208","42","Matsuura, Nagasaki","松浦市"],["42209","42","Tsushima, Nagasaki","対馬市"],["42210","42","Iki, Nagasaki","壱岐市"],["42211","42","Gotō, Nagasaki","五島市"],["42212","42","Saikai, Nagasaki","西海市"],["42213","42","Unzen, Nagasaki","雲仙市"],["42214","42","Minamishimabara","南島原市"],["42307","42","Nagayo, Nagasaki","長与町"],["42308","42","Togitsu, Nagasaki","時津町"],["42321","42","Higashisonogi, Nagasaki","東彼杵町"],["42322","42","Kawatana, Nagasaki","川棚町"],["42323","42","Hasami, Nagasaki","波佐見町"],["42383","42","Ojika, Nagasaki","小値賀町"],["42391","42","Saza, Nagasaki","佐々町"],["42411","42","Shin-Kamigotō","新上五島町"],["43100","43","Kumamoto","熊本市"],["43101","43","Chūō-ku, Kumamoto","熊本市中央区"],["43102","43","Higashi-ku, Kumamoto","熊本市東区"],["43103","43","Nishi-ku, Kumamoto","熊本市西区"],["43104","43","Minami-ku, Kumamoto","熊本市南区"],["43105","43","Kita-ku, Kumamoto","熊本市北区"],["43202","43","Yatsushiro","八代市"],["43203","43","Hitoyoshi, Kumamoto","人吉市"],["43204","43","Arao, Kumamoto","荒尾市"],["43205","43","Minamata, Kumamoto","水俣市"],["43206","43","Tamana, Kumamoto","玉名市"],["43208","43","Yamaga, Kumamoto","山鹿市"],["43210","43","Kikuchi, Kumamoto","菊池市"],["43211","43","Uto, Kumamoto","宇土市"],["43212","43","Kami-Amakusa","上天草市"],["43213","43","Uki, Kumamoto","宇城市"],["43214","43","Aso, Kumamoto","阿蘇市"],["43215","43","Amakusa, Kumamoto","天草市"],["43216","43","Kōshi, Kumamoto","合志市"],["43348","43","Misato, Kumamoto","美里町"],["43364","43","Gyokutō, Kumamoto","玉東町"],["43367","43","Nankan, Kumamoto","南関町"],["43368","43","Nagasu, Kumamoto","長洲町"],["43369","43","Nagomi, Kumamoto","和水町"],["43403","43","Ōzu, Kumamoto","大津町"],["43404","43","Kikuyō, Kumamoto","菊陽町"],["43423","43","Minamioguni, Kumamoto","南小国町"],["43424","43","Oguni, Kumamoto","小国町"],["43425","43","Ubuyama, Kumamoto","産山村"],["43428","43","Takamori, Kumamoto","高森町"],["43432","43","Nishihara, Kumamoto","西原村"],["43433","43","Minamiaso, Kumamoto","南阿蘇村"],["43441","43","Mifune, Kumamoto","御船町"],["43442","43","Kashima, Kumamoto","嘉島町"],["43443","43","Mashiki, Kumamoto","益城町"],["43444","43","Kōsa, Kumamoto","甲佐町"],["43447","43","Yamato, Kumamoto","山都町"],["43468","43","Hikawa, Kumamoto","氷川町"],["43482","43","Ashikita, Kumamoto","芦北町"],["43484","43","Tsunagi, Kumamoto","津奈木町"],["43501","43","Nishiki, Kumamoto","錦町"],["43505","43","Taragi, Kumamoto","多良木町"],["43506","43","Yunomae, Kumamoto","湯前町"],["43507","43","Mizukami, Kumamoto","水上村"],["43510","43","Sagara, Kumamoto","相良村"],["43511","43","Itsuki, Kumamoto","五木村"],["43512","43","Yamae, Kumamoto","山江村"],["43513","43","Kuma, Kumamoto","球磨村"],["43514","43","Asagiri, Kumamoto","あさぎり町"],["43531","43","Reihoku, Kumamoto","苓北町"],["44201","44","Ōita (city)","大分市"],["44202","44","Beppu","別府市"],["44203","44","Nakatsu, Ōita","中津市"],["44204","44","Hita, Ōita","日田市"],["44205","44","Saiki, Ōita","佐伯市"],["44206","44","Usuki, Ōita","臼杵市"],["44207","44","Tsukumi, Ōita","津久見市"],["44208","44","Taketa, Ōita","竹田市"],["44209","44","Bungotakada, Ōita","豊後高田市"],["44210","44","Kitsuki, Ōita","杵築市"],["44211","44","Usa, Ōita","宇佐市"],["44212","44","Bungo-Ōno","豊後大野市"],["44213","44","Yufu","由布市"],["44214","44","Kunisaki","国東市"],["44322","44","Himeshima, Ōita","姫島村"],["44341","44","Hiji","日出町"],["44461","44","Kokonoe, Ōita","九重町"],["44462","44","Kusu, Ōita","玖珠町"],["45201","45","Miyazaki (city)","宮崎市"],["45202","45","Miyakonojō","都城市"],["45203","45","Nobeoka","延岡市"],["45204","45","Nichinan, Miyazaki","日南市"],["45205","45","Kobayashi, Miyazaki","小林市"],["45206","45","Hyūga, Miyazaki","日向市"],["45207","45","Kushima, Miyazaki","串間市"],["45208","45","Saito, Miyazaki","西都市"],["45209","45","Ebino, Miyazaki","えびの市"],["45341","45","Mimata, Miyazaki","三股町"],["45361","45","Takaharu, Miyazaki","高原町"],["45382","45","Kunitomi, Miyazaki","国富町"],["45383","45","Aya, Miyazaki","綾町"],["45401","45","Takanabe, Miyazaki","高鍋町"],["45402","45","Shintomi, Miyazaki","新富町"],["45403","45","Nishimera, Miyazaki","西米良村"],["45404","45","Kijō, Miyazaki","木城町"],["45405","45","Kawaminami, Miyazaki","川南町"],["45406","45","Tsuno, Miyazaki","都農町"],["45421","45","Kadogawa, Miyazaki","門川町"],["45429","45","Morotsuka, Miyazaki","諸塚村"],["45430","45","Shiiba, Miyazaki","椎葉村"],["45431","45","Misato, Miyazaki","美郷町"],["45441","45","Takachiho, Miyazaki","高千穂町"],["45442","45","Hinokage, Miyazaki","日之影町"],["45443","45","Gokase, Miyazaki","五ヶ瀬町"],["46201","46","Kagoshima","鹿児島市"],["46203","46","Kanoya, Kagoshima","鹿屋市"],["46204","46","Makurazaki, Kagoshima","枕崎市"],["46206","46","Akune, Kagoshima","阿久根市"],["46208","46","Izumi, Kagoshima","出水市"],["46210","46","Ibusuki","指宿市"],["46213","46","Nishinoomote, Kagoshima","西之表市"],["46214","46","Tarumizu, Kagoshima","垂水市"],["46215","46","Satsumasendai, Kagoshima","薩摩川内市"],["46216","46","Hioki, Kagoshima","日置市"],["46217","46","Soo, Kagoshima","曽於市"],["46218","46","Kirishima, Kagoshima","霧島市"],["46219","46","Ichikikushikino","いちき串木野市"],["46220","46","Minamisatsuma","南さつま市"],["46221","46","Shibushi, Kagoshima","志布志市"],["46222","46","Amami, Kagoshima","奄美市"],["46223","46","Minamikyūshū","南九州市"],["46224","46","Isa, Kagoshima","伊佐市"],["46225","46","Aira, Kagoshima","姶良市"],["46303","46","Mishima, Kagoshima","三島村"],["46304","46","Toshima, Kagoshima","十島村"],["46392","46","Satsuma, Kagoshima","さつま町"],["46404","46","Nagashima, Kagoshima","長島町"],["46452","46","Yūsui, Kagoshima","湧水町"],["46468","46","Ōsaki, Kagoshima","大崎町"],["46482","46","Higashikushira, Kagoshima","東串良町"],["46490","46","Kinkō, Kagoshima","錦江町"],["46491","46","Minamiōsumi, Kagoshima","南大隅町"],["46492","46","Kimotsuki, Kagoshima","肝付町"],["46501","46","Nakatane, Kagoshima","中種子町"],["46502","46","Minamitane, Kagoshima","南種子町"],["46505","46","Yakushima, Kagoshima","屋久島町"],["46523","46","Yamato, Kagoshima","大和村"],["46524","46","Uken","宇検村"],["46525","46","Setouchi, Kagoshima","瀬戸内町"],["46527","46","Tatsugō, Kagoshima","龍郷町"],["46529","46","Kikai, Kagoshima","喜界町"],["46530","46","Tokunoshima, Kagoshima","徳之島町"],["46531","46","Amagi, Kagoshima","天城町"],["46532","46","Isen, Kagoshima","伊仙町"],["46533","46","Wadomari, Kagoshima","和泊町"],["46534","46","China, Kagoshima","知名町"],["46535","46","Yoron, Kagoshima","与論町"],["47201","47","Naha","那覇市"],["47205","47","Ginowan, Okinawa","宜野湾市"],["47207","47","Ishigaki, Okinawa","石垣市"],["47208","47","Urasoe, Okinawa","浦添市"],["47209","47","Nago","名護市"],["47210","47","Itoman, Okinawa","糸満市"],["47211","47","Okinawa (city)","沖縄市"],["47212","47","Tomigusuku, Okinawa","豊見城市"],["47213","47","Uruma","うるま市"],["47214","47","Miyakojima, Okinawa","宮古島市"],["47215","47","Nanjō","南城市"],["47301","47","Kunigami, Okinawa","国頭村"],["47302","47","Ōgimi","大宜味村"],["47303","47","Higashi, Okinawa","東村"],["47306","47","Nakijin, Okinawa","今帰仁村"],["47308","47","Motobu, Okinawa","本部町"],["47311","47","Onna, Okinawa","恩納村"],["47313","47","Ginoza, Okinawa","宜野座村"],["47314","47","Kin, Okinawa","金武町"],["47315","47","Ie, Okinawa","伊江村"],["47324","47","Yomitan","読谷村"],["47325","47","Kadena, Okinawa","嘉手納町"],["47326","47","Chatan, Okinawa","北谷町"],["47327","47","Kitanakagusuku, Okinawa","北中城村"],["47328","47","Nakagusuku, Okinawa","中城村"],["47329","47","Nishihara, Okinawa","西原町"],["47348","47","Yonabaru, Okinawa","与那原町"],["47350","47","Haebaru, Okinawa","南風原町"],["47353","47","Tokashiki, Okinawa","渡嘉敷村"],["47354","47","Zamami, Okinawa","座間味村"],["47355","47","Aguni, Okinawa","粟国村"],["47356","47","Tonaki, Okinawa","渡名喜村"],["47357","47","Minamidaitō, Okinawa","南大東村"],["47358","47","Kitadaitō, Okinawa","北大東村"],["47359","47","Iheya, Okinawa","伊平屋村"],["47360","47","Izena, Okinawa","伊是名村"],["47361","47","Kumejima, Okinawa","久米島町"],["47362","47","Yaese, Okinawa","八重瀬町"],["47375","47","Tarama, Okinawa","多良間村"],["47381","47","Taketomi, Okinawa","竹富町"],["47382","47","Yonaguni, Okinawa","与那国町"]];
+const prefectures=['Hokkaido','Aomori','Iwate','Miyagi','Akita','Yamagata','Fukushima','Ibaraki','Tochigi','Gunma','Saitama','Chiba','Tokyo','Kanagawa','Niigata','Toyama','Ishikawa','Fukui','Yamanashi','Nagano','Gifu','Shizuoka','Aichi','Mie','Shiga','Kyoto','Osaka','Hyogo','Nara','Wakayama','Tottori','Shimane','Okayama','Hiroshima','Yamaguchi','Tokushima','Kagawa','Ehime','Kochi','Fukuoka','Saga','Nagasaki','Kumamoto','Oita','Miyazaki','Kagoshima','Okinawa'];
+const paletteSets=[
+ ['#a8aebd','#8998ab','#c1b5b5','#8996aa','#b0b5b8'],
+ ['#b9b5aa','#9daeb7','#d0bdae','#a4aab4','#b7bab3'],
+ ['#b3a99a','#c5b5a0','#a9b3ae','#c7b8ae','#9fa8ae'],
+ ['#a6b8be','#b4bdc1','#c2c5bf','#98aeb9','#c5b7b5']
+];
+const zones=[
+ {name:'Tokyo',ja:'東京',code:'13000',note:'Metropolitan district',theme:'metro'},
+ {name:'Tokyo · Shinjuku',ja:'新宿区',code:'13104',note:'Tokyo',theme:'metro'},
+ {name:'Osaka',ja:'大阪市',code:'27100',note:'Osaka',theme:'heritage'},
+ {name:'Kyoto',ja:'京都市',code:'26100',note:'Kyoto',theme:'heritage'},
+ {name:'Yokohama',ja:'横浜市',code:'14100',note:'Kanagawa',theme:'harbor'},
+ {name:'Tokyo · Shibuya',ja:'渋谷区',code:'13113',note:'Tokyo',theme:'metro'}
+];
+let usedCodes=new Set(zones.map(z=>z.code));
+for(let [code,pref,name,ja] of jpMunicipalities){
+ if(usedCodes.has(code))continue;
+ usedCodes.add(code);
+ let v=Number(code),theme=[...['札幌市','名古屋市','福岡市','仙台市','広島市','千葉市']].includes(ja)?'metro':
+ ['神戸市','那覇市','函館市','長崎市','北九州市'].includes(ja)?'harbor':
+ ['奈良市','金沢市','姫路市','松本市','鎌倉市'].includes(ja)?'heritage':'neighborhood';
+ zones.push({name,ja,code,note:prefectures[Number(pref)-1]||'Japan',theme});
+}
+for(let z of zones){
+ z.country='Japan';z.profile=2;
+ z.fog=z.theme==='metro'?[.41,.48,.62]:z.theme==='harbor'?[.64,.75,.82]:[.70,.78,.82];
+ z.sun=[-.55,.79,-.34];z.evening=z.theme==='metro'?1:.18;
+ z.walls=paletteSets[z.theme==='metro'?0:z.theme==='heritage'?2:z.theme==='harbor'?3:1];
+ z.roof='#586571';z.leaf='#59845b';z.sign=4;
+}
+const localNames=Object.fromEntries(zones.map(z=>[z.name,z.ja]));
+const regionStyle=()=>2;
+const shopWords={ja:['お茶と軽食','食品スーパー','薬局','本屋','果物店','洋服店','和菓子店','携帯ショップ','靴屋','ベーカリー','青果市場','美容室','カフェ','修理店']};
+const shopEn=['TEA & SNACKS','DAILY MART','PHARMACY','BOOK SHOP','FRUIT MARKET','CLOTHING','SWEET SHOP','MOBILE SHOP','FOOTWEAR','BAKERY','VEGETABLES','SALON','CAFE','REPAIR SHOP'];
+function language(){return 'ja';}
+
+const WORLD_HALF=240,GRID=48;
+function isParkBlock(i,j){return Math.abs((i*31+j*17+i*j*11+1000)%19)===0||(i===1&&j===1);}
+function paintSigns(){
+ let c=document.createElement('canvas');c.width=c.height=1024;let x=c.getContext('2d'),z=zones[zone];
+ let specialties={
+ '13000':[['電子街','ELECTRONICS'],['喫茶店','COFFEE HOUSE'],['書店','BOOKS'],['文具店','STATIONERY']],
+ '13104':[['ラーメン','RAMEN'],['珈琲店','COFFEE'],['楽器店','MUSIC SHOP']],
+ '13113':[['古着店','VINTAGE'],['カフェ','CAFE'],['レコード店','RECORDS']],
+ '27100':[['たこ焼き','TAKOYAKI'],['串かつ','SKEWERS'],['お好み焼き','OKONOMIYAKI']],
+ '26100':[['抹茶屋','MATCHA'],['京菓子','KYOTO SWEETS'],['陶器店','CERAMICS']],
+ '14100':[['港の喫茶','HARBOR CAFE'],['洋菓子店','PASTRY'],['雑貨店','GIFT SHOP']],
+ '01100':[['乳製品','DAIRY'],['スープカレー','SOUP CURRY'],['菓子店','SWEETS']],
+ '40130':[['屋台ラーメン','RAMEN'],['明太子','MENTAIKO'],['茶舗','TEA SHOP']],
+ '34100':[['お好み焼き','OKONOMIYAKI'],['牡蠣料理','OYSTER CAFE']]
+ };
+ let native=localNames[z.name]||z.name,local=shopWords[language()].map((v,i)=>[v,shopEn[i]]);
+ let chosen=specialties[z.code]|| (z.theme==='heritage'?[['和菓子','JAPANESE SWEETS'],['茶舗','TEA SHOP'],['工芸店','CRAFTS']]:
+ z.theme==='harbor'?[['海辺カフェ','SEASIDE CAFE'],['魚市場','FISH MARKET']]:[['地元の八百屋','LOCAL PRODUCE'],['喫茶店','COFFEE HOUSE']]);
+ local=[...chosen,...local].slice(0,14);
+ let shades=['#164e61','#874528','#16635a','#274875','#653359','#9b3543','#28624c','#554781'];
+ for(let i=0;i<16;i++){
+ let a=i%4*256,b=Math.floor(i/4)*256;x.fillStyle=shades[i%8];x.fillRect(a,b,256,256);
+ x.strokeStyle='#f1d9a5';x.lineWidth=4;x.strokeRect(a+8,b+13,240,230);
+ x.textAlign='center';x.textBaseline='middle';x.fillStyle='#fff5da';
+ let label=i===0?native:i===1?native:local[i-2][0];
+ let english=i===0?z.name.toUpperCase():i===1?'CITY DISTRICT':
+ local[i-2][1];
+ x.font='bold 36px "Yu Gothic","Meiryo",sans-serif';x.fillText(label,a+128,b+95,222);
+ x.fillStyle='#d8f4ff';x.font='bold 24px "Segoe UI",sans-serif';x.fillText(english,a+128,b+158,220);
+ x.fillStyle='#e7b967';x.fillRect(a+34,b+199,188,3);
+ }
+ gl.bindTexture(gl.TEXTURE_2D,atlasTex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
+ gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);gl.generateMipmap(gl.TEXTURE_2D);
+}
+let zone=0, seed=1, fixed=[],blocks=[],solidProps=[],particles=[],shots=[],bursts=[],people=[],crowdTime=0,uiMode='en',score=0,dirty=true,uid=0,roofGone=new Set();
+function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}
+const pick=a=>a[Math.floor(random()*a.length)], range=(a,b)=>a+(b-a)*random();
+function obj(list,p,s,c,k=0,y=0,x=0,z=0,variation=0,sign=0,shape='box'){
+ list.push({p,s,c,k,y,x,z,variation,sign,shape});
+}
+function scenery(p,s,c,k=0,y=0,x=0,z=0,variation=0,sign=0,shape='box'){
+ obj(fixed,p,s,c,k,y,x,z,variation,sign,shape);
+}
+function block(p,s,c,group,col,level,kind=1){
+ blocks.push({p,s,c,k:kind,y:0,x:0,z:0,variation:group,sign:0,shape:'box',group,col,level,alive:true});
+}
+function solidProp(p,s){solidProps.push({p,s,alive:true,staticProp:true});}
+function building(cx,cz,w,d,floors,c,style=0){
+ let group=++uid, nx=3,nz=3, h=3.15;
+ for(let l=0;l<floors;l++)for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){
+ let p=[cx-w/2+(i+.5)*w/nx,.28+(l+.5)*h,cz-d/2+(j+.5)*d/nz];
+ block(p,[w/nx-.025,h-.018,d/nz-.025],c,group,i*nz+j,l,style===1?2:1);
+ }
+ // Roof equipment is kept within the footprint of each structure.
+ let roofStart=fixed.length,top=.28+floors*h;
+ // Cornices, glazing, shop fronts and street-facing signs.
+ for(let side of [-1,1]){
+ let zz=cz+side*(d/2+.12),xx=cx+side*(w/2+.12);
+ if(style===0){
+ for(let l=1;l<floors;l++){
+ let y=.28+l*h;
+ scenery([cx,y,zz],[w+.35,.16,.36],c,7);
+ scenery([xx,y,cz],[.36,.16,d+.35],c,7);
+ }
+ }else{
+ for(let t=-1;t<=1;t++){
+ scenery([cx+t*w*.32,top*.5,zz],[.20,top,.28],'#758490',7);
+ scenery([xx,top*.5,cz+t*d*.32],[.28,top,.20],'#758490',7);
+ }
+ }
+ scenery([cx,1.65,zz],[w*.84,2.35,.20],'#456776',2);
+ scenery([xx,1.65,cz],[.20,2.35,d*.84],'#456776',2);
+ scenery([cx,2.95,zz+side*.36],[w*.90,.20,1.1],zones[zone].roof,7);
+ scenery([xx+side*.36,2.95,cz],[1.1,.20,d*.90],zones[zone].roof,7);
+ for(let t=-2;t<=2;t++){
+ scenery([cx+t*w*.16,1.6,zz+side*.13],[.13,2.5,.23],'#6b7476',7);
+ scenery([xx+side*.13,1.6,cz+t*d*.16],[.23,2.5,.13],'#6b7476',7);
+ }
+ if(zones[zone].theme==='metro'){
+ let neon=pick(['#ff579c','#42ddf2','#ffb55d']);
+ scenery([cx,3.12,zz+side*.45],[w*.88,.09,.16],neon,9);
+ scenery([xx+side*.45,3.12,cz],[.16,.09,d*.88],neon,9);
+ scenery([cx+side*w*.44,top*.55,zz+side*.08],[.15,top*.85,.18],neon,9);
+ }
+ }
+ scenery([cx,4.12,cz+d/2+.28],[Math.min(5.5,w*.4),1.38,.14],'#ffffff',5,0,0,0,0,2+Math.floor(random()*14));
+ scenery([cx-w/2-.28,4.12,cz],[Math.min(5.5,d*.4),1.38,.14],'#ffffff',5,-Math.PI/2,0,0,0,2+Math.floor(random()*14));
+ // Street-facing shop details, attached to this building's destruction group.
+ if(style===0){
+ let aw=pick(['#53765f','#9b5548','#477689','#b89b6a']);
+ for(let t=0;t<10;t++){
+ let px=cx-w*.40+(t+.5)*w*.08;
+ scenery([px,3.10,cz+d/2+.72],[w*.08,.12,1.30],t%2?aw:'#ded0a9',7,0,.08);
+ }
+ for(let t=-2;t<=2;t++){
+ let px=cx+t*w*.145;
+ scenery([px,1.0,cz+d/2+.18],[w*.12,.11,.42],'#798285',7);
+ for(let a=-1;a<=1;a++)scenery([px+a*w*.032,1.18,cz+d/2+.21],[w*.026,.27,.26],
+ pick(['#bfa36b','#a07753','#7e9973','#c18b69']),7);
+ }
+ if(random()<.45){
+ let bx=cx+w*.32,bz=cz+d/2+1.45;
+ for(let a of [-1,1])scenery([bx+a*.63,.62,bz],[.62,.08,.62],'#46535b',7,0,Math.PI/2,0,0,0,'ring');
+ scenery([bx,.72,bz],[1.23,.065,.07],'#8d5851',7,0,0,.20);
+ scenery([bx+.43,.98,bz],[.06,.62,.06],'#606c71',7,0,0,-.22);
+ scenery([bx+.43,1.26,bz],[.06,.06,.44],'#606c71',7);
+ }
+ }
+ if(zones[zone].theme==='metro'){
+ let side=random()<.5?1:-1;
+ scenery([cx+side*w*.34,Math.min(top-2,9),cz+d/2+.35],[Math.min(3.2,w*.18),4.8,.18],'#ffffff',5,0,0,0,0,2+Math.floor(random()*14));
+ scenery([cx-w*.34,3.35,cz+d/2+.45],[w*.22,.12,.25],'#ff75ac',9);
+ }
+ scenery([cx,top+.14,cz],[w+.28,.28,d+.28],zones[zone].roof,7);
+ for(let side of [-1,1]){
+ scenery([cx+side*(w/2-.15),top+.48,cz],[.3,.7,d],c,7);
+ scenery([cx,top+.48,cz+side*(d/2-.15)],[w,.7,.3],c,7);
+ }
+ scenery([cx-w*.2,top+.65,cz],[w*.25,1.2,d*.26],'#66727b',7);
+ for(let q=0;q<3;q++)scenery([cx-w*.2,top+1.28,cz+(q-1)*d*.065],[w*.21,.09,.16],'#303e48',7);
+ if(floors>5){
+ scenery([cx+w*.22,top+1,cz-d*.23],[.16,2,.16],'#657783',7);
+ scenery([cx+w*.22,top+2.05,cz-d*.23],[.28,.26,.28],'#ff5e4b',9,0,0,0,0,0,'ball');
+ }
+ if(regionStyle()===0||regionStyle()===3){
+ scenery([cx+w*.25,top+.85,cz+d*.25],[2.0,1.6,2.0],'#6c7472',7,0,0,0,0,0,'round');
+ scenery([cx+w*.25,top+1.68,cz+d*.25],[2.1,.18,2.1],'#555e60',7,0,0,0,0,0,'round');
+ }
+ for(let i=roofStart;i<fixed.length;i++)fixed[i].owner=group;
+}
+function tree(x,z,scale=1,base=.29){
+ solidProp([x,base+1.5*scale,z],[.42*scale,3*scale,.42*scale]);
+ scenery([x,base+.22,z],[2.5,.44,2.5],'#626d64',6);
+ scenery([x,base+.47,z],[2.1,.12,2.1],'#526343',8);
+ scenery([x,base+1.8*scale,z],[.32*scale,2.9*scale,.32*scale],'#705542',7,0,0,0,0,0,'round');
+ let leaf=zones[zone].leaf;
+ for(let i=0;i<5;i++){
+ let a=i*1.2566, r=i===0?0:scale*.86;
+ scenery([x+Math.cos(a)*r,base+3.3*scale+(i===0?1:.1)*scale,z+Math.sin(a)*r],
+ [2.2*scale,2.2*scale,2.2*scale],leaf,4,0,0,0,0,0,'ball');
+ }
+ if(scale<1.04)for(let i=0;i<7;i++){
+ let a=i*2.3999,r=1.25*scale;
+ scenery([x+Math.cos(a)*r,base+(3.5+(i%3)*.35)*scale,z+Math.sin(a)*r],
+ [1.05*scale,1.05*scale,1.05*scale],leaf,4,0,0,0,0,0,'ball');
+ }
+}
+function lamp(x,z,flip=1){
+ scenery([x,.36,z],[.7,.3,.7],'#52616a',7);
+ scenery([x,3.2,z],[.14,5.9,.14],'#455863',7,0,0,0,0,0,'round');
+ scenery([x+flip*.6,6.1,z],[1.4,.13,.16],'#455863',7);
+ scenery([x+flip*1.15,6.04,z],[.8,.15,.38],'#d7e4df',9);
+}
+function signalPole(x,z){
+ solidProp([x,2.5,z],[.20,5,.20]);
+ scenery([x,2.65,z],[.16,5.3,.16],'#606e73',7,0,0,0,0,0,'round');
+ scenery([x-1.1,5.10,z],[2.3,.14,.14],'#606e73',7);
+ scenery([x-1.85,4.95,z],[1.45,.47,.42],'#33434a',7);
+ for(let i=0;i<3;i++)
+ scenery([x-2.32+i*.47,4.95,z+.23],[.31,.31,.06],['#315e57','#715737','#743b38'][i],7,0,0,0,0,0,'ball');
+}
+function utilityLine(x,z,connect){
+ solidProp([x,3.5,z],[.30,7,.30]);
+ scenery([x,3.65,z],[.24,7.3,.24],'#766e60',10,0,0,0,0,0,'round');
+ scenery([x,6.85,z],[1.65,.13,.13],'#626b70',7);
+ for(let a of [-.65,0,.65]){
+ scenery([x+a,7.05,z],[.15,.29,.15],'#a2ada7',7,0,0,0,0,0,'round');
+ if(!connect)continue;
+ for(let j=0;j<4;j++){
+ let t=j/4,u=(j+1)/4;
+ let p=[x+a,7.18-Math.sin(t*Math.PI)*1.1,z+t*48],q=[x+a,7.18-Math.sin(u*Math.PI)*1.1,z+u*48];
+ let d=sub(q,p),n=norm(d);
+ scenery(mul(add(p,q),.5),[.025,Math.hypot(...d),.025],'#444d51',7,Math.atan2(n[0],n[2]),Math.acos(clamp(n[1],-1,1)),0,0,0,'round');
+ }
+ }
+}
+function signboard(x,y,z,w,h,index){
+ scenery([x,y,z],[w,h,.12],'#ffffff',5,0,0,0,0,index);
+}
+function marketStall(x,z,index){
+ let awning=pick(['#d99a45','#b95742','#4a8a83','#44779b']);
+ scenery([x,.72,z],[2.5,.8,1.35],'#826044',7);
+ scenery([x,1.15,z],[2.7,.13,1.5],'#a78d68',7);
+ for(let a of [-1,1])for(let b of [-1,1])
+ scenery([x+a*1.22,1.6,z+b*.62],[.075,2.7,.075],'#655647',7);
+ for(let a=0;a<8;a++)scenery([x-1.38+(a+.5)*.345,2.97,z],[.35,.12,1.85],a%2?awning:'#e7d5a6',7,0,.05);
+ for(let i=0;i<8;i++)scenery([x-.95+(i%4)*.59,1.32,z+(i<4?-.28:.28)],[.38,.29,.38],
+ pick(['#da8c36','#a8ad44','#bc5242']),7,0,0,0,0,0,'ball');
+ signboard(x,2.52,z+.94,2.45,.72,index);
+}
+function urbanRail(){
+ let z=0;
+ for(let x=-228;x<=228;x+=24){
+ scenery([x,3.45,z],[1.05,6.9,1.25],'#92938b',10);
+ scenery([x,6.7,z],[1.7,.65,3.9],'#a4a69e',10);
+ }
+ scenery([0,7.25,z],[476,.72,4.0],'#969c98',10);
+ for(let a of [-1,1]){
+ scenery([0,7.70,z+a*1.18],[476,.12,.12],'#586570',7);
+ scenery([0,7.83,z+a*1.87],[476,.5,.14],'#b5b6ac',10);
+ }
+ for(let x=-236;x<236;x+=1.4)scenery([x,7.64,z],[.18,.10,2.8],'#686e70',7);
+ for(let n=0;n<3;n++){
+ let x=-27+n*12.2;
+ scenery([x,9.0,z],[11.6,2.25,2.9],'#d3d9d9',7);
+ scenery([x,10.17,z],[11.3,.21,2.8],'#a6b5bc',7);
+ for(let a of [-1,1]){
+ scenery([x,9.32,z+a*1.46],[10.7,.90,.06],'#385b70',2);
+ scenery([x,8.60,z+a*1.48],[11.4,.20,.07],'#2677a6',7);
+ for(let t=-4;t<=4;t+=2)scenery([x+t,9.31,z+a*1.50],[.09,.95,.06],'#b2c4cc',7);
+ }
+ signboard(x,9.24,z+1.53,2.2,.72,0);
+ }
+}
+function parkedVehicle(x,z,kind){
+ solidProp([x,kind==='bus'?1.4:.7,z],kind==='bus'?[2.3,2.8,7.6]:[1.7,1.4,3.7]);
+ function part(p,s,c,k=7,shape='box',rx=0,rz=0){
+ scenery([x+p[0],p[1],z+p[2]],s,c,k,0,rx,rz,0,0,shape);
+ }
+ function wheel(a,b,r=.48){part([a,r/2+.035,b],[r,.15,r],'#26323a',7,'round',0,Math.PI/2);}
+ if(kind==='bus'){
+ let paint='#b8c6d2';
+ part([0,1.57,0],[2.3,2.45,7.6],paint);
+ part([0,2.83,0],[2.32,.20,7.5],'#d9d8c5');
+ for(let a of [-1,1]){
+ part([a*1.16,2.07,0],[.06,1.05,6.9],'#315364',2);
+ part([a*1.17,1.40,0],[.07,.13,7.3],'#4472ad');
+ for(let b=-3;b<=3;b+=1.2)part([a*1.20,2.08,b],[.07,1.1,.075],'#9ca8aa');
+ for(let b of [-2.5,2.5])wheel(a*1.16,b,.86);
+ }
+ part([0,2.08,-3.81],[1.9,1.1,.08],'#37586a',2);
+ }else{
+ part([0,.63,0],[1.62,.57,3.15],'#34424e');
+ part([0,1.08,.11],[1.46,.55,1.63],'#42667b',2);
+ part([0,1.38,.11],[1.48,.12,1.7],'#354653');
+ part([0,1.5,.1],[.46,.20,.25],'#f2e2a3',9);
+ for(let a of [-.8,.8])for(let b of [-1,1])wheel(a,b,.52);
+ }
+}
+function vending(x,z){
+ scenery([x,1.30,z],[.88,1.95,.65],'#b9c5ca',7);
+ scenery([x,1.53,z+.335],[.72,1.18,.06],'#a4dbef',9);
+ for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)
+ scenery([x+a*.20,1.54+b*.29,z+.38],[.12,.18,.05],pick(['#e7a353','#527ca9','#e0d0a1']),7);
+ scenery([x,.82,z+.34],[.48,.14,.07],'#344650',7);
+}
+function palm(x,z){
+ scenery([x,.36,z],[2.1,.22,2.1],'#8d8d79',6);
+ scenery([x,2.7,z],[.34,4.8,.34],'#8b7458',10,0,0,.035,0,0,'round');
+ for(let i=0;i<8;i++){
+ let a=i*Math.PI/4;
+ scenery([x+Math.sin(a)*1.05,5.0,z+Math.cos(a)*1.05],[.52,.27,2.7],
+ '#63804d',4,a,.20,0,0,0,'ball');
+ }
+}
+function waterfront(){
+ scenery([-416,.055,0],[380,.06,1000],'#36798a',12);
+ scenery([-211,.12,0],[29,.32,480],'#b3a895',6);
+ scenery([-225,.30,0],[1,.45,480],'#898778',10);
+ for(let z=-236;z<=236;z+=7){
+ scenery([-224.8,.84,z],[.11,1.05,.11],'#617176',7);
+ scenery([-224.8,1.32,z+3.5],[.09,.09,7],'#788589',7);
+ if(Math.round(z+236)%14===0)palm(-218,z);
+ }
+ // Harbor observation wheel
+ scenery([-211,.42,24],[13,.30,12],'#92988f',6);
+ scenery([-211,4.4,24],[.28,8.5,.28],'#b6c1c6',7,0,0,.28);
+ scenery([-211,4.4,24],[.28,8.5,.28],'#b6c1c6',7,0,0,-.28);
+ scenery([-211,9,24],[13,1,13],'#c8d2d6',7,0,Math.PI/2,0,0,0,'ring');
+ for(let i=0;i<12;i++){
+ let a=i*Math.PI/6;
+ scenery([-211+Math.sin(a)*3.1,9+Math.cos(a)*3.1,24],[.10,6.2,.10],'#c8d2d6',7,0,0,-a);
+ scenery([-211+Math.sin(a)*6.4,9+Math.cos(a)*6.4-.45,24],[.95,1.05,1.2],'#6597b3',7);
+ }
+}
+function park(cx,cz){
+ scenery([cx,.30,cz],[33,.16,33],'#6b8658',8);
+ scenery([cx,.40,cz],[3,.13,33],'#a59e8d',6);
+ scenery([cx,.40,cz],[33,.13,3],'#a59e8d',6);
+ for(let a of [-1,1])for(let b of [-1,1])for(let k=0;k<2;k++)tree(cx+a*(6+k*7),cz+b*(7+k*3),range(.8,1.2),.4);
+ for(let a of [-1,1])for(let b of [-1,1]){
+ scenery([cx+a*3,.88,cz+b*8],[1.6,.2,.55],'#927451',7);
+ scenery([cx+a*3,.63,cz+b*8],[1.2,.5,.35],'#49535a',7);
+ }
+}
+function pagoda(cx,cz){
+ let g=++uid,start=fixed.length;
+ for(let l=0;l<5;l++){
+ let w=15-l*1.7, y=.3+l*4.8;
+ for(let i=0;i<3;i++)for(let j=0;j<3;j++)
+ block([cx+(i-1)*w/3,y+1.65,cz+(j-1)*w/3],[w/3-.02,3.25,w/3-.02],'#ad6249',g,i*3+j,l,10);
+ scenery([cx,y+3.35,cz],[w+2,.22,w+2],'#47545e',7);
+ scenery([cx,y+4.03,cz],[w+2,1.35,w+2],'#52626d',11,0,0,0,0,0,'hip');
+ for(let side of [-1,1]){
+ for(let t=-2;t<=2;t++){
+ let p=t*w*.18;
+ scenery([cx+p,y+1.65,cz+side*(w/2+.05)],[.16,3.2,.18],'#783d32',7);
+ scenery([cx+side*(w/2+.05),y+1.65,cz+p],[.18,3.2,.16],'#783d32',7);
+ }
+ for(let h of [1.0,2.6]){
+ scenery([cx,y+h,cz+side*(w/2+.09)],[w,.13,.20],'#743c31',7);
+ scenery([cx+side*(w/2+.09),y+h,cz],[.20,.13,w],'#743c31',7);
+ }
+ }
+ for(let a of [-1,1])for(let b of [-1,1])
+ scenery([cx+a*(w/2+.68),y+3.75,cz+b*(w/2+.68)],[.65,.27,.65],'#53646c',7);
+ }
+ scenery([cx,25.2,cz],[.25,3,.25],'#a78c58',7,0,0,0,0,0,'round');
+ for(let i=start;i<fixed.length;i++)fixed[i].owner=g;
+}
+function castle(cx,cz){
+ let g=++uid,start=fixed.length;
+ for(let l=0;l<5;l++){
+ let w=19-l*2.3,y=.3+l*3.65,c=l===0?'#a49d90':'#e1d9c5';
+ for(let i=0;i<4;i++)for(let j=0;j<4;j++)
+ block([cx+(i-1.5)*w/4,y+1.45,cz+(j-1.5)*w/4],[w/4-.02,2.88,w/4-.02],c,g,i*4+j,l,l===0?10:1);
+ scenery([cx,y+3.13,cz],[w+1.6,.28,w+1.6],'#425962',7);
+ scenery([cx,y+3.60,cz],[w+1.8,.85,w+1.8],'#52736e',11,0,0,0,0,0,'hip');
+ for(let a of [-1,1])for(let b of [-1,1])
+ scenery([cx+a*(w/2+.5),y+3.46,cz+b*(w/2+.5)],[.52,.24,.52],'#b6a16a',7);
+ }
+ scenery([cx,19.05,cz],[.28,1.3,.28],'#c6a75e',7,0,0,0,0,0,'round');
+ for(let i=start;i<fixed.length;i++)fixed[i].owner=g;
+}
+function tower(cx,cz){
+ let g=++uid,start=fixed.length,red='#bc4d3d',white='#d2d2c1';
+ function beam(a,b,t,c){
+ let d=sub(b,a),len=Math.hypot(...d),n=norm(d);
+ scenery(mul(add(a,b),.5),[t,len,t],c,7,Math.atan2(n[0],n[2]),Math.acos(clamp(n[1],-1,1)));
+ }
+ let width=y=>Math.max(1.0,6.1*(1-y/38));
+ for(let l=0;l<9;l++){
+ let y0=.35+l*3.8,y1=y0+3.8,w0=width(y0),w1=width(y1),c=l%3===1?white:red;
+ for(let a of [-1,1])for(let b of [-1,1]){
+ let low=[cx+a*w0,y0,cz+b*w0],high=[cx+a*w1,y1,cz+b*w1];
+ beam(low,high,.32,c);
+ if(l===0)block([low[0],.56,low[2]],[1.15,.5,1.15],'#aeb1a9',g,(a+1)+(b+1)/2,l,10);
+ }
+ for(let side of [-1,1]){
+ beam([cx-w0,y0,cz+side*w0],[cx+w1,y1,cz+side*w1],.15,c);
+ beam([cx+w0,y0,cz+side*w0],[cx-w1,y1,cz+side*w1],.15,c);
+ beam([cx+side*w0,y0,cz-w0],[cx+side*w1,y1,cz+w1],.15,c);
+ beam([cx+side*w0,y0,cz+w0],[cx+side*w1,y1,cz-w1],.15,c);
+ }
+ }
+ for(let [y,w] of [[12.0,9.8],[24.0,5.2]]){
+ block([cx,y,cz],[w,1.1,w],'#b4c9d5',g,20+y,Math.floor(y/3.8),2);
+ scenery([cx,y+.65,cz],[w+.35,.20,w+.35],red,7);
+ }
+ beam([cx,34,cz],[cx,40,cz],.24,white);
+ scenery([cx,40.15,cz],[.38,.38,.38],'#ff7153',9,0,0,0,0,0,'ball');
+ for(let i=start;i<fixed.length;i++)fixed[i].owner=g;
+}
+function generate(n){
+ zone=n;seed=1337+n*983;fixed=[];blocks=[];solidProps=[];particles=[];shots=[];bursts=[];score=0;uid=0;roofGone=new Set();
+ collisionDirty=true;atlasTerrain=null;atlasView={x:0,z:0,zoom:1};
+ let z=zones[n],styleId=regionStyle();
+ scenery([0,-.30,0],[WORLD_HALF*2+14,.55,WORLD_HALF*2+14],'#525960',3);
+ // The road grid continues between raised city blocks.
+ for(let i=-5;i<5;i++)for(let j=-5;j<5;j++){
+ let x=(i+.5)*48,zz=(j+.5)*48;
+  if(z.theme==='harbor'&&i===-5)continue;
+ scenery([x,.10,zz],[36,.36,36],'#92958f',6);
+ scenery([x,.28,zz],[35.4,.06,35.4],'#a1a29a',6);
+ let special=i===0&&j===0, isPark=isParkBlock(i,j);
+ if(special){
+ scenery([x,.34,zz],[30,.12,30],'#a7a298',6);
+ if(z.code==='13000')tower(x,zz);
+ else if(z.code==='27100')castle(x,zz);
+ else if(z.theme==='heritage')pagoda(x,zz);
+ else if(z.theme==='metro')building(x,zz,23,23,12,'#8e9eb4',1);
+ else building(x,zz,19,19,5,'#a9b7ba',0);
+ for(let a of [-1,1])for(let b of [-1,1])tree(x+a*13,zz+b*13,.85);
+ }else if(isPark)park(x,zz);
+ else{
+ let w=range(21,28),d=range(20,27),f=Math.floor(range(2,z.theme==='metro'?12:z.theme==='heritage'?6:8));
+ let style=z.theme==='metro'&&random()<.72?1:0;
+ let peripheral=Math.hypot(x,zz)>140;
+ if(z.theme==='metro'&&peripheral)f=Math.max(2,Math.floor(f*.62));
+ if(z.theme==='neighborhood'&&(i*3+j*5+100)%3===0){
+ for(let side of [-1,1])building(x+side*w*.26,zz,w*.47,d,Math.max(2,Math.floor(f*.65)),pick(z.walls),0);
+ }else building(x+range(-1,1),zz+range(-1,1),w,d,f,pick(z.walls),style);
+ if(random()<.62)signboard(x,2.15,zz+d/2+1.06,Math.min(5,w*.4),1.15,2+Math.floor(random()*14));
+ if(random()<.65)tree(x-15.7,zz+range(-10,10),.75);
+ if(random()<.65)tree(x+15.7,zz+range(-10,10),.75);
+ if(z.theme==='heritage'&&random()<.6)marketStall(x+range(-9,9),zz+16,2+Math.floor(random()*14));
+ if(z.country==='Japan')vending(x+range(-9,9),zz+15.3);
+ }
+ for(let side of [-1,1]){
+ lamp(x+side*17,zz+side*13,-side);
+ for(let k=0;k<3;k++)scenery([x+side*17.4,.58,zz-5+k*5],[.13,.6,.13],'#56666a',7,0,0,0,0,0,'round');
+ // Kerb drains and inset utility covers.
+ for(let k=-1;k<=1;k++){
+ scenery([x+side*18.35,.02,zz+k*9],[.56,.035,1.12],'#303c42',7);
+ for(let t=-2;t<=2;t++)scenery([x+side*18.35,.045,zz+k*9+t*.18],[.42,.025,.045],'#788085',7);
+ }
+ }
+ if((i+j+12)%3===0){
+ scenery([x+21,.022,zz+5],[.85,.045,.85],'#454d51',7,0,0,0,0,0,'round');
+ scenery([x+21,.050,zz+5],[.62,.02,.62],'#596269',7,0,0,0,0,0,'round');
+ }
+ if((i+j+12)%2===0)parkedVehicle(x+19.6,zz+range(-8,8),(i+j+12)%6===0?'bus':'car');
+ if(z.theme!=='metro'&&(i+5)%2===0)utilityLine(x+17.5,zz-12,j<4);
+ }
+ for(let i=-5;i<=5;i++)for(let t=-236;t<=236;t+=7){
+ let x=i*48;
+ if(Math.abs(t-x)>6){
+ if(z.theme!=='harbor'||x>=-192)scenery([x,.001,t],[.12,.015,3.2],'#d4c9a0',7);
+ if(z.theme!=='harbor'||t>=-196)scenery([t,.002,x],[3.2,.015,.12],'#d4c9a0',7);
+ }
+ }
+ for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){
+ let x=i*48,zz=j*48;
+ signalPole(x+6.6,zz+6.6);
+ for(let a of [-1,1])for(let k=-3;k<=3;k++){
+ scenery([x+k*1.1,.018,zz+a*5.3],[.62,.018,1.65],'#c6c8bb',7);
+ scenery([x+a*5.3,.018,zz+k*1.1],[1.65,.018,.62],'#c6c8bb',7);
+ }
+ for(let k=-5;k<=5;k++)scenery([k*.85,.025,0],[.45,.018,10.5],'#d1d0bd',7,Math.PI/4);
+ }
+ if(z.code==='13000'||z.theme==='metro'){
+ urbanRail();
+ for(let [x,zz] of [[10,55],[15,55],[13,37],[24,37],[35,37]])vending(x,zz);
+ }
+ // Boundary landscaping frames the playable district.
+ for(let t=-236;t<=236;t+=12){
+ for(let p of [[-243,t],[243,t],[t,-243],[t,243]])if(z.theme!=='harbor'||p[0]>=-224)tree(p[0],p[1],1.05);
+ }
+ if(z.theme==='harbor')waterfront();
+ dirty=true;fixedDirty=true;paintSigns();populatePeople();localizeUI();
+ $('zone').textContent=z.name+' · '+(localNames[z.name]||z.name);$('country').textContent=z.country+' · '+z.note;
+ resetPlayer();updateScore();
+}
+const toolsList=[
+ {name:'Vortex',type:'Pulse',rate:.10,r:1.65,mode:'beam',path:'M20 4l9 5v10l-9 5-9-5V9z M20 8l5 3v6l-5 3-5-3v-6z'},
+ {name:'Rift',type:'Orb',rate:.9,r:5.5,mode:'orb',path:'M20 4l10 10-10 10-10-10z M20 8l6 6-6 6-6-6z'},
+ {name:'Atlas',type:'Rover',rate:1.3,r:7.5,mode:'orb',path:'M5 17h30l-4 6H9z M11 17l4-8h11l5 8 M17 9V5h8v4'},
+ {name:'Meteor',type:'Skyfall',rate:2.4,r:9,mode:'sky',path:'M9 19l14-14 8 1-2 8-14 9z M9 13l5-5 M20 24l6-6'},
+ {name:'Nova',type:'Wave',rate:3,r:12,mode:'wave',path:'M20 3v4 M20 21v4 M5 14h4 M31 14h5 M13 7l3 3 M25 18l4 4 M12 22l4-4 M25 10l4-4 M20 9l5 5-5 5-5-5z'},
+ {name:'Prism',type:'Shard',rate:.55,r:3.5,mode:'orb',path:'M20 3l8 11-8 11-8-11z M20 3v22 M12 14h16'},
+ {name:'Echo',type:'Arc',rate:.22,r:2.5,mode:'beam',path:'M7 17l9-12 4 8 11-5-9 15-4-8z'},
+ {name:'Bloom',type:'Field',rate:4,r:15,mode:'wave',path:'M20 4l4 6 7 4-7 4-4 6-4-6-7-4 7-4z M20 9v10 M15 14h10'}
+];
+let active=0,playing=false,paused=false,mapOpen=false,locked=false,dragging=false,mouseFree=false,lockPending=false,lockFailed=false,fly=false,tank=false;
+let player=[0,1.85,64],yaw=0,pitch=0,vy=0,grounded=true,keys={},firing=false,fireWait=0,noticeTime=0,shake=0,quality=1;
+let moveVel=[0,0],stridePhase=0,headBob=0,jumpBuffer=0,coyote=.1;
+let viewEye=[0,0,0],direction=[0,0,-1],lastTime=0,elapsed=0,frames=0,shadowDirty=true;
+let selectedCity=0;
+let run=null,waypoint=null,shiftHeld=false,shiftUsed=false,shiftDownAt=0,cityLimit=60;
+let slowMotion=false,photoMode=false,timePreset=0;
+let collisionGrid=new Map(),collisionDirty=true;
+const cellSize=4;
+function cellKey(x,z){return x+','+z;}
+function indexBlock(b){
+ let x0=Math.floor((b.p[0]-b.s[0]/2)/cellSize),x1=Math.floor((b.p[0]+b.s[0]/2)/cellSize);
+ let z0=Math.floor((b.p[2]-b.s[2]/2)/cellSize),z1=Math.floor((b.p[2]+b.s[2]/2)/cellSize);
+ for(let x=x0;x<=x1;x++)for(let z=z0;z<=z1;z++){
+ let k=cellKey(x,z);if(!collisionGrid.has(k))collisionGrid.set(k,[]);collisionGrid.get(k).push(b);
+ }
+}
+function rebuildCollision(){
+ if(!collisionDirty)return;
+ collisionGrid.clear();
+ for(let b of blocks)if(b.alive)indexBlock(b);
+ for(let b of solidProps)indexBlock(b);
+ collisionDirty=false;
+}
+function nearbyBlocks(x,z,r=1){
+ rebuildCollision();let out=new Set();
+ for(let i=Math.floor((x-r)/cellSize);i<=Math.floor((x+r)/cellSize);i++)
+ for(let j=Math.floor((z-r)/cellSize);j<=Math.floor((z+r)/cellSize);j++)
+ for(let b of collisionGrid.get(cellKey(i,j))||[])if(b.alive)out.add(b);
+ return out;
+}
+function resetPlayer(){
+ player=zones[zone].theme==='harbor'?[-200,1.85,64]:[0,1.85,64];
+ yaw=zones[zone].theme==='harbor'?-.27:.44;pitch=.105;vy=0;grounded=true;fly=false;tank=false;active=0;
+ keys={};firing=false;fireWait=0;shake=0;shadowDirty=true;
+ moveVel=[0,0];stridePhase=0;headBob=0;jumpBuffer=0;coyote=.1;
+ [...$('tools').children].forEach((el,i)=>el.classList.toggle('active',i===0));
+ $('device').classList.remove('hidden');
+ $('device').dataset.tool='0';
+}
+function populatePeople(){
+ people=[];crowdTime=0;
+ let clothes=['#46536c','#798b9e','#a25e63','#cfb69c','#536f7a','#756579','#52604e','#b4a5a2'];
+ let skins=['#ad7757','#c18b67','#936345','#dbab89','#bb8764','#8d5c43'];
+ function person(x,z,rx,rz,base,idle=false){
+ people.push({x,z,rx,rz,base,idle,phase:random()*4*(rx+rz),speed:range(.72,1.38),
+ sign:random()<.5?-1:1,scale:range(.91,1.10),shirt:pick(clothes),pants:pick(['#344657','#475366','#60594f','#46554f']),
+ skin:pick(skins),hair:pick(['#282622','#3a3029','#302820']),long:random()<.16,
+ bag:random()<.34,bagColor:pick(['#79543d','#445b70','#6a514f']),hairStyle:random()<.28,step:random()*6.28});
+ }
+ for(let i=-5;i<5;i++)for(let j=-5;j<5;j++){
+ if(zones[zone].theme==='harbor'&&i===-5){
+ for(let k=0;k<3;k++)person(-211,(j+.5)*48,8,17,.30);
+ continue;
+ }
+ let x=(i+.5)*48,z=(j+.5)*48,n=Math.floor(range(3,zones[zone].theme==='metro'?9:7));
+ for(let k=0;k<n;k++)person(x,z,17.1,17.1,.32);
+ }
+ // A busy public square near the starting landmark.
+ for(let i=0;i<32;i++)person(24,24,12,10,.42);
+ if(zones[zone].theme==='heritage'){
+ for(let [x,z] of [[10,57],[15,57],[13,39],[24,39],[35,39]])
+ for(let i=0;i<3;i++)person(x+(i-1)*.62,z+range(0,.55),1,1,.42,true);
+ }
+ // Pedestrians use the marked crossings between blocks.
+ for(let i=0;i<14;i++){
+ person(0,0,1,1,.045);
+ let p=people[people.length-1],j=(i%5-2)*.50;
+ p.cross=[[-7,55+j],[7,41+j]];
+ }
+ for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){
+ if(i===0&&j===1||zones[zone].theme==='harbor'&&i===-4)continue;
+ for(let n=0;n<2;n++){
+ person(0,0,1,1,.045);
+ let p=people[people.length-1],x=i*48,z=j*48,off=5.4+n*.65;
+ p.cross=n===0?[[x-7,z+off],[x+7,z+off]]:[[x+off,z-7],[x+off,z+7]];
+ }
+ }
+ for(let p of people){
+ p.routeTime=0;let r=walkRoute(p,0);p.motion={...r};p.walkSpeed=0;
+ p.hat=random()<.13;p.phone=p.idle&&random()<.5;
+ }
+}
+function walkRoute(p,t){
+ if(p.cross){
+ let [a,b]=p.cross,u=(p.phase/4+t*p.speed/14)%2.3;
+ let f=u<1?u:u<1.15?1:u<2.15?2.15-u:0;
+ let s=u<1||u>=2.15?1:-1;
+ return {x:a[0]+(b[0]-a[0])*f,z:a[1]+(b[1]-a[1])*f,dx:(b[0]-a[0])*s,dz:(b[1]-a[1])*s};
+ }
+ if(p.idle)return {x:p.x,z:p.z,dx:0,dz:-1};
+ let w=2*p.rx,h=2*p.rz,total=2*(w+h),d=((p.phase+t*p.speed*p.sign)%total+total)%total;
+ let x,z,dx,dz;
+ if(d<w){x=-p.rx+d;z=-p.rz;dx=1;dz=0;}
+ else if((d-=w)<h){x=p.rx;z=-p.rz+d;dx=0;dz=1;}
+ else if((d-=h)<w){x=p.rx-d;z=p.rz;dx=-1;dz=0;}
+ else{d-=w;x=-p.rx;z=p.rz-d;dx=0;dz=-1;}
+ return {x:p.x+x,z:p.z+z,dx:dx*p.sign,dz:dz*p.sign};
+}
+function personRoute(p){return p.motion||walkRoute(p,crowdTime);}
+function updatePeople(dt){
+ let grid=new Map(),size=2;
+ for(let p of people){
+ let m=personRoute(p),k=cellKey(Math.floor(m.x/size),Math.floor(m.z/size));
+ if(!grid.has(k))grid.set(k,[]);grid.get(k).push(p);
+ }
+ for(let p of people){
+ if(p.down>0)continue;
+ let m=p.motion;if(!m)continue;
+ let phase=(p.phase/4+p.routeTime*p.speed/14)%2.3;
+ let red=p.cross&&Math.floor(crowdTime/12)%2===1;
+ let waiting=red&&(phase<.06||phase>1.15&&phase<1.21);
+ if(!waiting)p.routeTime+=dt;
+ let goal=walkRoute(p,p.routeTime),dx=goal.x-m.x,dz=goal.z-m.z;
+ let len=Math.hypot(dx,dz)||1,spd=p.idle?(len>.2?.7:0):p.speed;
+ let vx=dx/len*Math.min(spd,len/Math.max(dt,.001)),vz=dz/len*Math.min(spd,len/Math.max(dt,.001));
+ if(p.flee>0){
+ p.flee-=dt;vx=p.fleeX*3.2;vz=p.fleeZ*3.2;
+ }
+ let ix=Math.floor(m.x/size),iz=Math.floor(m.z/size);
+ for(let x=ix-1;x<=ix+1;x++)for(let z=iz-1;z<=iz+1;z++)for(let other of grid.get(cellKey(x,z))||[]){
+ if(other===p||other.down>0)continue;
+ let a=m.x-other.motion.x,b=m.z-other.motion.z,d=Math.hypot(a,b);
+ if(d>.001&&d<.78){let force=(.78-d)*2.2;vx+=a/d*force;vz+=b/d*force;}
+ }
+ let a=m.x-player[0],b=m.z-player[2],d=Math.hypot(a,b);
+ if(d>.001&&d<1.3){vx+=a/d*(1.3-d)*2;vz+=b/d*(1.3-d)*2;}
+ m.x+=vx*dt;m.z+=vz*dt;
+ // Keep pedestrians on their sidewalk route while they react to impacts.
+ if(!p.cross&&!p.idle){
+ let lx=m.x-p.x,lz=m.z-p.z;
+ if(Math.abs(lx)<p.rx&&Math.abs(lz)<p.rz){
+ if(p.rx-Math.abs(lx)<p.rz-Math.abs(lz))m.x=p.x+(lx<0?-p.rx:p.rx);
+ else m.z=p.z+(lz<0?-p.rz:p.rz);
+ }
+ }
+ let speed=Math.hypot(vx,vz);p.walkSpeed=speed;
+ if(speed>.12){m.dx=vx;m.dz=vz;}
+ }
+}
+function pedestrian(list,p){
+ let route=personRoute(p),x=route.x,z=route.z;
+ let distance=Math.hypot(x-viewEye[0],z-viewEye[2]);if(distance>90)return;
+ let a=Math.atan2(-route.dx,-route.dz),co=Math.cos(a),si=Math.sin(a),s=p.scale;
+ let gait=Math.sin(crowdTime*5.3+p.step)*Math.min(1,(p.walkSpeed||0)*.9),bob=Math.abs(gait)*.022;
+ function part(v,sz,c,k=7,shape='box',rx=0,rz=0){
+ let pos=[x+(co*v[0]+si*v[2])*s,p.base+(v[1]+bob)*s,z+(-si*v[0]+co*v[2])*s];
+ obj(list,pos,sz.map(n=>n*s),c,k,a,rx,rz,0,0,shape);
+ }
+ if(distance>42){
+ part([0,1.19,0],[.44,.57,.25],p.shirt);
+ part([0,1.64,0],[.24,.29,.24],p.skin,7,'ball');
+ part([0,1.76,.01],[.25,.13,.25],p.hair);
+ for(let a of [-1,1])part([a*.105,.46,a*gait*.07],[.16,.88,.17],p.pants);
+ return;
+ }
+ obj(list,[x,p.base+.015,z],[.48*s,.018,.40*s],'#59615b',7,0,0,0,0,0,'round');
+ part([0,1.19,0],[.44,.53,.25],p.shirt,7,'round');
+ if(p.long)part([0,.91,0],[.46,.30,.26],p.shirt,7,'round');
+ part([0,1.48,0],[.12,.15,.12],p.skin,7,'round');
+ part([0,1.65,-.01],[.23,.29,.23],p.skin,7,'ball');
+ part([0,1.64,-.125],[.07,.08,.07],p.skin,7,'ball');
+ part([0,1.75,.015],[.24,.15,.24],p.hair,7,'ball');
+ if(p.hat){part([0,1.79,.01],[.26,.14,.26],'#687783',7,'ball');part([0,1.75,-.14],[.23,.035,.16],'#596b76');}
+ if(p.hairStyle)part([0,1.63,.105],[.19,.28,.12],p.hair,7,'ball');
+ for(let side of [-1,1]){
+ let swing=side*gait*.52;
+ part([side*.105,.68,Math.sin(swing)*.18],[.16,.48,.18],p.pants,7,'round',-swing);
+ part([side*.105,.30,Math.sin(swing)*.28],[.14,.39,.16],p.pants,7,'round',-swing*.65);
+ part([side*.105,.075,Math.sin(swing)*.32-.045],[.15,.13,.28],'#36414a');
+ part([side*.255,1.15,-Math.sin(swing)*.12],[.13,.43,.15],p.shirt,7,'round',swing);
+ part([side*.255,.92,-Math.sin(swing)*.22],[.11,.15,.11],p.skin,7,'ball');
+ }
+ if(p.bag)part([0,1.19,.17],[.31,.39,.18],p.bagColor);
+ if(p.phone)part([.22,1.25,-.22],[.075,.14,.035],'#324450');
+}
+function nearbyPerson(){
+ let best=null,dist=5;
+ for(let p of people){if(p.down>0)continue;let r=personRoute(p),d=Math.hypot(r.x-player[0],r.z-player[2]);
+ if(d<dist&&Math.abs(player[1]-p.base)<3){best=p;dist=d;}}
+ return best;
+}
+
+function greet(){
+ if(!nearbyPerson()){notify('Move closer to a pedestrian to greet them');return;}
+ notify(uiMode==='en'?'Hello! Enjoy the district.':'こんにちは！ · Hello!');
+ noticeTime=4;
+}
+function localizeUI(){
+ let ja=uiMode!=='en';
+ $('quickMap').textContent=ja?'都市 · T':'Cities · T';
+ $('quickWorldMap').textContent=ja?'地図 · M':'Map · M';
+ $('quickMenu').textContent=ja?'メニュー':'Menu';
+ document.querySelector('.status .eyebrow').textContent=ja?'スコア':'Demolition score';
+ $('talkHint').textContent=ja?'E · 挨拶':'E · Greet';
+ document.querySelector('.hintbar').textContent=ja?'1–8 選択 · T 都市 · M 地図 · F 飛行 · R リセット':'1–8 Select · T Cities · M Map · F Fly · R Reset';
+ updateMouseMode();
+}
+function notify(s){$('notice').textContent=s;$('notice').style.opacity=1;noticeTime=2.1;}
+function updateScore(){$('score').textContent=String(score).padStart(6,'0');$('blocks').textContent=score+' blocks cleared';}
+function initRun(){
+ run={nodes:[[0,48],[0,0],[-48,-48]],index:0,charge:0,time:240,complete:false};
+ $('mission').hidden=false;updateMission();
+}
+function updateMission(){
+ if(!run||run.complete){$('mission').hidden=true;return;}
+ $('mission').hidden=false;
+ $('missionGoal').textContent='Relay '+(run.index+1)+' / 3 · E to connect';
+ $('missionStats').textContent=Math.ceil(run.time)+'s left · '+run.charge+'/12 energy';
+}
+function endRun(won){
+ if(!run||run.complete)return;
+ run.complete=true;paused=true;releaseMouse();$('mission').hidden=true;
+ $('finishDialog').querySelector('h2').textContent=won?'Power restored':'Circuit timed out';
+ $('finishDialog').querySelector('.eyebrow').textContent=won?'Circuit complete':'Circuit ended';
+ $('finishStats').textContent=run.index+' / 3 relays connected · '+score+' blocks cleared · '+Math.ceil(240-run.time)+'s elapsed';
+ $('finishDialog').hidden=false;
+}
+function interact(){
+ if(run&&!run.complete){
+ let [x,z]=run.nodes[run.index];
+ if(Math.hypot(player[0]-x,player[2]-z)<4&&player[1]<5){
+ if(run.charge<12){notify('Clear structures to collect 12 energy first');return;}
+ run.charge-=12;run.index++;notify('Relay connected');
+ if(run.index===3)endRun(true);else updateMission();
+ return;
+ }
+ }
+ greet();
+}
+$('playAgain').onclick=()=>{selectedCity=zone;startGame(true);};
+$('finishFree').onclick=()=>{run=null;$('mission').hidden=true;closeDialogs();requestMouse();};
+let atlasView={x:0,z:0,zoom:1},atlasDrag=null,atlasTerrain=null;
+function atlasScale(){let c=$('worldMap');return Math.min(c.width,c.height)/(WORLD_HALF*2+16)*atlasView.zoom;}
+function atlasPoint(x,z){let c=$('worldMap'),k=atlasScale();return [c.width/2+(x-atlasView.x)*k,c.height/2+(z-atlasView.z)*k];}
+function atlasWorld(x,y){let c=$('worldMap'),k=atlasScale();return [atlasView.x+(x-c.width/2)/k,atlasView.z+(y-c.height/2)/k];}
+function atlasPixel(e){
+ let c=$('worldMap'),r=c.getBoundingClientRect();
+ return [(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height];
+}
+function clampAtlas(){
+ atlasView.x=clamp(atlasView.x,-WORLD_HALF,WORLD_HALF);
+ atlasView.z=clamp(atlasView.z,-WORLD_HALF,WORLD_HALF);
+}
+function buildAtlasTerrain(){
+ let c=document.createElement('canvas');c.width=c.height=1440;
+ let g=c.getContext('2d');g.scale(3,3);g.translate(240,240);
+ g.fillStyle='#344a59';g.fillRect(-240,-240,480,480);
+ if(zones[zone].theme==='harbor'){g.fillStyle='#286a81';g.fillRect(-240,-240,15,480);}
+ for(let i=-5;i<5;i++)for(let j=-5;j<5;j++){
+ if(zones[zone].theme==='harbor'&&i===-5)continue;
+ let x=(i+.5)*48,z=(j+.5)*48,park=isParkBlock(i,j);
+ g.fillStyle=park?'#467b58':'#65747d';g.fillRect(x-18,z-18,36,36);
+ g.fillStyle=park?'#568766':'#56656c';g.fillRect(x-16.8,z-16.8,33.6,33.6);
+ }
+ // Building footprints reflect the current destruction state.
+ for(let b of blocks)if(b.alive&&b.level===0){
+ g.fillStyle=b.k===2?'#98b4c5':'#a7aaac';
+ g.fillRect(b.p[0]-b.s[0]/2,b.p[2]-b.s[2]/2,b.s[0],b.s[2]);
+ }
+ g.strokeStyle='#a4b4bd55';g.lineWidth=.35;
+ for(let i=-5;i<=5;i++){g.beginPath();g.moveTo(i*48,-240);g.lineTo(i*48,240);g.moveTo(-240,i*48);g.lineTo(240,i*48);g.stroke();}
+ if(zones[zone].theme==='metro'){
+ g.strokeStyle='#e0a85c';g.lineWidth=1.5;g.beginPath();g.moveTo(-238,0);g.lineTo(238,0);g.stroke();
+ }
+ atlasTerrain=c;
+}
+function drawWorldMap(){
+ let c=$('worldMap'),g=c.getContext('2d'),k=atlasScale(),w=c.width,h=c.height;
+ g.fillStyle='#142a38';g.fillRect(0,0,w,h);
+ if(!atlasTerrain)buildAtlasTerrain();
+ let [ox,oz]=atlasPoint(0,0),[left,top]=atlasPoint(-240,-240);
+ g.drawImage(atlasTerrain,left,top,480*k,480*k);
+ g.save();g.translate(ox,oz);g.scale(k,k);
+ function dot(x,z,r,col){g.beginPath();g.arc(x,z,r,0,Math.PI*2);g.fillStyle=col;g.fill();}
+ if(run&&!run.complete)run.nodes.forEach(([x,z],i)=>{
+ dot(x,z,4.5,i<run.index?'#73efad':i===run.index?'#ffd36d':'#889ca8');
+ });
+ if(waypoint)dot(waypoint[0],waypoint[1],3.5,'#fa89cf');
+ g.restore();
+ // Labels stay readable at every zoom level.
+ let localDistricts={
+ '13000':['Ueno','Asakusa','Sumida','Shinjuku','Central Tokyo','Akihabara','Shibuya','Ginza','Odaiba'],
+ '27100':['Umeda','Nakanoshima','Osaka East','Namba','Osaka Castle','Tennoji','Bay West','Shinsekai','South Osaka'],
+ '26100':['Arashiyama','Kitayama','Higashiyama','Nishijin','Central Kyoto','Gion','Fushimi','Kyoto South','Uji'],
+ '14100':['Kohoku','Kanagawa','Tsurumi','Harbor West','Minato','Yamashita','Isogo','Yokohama South','Bay East']
+ };
+ let names=localDistricts[zones[zone].code]||['NW Quarter','North Quarter','NE Quarter','West Quarter',zones[zone].name,'East Quarter','SW Quarter','South Quarter','SE Quarter'];
+ let labels=[];for(let j=0;j<3;j++)for(let i=0;i<3;i++)labels.push([(i-1)*150,(j-1)*150,names[j*3+i]]);
+ g.font='600 12px Segoe UI, sans-serif';g.textAlign='center';g.textBaseline='middle';
+ for(let [x,z,name] of labels){
+ let [px,py]=atlasPoint(x,z);if(px<30||py<15||px>w-30||py>h-20)continue;
+ let tw=g.measureText(name).width+14;g.fillStyle='#102635df';g.fillRect(px-tw/2,py-10,tw,20);
+ g.fillStyle='#e0eff5';g.fillText(name,px,py);
+ }
+ if(run&&!run.complete)run.nodes.forEach(([x,z],i)=>{
+ let [px,py]=atlasPoint(x,z);if(px<12||py<12||px>w-12||py>h-12)return;
+ g.fillStyle='#182b38';g.beginPath();g.arc(px,py,10,0,Math.PI*2);g.fill();
+ g.fillStyle=i===run.index?'#ffd36d':'#b6d8c4';g.textAlign='center';g.fillText(String(i+1),px,py);
+ });
+ let [px,py]=atlasPoint(player[0],player[2]);
+ g.save();g.translate(px,py);g.rotate(yaw);g.fillStyle='#70e2ff';g.strokeStyle='#0e3547';g.lineWidth=2;
+ g.beginPath();g.moveTo(0,-11);g.lineTo(-7,8);g.lineTo(0,4);g.lineTo(7,8);g.closePath();g.fill();g.stroke();g.restore();
+ g.fillStyle='#edf8ff';g.font='bold 15px Segoe UI, sans-serif';g.textAlign='left';g.fillText('N ↑',14,21);
+ g.fillRect(14,h-20,50*k,3);g.font='11px monospace';g.fillText('50 m',14,h-27);
+ $('mapTitle').textContent=zones[zone].name+' · District atlas';
+ $('mapScale').textContent=atlasView.zoom.toFixed(1)+'×';
+ $('goWaypoint').disabled=!waypoint||!!(run&&!run.complete);
+ $('mapInfo').textContent=run&&!run.complete?'Click to mark a street · Drag to pan · Scroll to zoom. Travel is disabled during circuit runs.':'Click to mark a street · Drag to pan · Scroll to zoom.';
+}
+function atlasZoom(factor,anchor=null){
+ let c=$('worldMap'),before=anchor?atlasWorld(...anchor):null;
+ atlasView.zoom=clamp(atlasView.zoom*factor,1,6);
+ if(before){let after=atlasWorld(...anchor);atlasView.x+=before[0]-after[0];atlasView.z+=before[1]-after[1];}
+ clampAtlas();drawWorldMap();
+}
+function openWorld(){
+ if(!playing)return;closeDialogs();mapOpen=true;$('worldDialog').hidden=false;releaseMouse();drawWorldMap();
+}
+$('quickWorldMap').onclick=openWorld;$('closeWorld').onclick=resumeGame;
+$('mapZoomIn').onclick=()=>atlasZoom(1.5);
+$('mapZoomOut').onclick=()=>atlasZoom(1/1.5);
+$('mapCenter').onclick=()=>{atlasView.x=player[0];atlasView.z=player[2];atlasView.zoom=3;drawWorldMap();};
+$('mapFit').onclick=()=>{atlasView={x:0,z:0,zoom:1};drawWorldMap();};
+$('worldMap').onwheel=e=>{e.preventDefault();atlasZoom(e.deltaY<0?1.25:.8,atlasPixel(e));};
+$('worldMap').onpointerdown=e=>{
+ let p=atlasPixel(e);atlasDrag={id:e.pointerId,start:p,last:p,moved:false};
+ e.currentTarget.setPointerCapture(e.pointerId);
+};
+$('worldMap').onpointermove=e=>{
+ if(!atlasDrag||atlasDrag.id!==e.pointerId)return;
+ let p=atlasPixel(e),d=Math.hypot(p[0]-atlasDrag.start[0],p[1]-atlasDrag.start[1]);
+ if(d>5)atlasDrag.moved=true;
+ if(atlasDrag.moved){
+ let k=atlasScale();atlasView.x-=(p[0]-atlasDrag.last[0])/k;atlasView.z-=(p[1]-atlasDrag.last[1])/k;
+ clampAtlas();drawWorldMap();
+ }
+ atlasDrag.last=p;
+};
+$('worldMap').onpointerup=e=>{
+ if(!atlasDrag||atlasDrag.id!==e.pointerId)return;
+ if(!atlasDrag.moved){
+ let [x,z]=atlasWorld(...atlasPixel(e));x=clamp(x,-239,239);z=clamp(z,-239,239);
+ let sx=Math.round(x/48)*48,sz=Math.round(z/48)*48;
+ if(Math.abs(sx-x)<Math.abs(sz-z))x=sx;else z=sz;
+ if(zones[zone].theme==='harbor')x=Math.max(-223,x);
+ waypoint=[x,z];drawWorldMap();
+ }
+ atlasDrag=null;
+};
+$('worldMap').onpointercancel=()=>atlasDrag=null;
+$('clearWaypoint').onclick=()=>{waypoint=null;drawWorldMap();};
+$('goWaypoint').onclick=()=>{
+ if(!waypoint||run&&!run.complete)return;
+player=[waypoint[0],1.85,waypoint[1]];vy=0;moveVel=[0,0];grounded=true;closeDialogs();requestMouse();notify('Arrived at waypoint');
+};
+
+function chooseTool(i){
+ active=clamp(i,0,toolsList.length-1);tank=active===2;if(tank)fly=false;
+ for(let [j,el] of [...$('tools').children].entries())el.classList.toggle('active',j===active);
+ $('device').classList.toggle('hidden',tank);
+ $('device').dataset.tool=String(active);
+ notify(toolsList[active].name+' · '+toolsList[active].type+(tank?' deployed':' selected'));
+}
+function setupTools(){
+ toolsList.forEach((t,i)=>{
+ let b=document.createElement('button');b.className='slot'+(i===0?' active':'');
+ b.innerHTML='<svg viewBox="0 0 42 28"><path d="'+t.path+'"/></svg><kbd>'+(i+1)+'</kbd>'+t.type;
+ b.onclick=()=>chooseTool(i);
+ $('tools').appendChild(b);
+ });
+}
+
+function cityButtons(id,mode){
+ let el=$(id);el.innerHTML='';
+ let query=mode==='map'?$('citySearch').value.trim().toLowerCase():'';
+ let matches=zones.map((z,i)=>({z,i})).filter(({z,i})=>
+  (mode!=='start'||i<4)&&(!query||(z.name+' '+z.ja+' '+z.note).toLowerCase().includes(query)));
+ let limit=mode==='start'?4:cityLimit;
+ for(let {z,i} of matches.slice(0,limit)){
+ let b=document.createElement('button');b.className='city'+((mode==='start'?selectedCity:zone)===i?' selected':'');
+ let title=document.createElement('strong'),detail=document.createElement('small');
+ title.textContent=z.name;detail.textContent=z.ja+' · '+z.note;b.append(title,detail);
+ b.onclick=()=>{
+ if(mode==='start'){selectedCity=i;generate(i);cityButtons('startCities','start');}
+ else{changeCity(i);notify('Teleported to '+z.name);}
+ };el.appendChild(b);
+ }
+ if(!matches.length){let p=document.createElement('p');p.className='foot';p.textContent='No matching city. Create a custom town below.';el.append(p);}
+ if(matches.length>limit){let b=document.createElement('button');b.className='city';b.textContent='Load more ('+matches.length+' results)';b.onclick=()=>{cityLimit+=60;cityButtons(id,mode);};el.appendChild(b);}
+}
+function updateMouseMode(){
+ $('mouseMode').textContent=locked?'Mouse locked · tap Shift to free':'Mouse free · tap Shift to lock';
+}
+function releaseMouse(){
+ lockPending=false;shiftHeld=false;shiftUsed=false;
+ if(document.pointerLockElement===canvas)document.exitPointerLock();
+ firing=false;dragging=false;keys={};
+}
+function lockFailure(){
+ if(!lockPending||document.pointerLockElement===canvas)return;
+ lockPending=false;mouseFree=true;lockFailed=true;updateMouseMode();
+ notify('Press Shift or click the world to lock the mouse');
+}
+function requestMouse(){
+ if(document.pointerLockElement===canvas)return;
+ mouseFree=false;lockFailed=false;lockPending=true;
+ try{
+ if(!canvas.requestPointerLock){lockFailure();return;}
+ let p=canvas.requestPointerLock();if(p&&p.catch)p.catch(lockFailure);
+ }catch(e){lockFailure();}
+}
+function toggleMouse(){
+ if(locked||lockPending){mouseFree=true;lockFailed=false;releaseMouse();updateMouseMode();}
+ else requestMouse();
+}
+function closeDialogs(){
+ mapOpen=false;paused=false;
+ for(let id of ['mapDialog','worldDialog','pause','finishDialog'])$(id).hidden=true;
+}
+function openMap(){
+ if(!playing)return;
+ closeDialogs();mapOpen=true;$('mapDialog').hidden=false;$('citySearch').value='';cityLimit=60;
+ cityButtons('mapCities','map');releaseMouse();
+}
+function pauseGame(){if(!playing)return;closeDialogs();paused=true;$('pause').hidden=false;releaseMouse();}
+function resumeGame(){closeDialogs();requestMouse();}
+function changeCity(i){
+ let circuit=!!run&&!run.complete;
+ run=null;waypoint=null;generate(i);if(circuit)initRun();closeDialogs();requestMouse();
+}
+function startGame(circuit){
+ slowMotion=false;if(photoMode)togglePhoto();
+ run=null;waypoint=null;generate(selectedCity);playing=true;$('start').hidden=true;
+ closeDialogs();$('mission').hidden=true;if(circuit)initRun();requestMouse();notify(circuit?'Circuit started':'Free roam ready');
+}
+$('launch').onclick=()=>startGame(true);
+$('sandboxLaunch').onclick=()=>startGame(false);
+$('resume').onclick=resumeGame;$('openMap').onclick=openMap;
+$('quickMap').onclick=openMap;$('quickMenu').onclick=pauseGame;
+$('closeMap').onclick=resumeGame;
+$('citySearch').oninput=()=>{cityLimit=60;cityButtons('mapCities','map');};
+$('createTown').onclick=()=>{
+ let name=$('customTown').value.trim();if(!name){$('customTown').focus();return;}
+ let i=zones.findIndex(z=>z.name.toLowerCase()===name.toLowerCase());
+ if(i<0){zones.push({...zones[4],name,ja:name,code:'custom-'+zones.length,note:'Custom district',theme:'neighborhood'});i=zones.length-1;}
+ $('customTown').value='';changeCity(i);notify('Teleported to '+name);
+};
+function resetDistrict(){
+ let circuit=!!run&&!run.complete;run=null;waypoint=null;generate(zone);
+ if(circuit)initRun();closeDialogs();requestMouse();notify('City restored');
+}
+$('reset').onclick=resetDistrict;
+$('quality').onchange=e=>{quality=Number(e.target.value);resize();shadowDirty=true;};
+$('uiLanguage').onchange=e=>{uiMode=e.target.value;localizeUI();};
+document.addEventListener('pointerlockchange',()=>{
+ locked=document.pointerLockElement===canvas;
+ if(locked){
+ lockPending=false;lockFailed=false;mouseFree=false;
+ if(paused||mapOpen){releaseMouse();return;}
+ }else{
+ firing=false;dragging=false;keys={};
+ if(playing&&!paused&&!mapOpen&&!mouseFree&&!lockPending)pauseGame();
+ }
+ updateMouseMode();
+});
+document.addEventListener('pointerlockerror',lockFailure);
+function toggleFlight(){
+ if(tank)chooseTool(0);
+ fly=!fly;tank=false;$('device').classList.remove('hidden');vy=0;
+ notify(fly?'Flight enabled · Space up / C down':'Flight disabled');
+}
+function togglePhoto(){
+ photoMode=!photoMode;document.body.classList.toggle('photoMode',photoMode);
+}
+function cycleQuality(){
+ let levels=[1,.75,.55],i=levels.indexOf(quality);quality=levels[(i+1)%levels.length];
+ $('quality').value=String(quality);resize();shadowDirty=true;
+ notify('Graphics · '+(quality===1?'High':quality===.75?'Balanced':'Performance'));
+}
+document.addEventListener('keydown',e=>{
+ if(!playing)return;
+ if(['F1','F2','F3','F4','F6','F7','F8','F9'].includes(e.code)){
+ e.preventDefault();if(e.repeat)return;
+ if(e.code==='F1'){if(photoMode)togglePhoto();if(paused)resumeGame();else pauseGame();return;}
+ if(paused||mapOpen)return;
+ if(e.code==='F2')openMap();
+ if(e.code==='F3')cycleQuality();
+ if(e.code==='F4')toggleFlight();
+ if(e.code==='F6')chooseTool(tank?0:2);
+ if(e.code==='F7'){
+ if(run&&!run.complete){notify('Slow motion is available in free roam');return;}
+ slowMotion=!slowMotion;notify(slowMotion?'Slow motion on':'Slow motion off');
+ }
+ if(e.code==='F8')togglePhoto();
+ if(e.code==='F9'){timePreset=(timePreset+1)%3;shadowDirty=true;notify(['Daylight','Dusk','Night'][timePreset]);}
+ return;
+ }
+ if(e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement||e.target instanceof HTMLTextAreaElement){
+ if(e.code==='Escape')resumeGame();return;
+ }
+ if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'].includes(e.code))e.preventDefault();
+ if(e.repeat&&['KeyT','KeyM','KeyF','KeyV','KeyR','KeyE','Escape'].includes(e.code))return;
+ if(e.code==='Escape'){
+ if(photoMode){togglePhoto();return;}
+ if(mapOpen||paused)resumeGame();else pauseGame();return;
+ }
+ if(e.code==='KeyT'){if(mapOpen)resumeGame();else openMap();return;}
+ if(e.code==='KeyM'){if(mapOpen)resumeGame();else openWorld();return;}
+ if(paused||mapOpen)return;
+ if(e.code==='ShiftLeft'||e.code==='ShiftRight'){
+ e.preventDefault();if(!e.repeat){
+ shiftHeld=true;shiftUsed=false;shiftDownAt=performance.now();
+ if(!locked){shiftUsed=true;requestMouse();}
+ }return;
+ }
+ keys[e.code]=true;
+ if(e.code==='Space'&&!e.repeat)jumpBuffer=.14;
+ if(/^Digit[1-8]$/.test(e.code))chooseTool(Number(e.code.slice(-1))-1);
+ if(e.code==='KeyF')toggleFlight();
+ if(e.code==='KeyV'){if(tank){tank=false;active=0;chooseTool(0);}else chooseTool(2);}
+ if(e.code==='KeyR')resetDistrict();
+ if(e.code==='KeyE'&&!e.repeat)interact();
+});
+document.addEventListener('keyup',e=>{
+ keys[e.code]=false;
+ if(e.code==='ShiftLeft'||e.code==='ShiftRight'){
+ let tap=shiftHeld&&!shiftUsed&&performance.now()-shiftDownAt<320;
+ shiftHeld=false;if(tap&&locked&&!paused&&!mapOpen)toggleMouse();
+ }
+});
+document.addEventListener('mousemove',e=>{
+ if(firing&&e.buttons===0)firing=false;
+ if(!playing||paused||mapOpen||(!locked&&!dragging))return;
+ yaw+=e.movementX*.0021;pitch=clamp(pitch-e.movementY*.0021,-1.48,1.48);
+});
+canvas.addEventListener('mousedown',e=>{
+ if(!playing||paused||mapOpen)return;
+ if(!locked&&mouseFree&&e.button===2)dragging=true;
+ if(e.button===0)firing=true;
+});
+document.addEventListener('mouseup',()=>{firing=false;dragging=false;});
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+window.addEventListener('blur',()=>{keys={};firing=false;if(playing&&!paused&&!mapOpen)pauseGame();});
+const cubeRadius=b=>[b.s[0]/2,b.s[1]/2,b.s[2]/2];
+function rayBox(o,d,b){
+ let lo=0,hi=160;
+ for(let i=0;i<3;i++){
+ let mn=b.p[i]-b.s[i]*.5,mx=b.p[i]+b.s[i]*.5;
+ if(Math.abs(d[i])<1e-7){if(o[i]<mn||o[i]>mx)return Infinity;continue;}
+ let a=(mn-o[i])/d[i],c=(mx-o[i])/d[i];if(a>c)[a,c]=[c,a];
+ lo=Math.max(lo,a);hi=Math.min(hi,c);if(lo>hi)return Infinity;
+ }return hi>=0?lo:Infinity;
+}
+function targetRay(){
+ let best=110,hit=null;
+ if(direction[1]<-.005)best=Math.min(best,-viewEye[1]/direction[1]);
+ let candidates=new Set();
+ for(let d=0;d<=best+8;d+=8){
+ let p=add(viewEye,mul(direction,d));
+ for(let b of nearbyBlocks(p[0],p[2],9))candidates.add(b);
+ }
+ for(let b of candidates)if(b.alive){let t=rayBox(viewEye,direction,b);if(t<best){best=t;hit=b;}}
+ for(let p of people){
+ if(p.down>0)continue;
+ let r=personRoute(p),b={p:[r.x,p.base+.88*p.scale,r.z],s:[.52*p.scale,1.76*p.scale,.52*p.scale]};
+ let t=rayBox(viewEye,direction,b);if(t<best){best=t;hit=p;}
+ }
+ return {p:add(viewEye,mul(direction,best)),hit,dist:best};
+}
+function affectPeople(at,r){
+ let effects=0;
+ for(let p of people){
+ if(p.down>0)continue;
+ let route=personRoute(p),pos=[route.x,p.base+.85*p.scale,route.z];
+ let fx=route.x-at[0],fz=route.z-at[2],fd=Math.hypot(fx,fz)||1;
+ if(fd<r+12){p.flee=2.5+random()*2;p.fleeX=fx/fd;p.fleeZ=fz/fd;}
+ let d=Math.hypot(...sub(pos,at));if(d>r+ .45)continue;
+ p.hp=(p.hp??100)-Math.max(20,115*(1-d/(r+1)));
+ if(p.hp<=0){
+ p.down=12+random()*6;p.hp=100;
+ if(effects++<8){
+ for(let j=0;j<6;j++)makeParticle(pos,[.11,.11,.11],'#82e6f1',9,[range(-1,1),range(.7,2.5),range(-1,1)],.7,'ball');
+ }
+ }
+ }
+}
+function makeParticle(p,s,c,k,velocity,life,shape='box',spin=0){
+ if(particles.length>=1300)particles.splice(0,Math.min(60,particles.length));
+ particles.push({p:[...p],s,c,k,velocity,life,max:life,shape,y:range(0,6),x:0,z:0,spin});
+}
+function debris(b,center,power){
+ if(b.falling){
+ makeParticle(b.p,b.s.map(v=>v*.94),b.c,7,[range(-.35,.35),-.15,range(-.35,.35)],range(35,60),'box',range(.08,.35));
+ let chunk=particles[particles.length-1];chunk.y=0;return;
+ }
+ let count=3;
+ for(let i=0;i<count;i++){
+ let p=b.p.map((v,j)=>v+range(-.30,.30)*b.s[j]);
+ let d=norm(add(sub(p,center),[range(-1,1),range(.3,2),range(-1,1)]));
+ let s=b.s.map(v=>v*range(.16,.37));
+ makeParticle(p,s,b.c,7,add(mul(d,range(2,6)*power),[0,range(1,4),0]),range(28,55),'box',range(1,4));
+ }
+}
+function explode(p,r,energy=1){
+ affectPeople(p,r);
+ let removed=[],groups=new Set();
+ function fracture(b){
+ let d2=0;for(let i=0;i<3;i++){let d=Math.max(0,Math.abs(b.p[i]-p[i])-b.s[i]*.5);d2+=d*d;}
+ if(d2>=r*r)return;
+ // Subdivide only the struck area, keeping the surrounding structure intact.
+ let counts=b.s.map(v=>v>1.55?2:1);
+ if(counts.some(v=>v===2)&&blocks.length<180000){
+ b.alive=false;
+ for(let x=0;x<counts[0];x++)for(let y=0;y<counts[1];y++)for(let z=0;z<counts[2];z++){
+ let idx=[x,y,z],s=b.s.map((v,i)=>v/counts[i]);
+ let pos=b.p.map((v,i)=>v+((idx[i]+.5)/counts[i]-.5)*b.s[i]);
+ let child={...b,p:pos,s,alive:true};blocks.push(child);if(!collisionDirty)indexBlock(child);fracture(child);
+ }
+ }else{b.alive=false;removed.push(b);groups.add(b.group);}
+ }
+ for(let b of nearbyBlocks(p[0],p[2],r+9))if(b.alive&&!b.staticProp)fracture(b);
+ // Unsupported sections in a column fall after the supporting section is removed.
+ const key=(b,l=b.level)=>b.group+'/'+b.col+'/'+l;
+ if(groups.size){
+ let alive=blocks.filter(b=>b.alive&&groups.has(b.group)),occupied=new Set(alive.map(b=>key(b)));
+ let missing=new Set(removed.filter(b=>!occupied.has(key(b))).map(b=>key(b)));
+ alive.sort((a,b)=>a.level-b.level);
+ for(let b of alive)if(b.level>0&&missing.has(key(b,b.level-1))){
+ b.alive=false;b.falling=true;removed.push(b);missing.add(key(b));
+ }
+ }
+ let tops=new Map();
+ for(let b of blocks)if(groups.has(b.group)){
+ let t=tops.get(b.group);
+ if(!t||b.level>t.level)tops.set(b.group,{level:b.level,alive:b.alive});
+ else if(b.level===t.level&&b.alive)t.alive=true;
+ }
+ for(let [group,t] of tops)if(!t.alive&&!roofGone.has(group)){roofGone.add(group);fixedDirty=true;}
+ let stride=Math.max(1,Math.ceil(removed.length/350));
+ for(let i=0;i<removed.length;i+=stride)debris(removed[i],p,energy);
+ score+=removed.length;updateScore();if(removed.length){dirty=true;shadowDirty=true;atlasTerrain=null;}
+ for(let chunk of particles)if(chunk.sleep){
+ let delta=sub(chunk.p,p),d=Math.hypot(...delta);
+ if(d<r*1.6){chunk.sleep=false;chunk.velocity=add(mul(norm(add(delta,[0,1,0])),Math.max(1,(r*1.6-d)*energy*.55)),[0,1.1,0]);chunk.spin=range(1,5);}
+ }
+ if(run&&!run.complete)run.charge=Math.min(99,run.charge+Math.min(40,removed.length));
+ let count=Math.min(30,Math.ceil(r*3));
+ for(let i=0;i<count;i++){
+ let d=norm([range(-1,1),range(.1,1.4),range(-1,1)]),v=mul(d,range(2,8)*energy);
+ if(i%3===0)makeParticle(p,[.16,.16,.16],'#ffb665',9,v,range(.3,1.1),'ball');
+ else if(i%3===1)makeParticle(p,[.6,.6,.6],'#777877',4,mul(v,.35),range(1.1,2.8),'ball');
+ }
+ bursts.push({p:[...p],r,age:0,life:.55});
+ if(bursts.length>12)bursts.shift();
+ shake=Math.min(.24,shake+r*.008);
+}
+function fire(){
+ let t=toolsList[active],hit=targetRay();
+ if(t.mode==='beam'){
+ explode(hit.p,t.r,.48);
+ shots.push({p:add(viewEye,add(mul(direction,1.1),[.18,-.22,0])),end:hit.p,age:0,life:.095,beam:true});
+ }else if(t.mode==='wave'){explode(hit.p,t.r,1.4);}
+ else{
+ let start=t.mode==='sky'?add(hit.p,[0,50,0]):add(viewEye,add(mul(direction,1.3),[0,-.2,0]));
+ let distance=Math.hypot(...sub(hit.p,start));
+ shots.push({p:start,start,end:hit.p,age:0,life:clamp(distance/(t.mode==='sky'?60:42),.18,2.5),r:t.r,energy:active===2?1.4:1,beam:false});
+ }
+ let d=$('device');d.classList.remove('recoil');void d.offsetWidth;d.classList.add('recoil');
+}
+function updateEffects(dt){
+ for(let p of people)if(p.down>0){p.down=Math.max(0,p.down-dt);if(!p.down)p.hp=100;}
+ for(let s of shots){
+ s.age+=dt;
+ if(!s.beam){let a=clamp(s.age/s.life,0,1);s.p=add(mul(s.start,1-a),mul(s.end,a));
+ if(s.age>=s.life)explode(s.end,s.r,s.energy);}
+ }
+ shots=shots.filter(s=>s.age<s.life);
+ let rubble=new Map();
+ for(let p of particles)if(p.k===7){
+ let k=cellKey(Math.floor(p.p[0]/cellSize),Math.floor(p.p[2]/cellSize));
+ if(!rubble.has(k))rubble.set(k,[]);rubble.get(k).push(p);
+ }
+ for(let p of particles){
+ p.life-=dt;
+ if(p.k===7&&!p.sleep){
+ let rot=model([0,0,0],p.s,p.y,p.x,p.z);
+ let half=[0,1,2].map(i=>Math.max(.025,(Math.abs(rot[i])+Math.abs(rot[4+i])+Math.abs(rot[8+i]))*.5));
+ let steps=Math.max(1,Math.ceil(dt*75)),step=dt/steps;
+ for(let n=0;n<steps;n++){
+ p.velocity[1]-=9.8*step;
+ let nearby=nearbyBlocks(p.p[0],p.p[2],Math.max(...half)+Math.hypot(...p.velocity)*step);
+ let rx=Math.floor(p.p[0]/cellSize),rz=Math.floor(p.p[2]/cellSize),others=[];
+ for(let x=rx-1;x<=rx+1;x++)for(let z=rz-1;z<=rz+1;z++)others.push(...(rubble.get(cellKey(x,z))||[]));
+ let grounded=false;
+ for(let axis of [0,2,1]){
+ let v=p.velocity[axis];p.p[axis]+=v*step;let hit=false;
+ let sx=Math.abs(((p.p[0]+24)%48+48)%48-24),sz=Math.abs(((p.p[2]+24)%48+48)%48-24);
+ let floor=sx>6&&sz>6?.31:0;
+ if(axis===1&&p.p[1]<floor+half[1]){p.p[1]=floor+half[1];hit=true;grounded=true;}
+ if(Math.abs(v)<.00001&&!hit)continue;
+ for(let b of [...nearby,...others]){
+ if(b===p)continue;
+ let bh=b.s.map(t=>t*.5);
+ if(p.p.every((t,i)=>Math.abs(t-b.p[i])<half[i]+bh[i])){
+ if(b.k===7&&b.sleep&&Math.abs(v)>.8){b.sleep=false;b.velocity[axis]+=v*.25;}
+ p.p[axis]=b.p[axis]+(v>0?-1:1)*(half[axis]+bh[axis]+.002);
+ hit=true;if(axis===1&&v<0)grounded=true;
+ }
+ }
+ if(hit)p.velocity[axis]*=axis===1?-.17:-.28;
+ }
+ if(grounded){
+ p.velocity[0]*=Math.exp(-5*step);p.velocity[2]*=Math.exp(-5*step);p.spin*=Math.exp(-7*step);
+ if(Math.hypot(...p.velocity)<.32){p.sleep=true;p.velocity=[0,0,0];break;}
+ }
+ }
+ p.x+=p.spin*dt;p.y+=p.spin*.37*dt;p.z+=p.spin*.55*dt;
+ }else if(p.k!==7){
+ if(p.k===4){p.velocity[1]+=.55*dt;p.velocity=mul(p.velocity,Math.exp(-dt*.8));}
+ else p.velocity[1]-=9.8*dt;
+ p.p=add(p.p,mul(p.velocity,dt));
+ if(p.p[1]<.05){p.p[1]=.05;p.velocity[1]=Math.abs(p.velocity[1])*.15;}
+ p.x+=p.spin*dt;p.z+=p.spin*.55*dt;
+ }
+ if(p.k===4||p.k===9){let f=clamp(p.life/p.max,0,1);p.scale=p.k===4?(.4+1.8*(1-f))*Math.min(1,f*3):f;}
+ }
+ particles=particles.filter(p=>p.life>0);
+ for(let b of bursts)b.age+=dt;bursts=bursts.filter(b=>b.age<b.life);
+}
+function updatePlayer(dt){
+ let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);
+ let r=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
+ let mag=Math.hypot(f,r)||1;f/=mag;r/=mag;
+ if(shiftHeld&&(f||r))shiftUsed=true;
+ let speed=tank?12:fly?14:shiftHeld?8:4.5;
+ let wishX=(Math.sin(yaw)*f+Math.cos(yaw)*r)*speed;
+ let wishZ=(-Math.cos(yaw)*f+Math.sin(yaw)*r)*speed;
+ let response=1-Math.exp(-dt*(tank?4:fly?7:grounded?(f||r?12:16):3));
+ moveVel[0]+=(wishX-moveVel[0])*response;moveVel[1]+=(wishZ-moveVel[1])*response;
+ let dx=moveVel[0]*dt,dz=moveVel[1]*dt;
+ let travel=Math.hypot(...moveVel);
+ if(grounded&&!fly&&!tank)stridePhase+=travel*dt*2.5;
+ let bobTarget=grounded&&!fly&&!tank?Math.sin(stridePhase*2)*Math.min(.035,travel*.006):0;
+ headBob+=(bobTarget-headBob)*(1-Math.exp(-dt*14));
+ if(fly){
+ player[0]+=dx;player[2]+=dz;
+ player[1]+=((keys.Space?1:0)-(keys.KeyC?1:0))*speed*dt;
+ player[1]=clamp(player[1],1.85,85);
+ }else{
+ let radius=tank?1.25:.35,eyeHeight=tank?1.8:1.55;
+ function collides(x,z){
+ for(let b of nearbyBlocks(x,z,radius))if(Math.abs(x-b.p[0])<b.s[0]/2+radius&&Math.abs(z-b.p[2])<b.s[2]/2+radius&&player[1]-eyeHeight<b.p[1]+b.s[1]/2-.08&&player[1]+.24>b.p[1]-b.s[1]/2)return true;
+ return false;
+ }
+ if(!collides(player[0]+dx,player[2]))player[0]+=dx;else moveVel[0]=0;
+ if(!collides(player[0],player[2]+dz))player[2]+=dz;else moveVel[1]=0;
+ let streetX=Math.abs(((player[0]+24)%48+48)%48-24),streetZ=Math.abs(((player[2]+24)%48+48)%48-24);
+ let floor=streetX>6&&streetZ>6?.31:0;
+ for(let b of nearbyBlocks(player[0],player[2],0))if(Math.abs(player[0]-b.p[0])<b.s[0]/2&&Math.abs(player[2]-b.p[2])<b.s[2]/2){
+ let top=b.p[1]+b.s[1]/2;if(top<=player[1]-eyeHeight+.24)floor=Math.max(floor,top);
+ }
+ coyote=grounded?.10:Math.max(0,coyote-dt);jumpBuffer=Math.max(0,jumpBuffer-dt);
+ if(jumpBuffer>0&&coyote>0){vy=6.1;grounded=false;coyote=0;jumpBuffer=0;}
+ vy-=18*dt;player[1]+=vy*dt;
+ if(player[1]<=floor+eyeHeight){player[1]=floor+eyeHeight;vy=0;grounded=true;}else grounded=false;
+ }
+ player[0]=clamp(player[0],zones[zone].theme==='harbor'?-223:-239,239);player[2]=clamp(player[2],-239,239);
+}
+function ringMesh(){
+ let v=[],ix=[],n=32;
+ for(let i=0;i<=n;i++){
+ let a=i/n*Math.PI*2,x=Math.cos(a),z=Math.sin(a);
+ for(let r of [.44,.5])v.push(x*r,0,z*r,0,1,0,i/n,r);
+ if(i<n){let k=i*2;ix.push(k,k+1,k+2,k+2,k+1,k+3);}
+ }return mesh(v,ix);
+}
+meshes.ring=ringMesh();
+function vehicle(list){
+ let p=[player[0],player[1]-1.8,player[2]],a=-yaw;
+ // Local forward is -Z. The chassis follows the viewing direction.
+ function part(local,s,c,k=7,shape='box',rx=0,rz=0){
+ let co=Math.cos(a),si=Math.sin(a);
+ let w=[p[0]+co*local[0]+si*local[2],p[1]+local[1],p[2]-si*local[0]+co*local[2]];
+ obj(list,w,s,c,k,a,rx,rz,0,0,shape);
+ }
+ for(let side of [-1,1]){
+ part([side*1.05,.55,0],[.62,.9,3.5],'#263540');
+ for(let z=-1.35;z<=1.4;z+=.54)part([side*1.38,.53,z],[.70,.13,.70],'#728795',7,'round',0,Math.PI/2);
+ for(let z=-1.5;z<=1.5;z+=.38)part([side*1.05,1.03,z],[.64,.10,.20],'#465966');
+ }
+ part([0,.85,0],[1.65,.65,3.25],'#506875');
+ part([0,1.24,.2],[1.5,.28,2.5],'#718794');
+ part([0,1.55,.12],[1.25,.65,1.35],'#465f70');
+ part([0,1.67,-1.2],[.36,.35,1.8],'#344b5b');
+ part([0,1.67,-2.12],[.44,.43,.16],'#6cdbff',9);
+ part([0,1.91,.1],[.7,.08,.7],'#8b9ba4');
+ for(let side of [-1,1])part([side*.56,1.23,-1.61],[.30,.17,.06],'#8ce8ff',9);
+}
+let fixedDirty=true,blockDirty=true;
+function pack(list){
+ let by={};for(let o of list)(by[o.shape]||(by[o.shape]=[])).push(o);
+ let result={};
+ for(let [shape,items] of Object.entries(by)){
+ let data=new Float32Array(items.length*24),i=0;
+ for(let o of items){
+ let sc=o.scale??1,sz=mul(o.s,sc);
+ data.set(model(o.p,sz,o.y||0,o.x||0,o.z||0),i);let c=color(o.c);
+ data.set([c[0],c[1],c[2],1,o.k||0,o.variation||0,0,o.sign||0],i+16);i+=24;
+ }
+ result[shape]={data,count:items.length};
+ }return result;
+}
+function upload(list,field,usage){
+ let batches=pack(list);
+ for(let [name,m] of Object.entries(meshes)){
+ if(!m[field])m[field]=gl.createBuffer();
+ let b=batches[name];m[field+'Count']=b?b.count:0;
+ if(b){gl.bindBuffer(gl.ARRAY_BUFFER,m[field]);gl.bufferData(gl.ARRAY_BUFFER,b.data,usage);}
+ }
+}
+function drawBatch(field){
+ for(let m of Object.values(meshes)){
+ let count=m[field+'Count'];if(!count)continue;
+ gl.bindVertexArray(m.vao);gl.bindBuffer(gl.ARRAY_BUFFER,m[field]);
+ for(let l=2;l<=7;l++)gl.vertexAttribPointer(l,4,gl.FLOAT,false,96,(l-2)*16);
+ gl.drawElementsInstanced(gl.TRIANGLES,m.count,gl.UNSIGNED_SHORT,0,count);
+ }
+}
+function streetLife(q){
+ for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){
+ let x=i*48+6.6,z=j*48+6.6;
+ if(Math.hypot(x-viewEye[0],z-viewEye[2])>65)continue;
+ let phase=Math.floor((crowdTime+(i+j+8)*1.7)/12)%2;
+ obj(q,[x-2.32+(phase?2:0)*.47,4.95,z+.27],[.25,.25,.08],phase?'#ff6550':'#62eab5',9,0,0,0,0,0,'ball');
+ }
+ let paints=['#e0dfd6','#718698','#536375','#aeb7bc','#48535f','#ae7770'];
+ for(let i=0;i<54;i++){
+ let axis=i%2,lane=(Math.floor(i/2)%9-4)*48,reverse=(Math.floor(i/18)%2)===1;
+ let t=((i*53.27+crowdTime*(5+(i%4)*.6))%480)-240;
+ if(reverse)t=-t;
+ let x=axis?t:lane+(reverse?2.05:-2.05),z=axis?lane+(reverse?2.05:-2.05):t;
+ if(zones[zone].theme==='harbor'&&x<-100)continue;
+ if(Math.hypot(x-viewEye[0],z-viewEye[2])>82)continue;
+ let a=axis?(reverse?Math.PI/2:-Math.PI/2):(reverse?Math.PI:0),co=Math.cos(a),si=Math.sin(a),paint=paints[i%paints.length];
+ function part(p,s,c,k=7,shape='box',rx=0,rz=0){
+ obj(q,[x+co*p[0]+si*p[2],p[1],z-si*p[0]+co*p[2]],s,c,k,a,rx,rz,0,0,shape);
+ }
+ part([0,.58,0],[1.68,.55,3.7],paint);
+ part([0,.95,.15],[1.48,.54,1.95],'#486271',2);
+ part([0,1.23,.15],[1.40,.13,1.65],paint);
+ part([0,.80,-1.35],[1.58,.12,.85],paint);
+ for(let side of [-1,1]){
+ for(let end of [-1,1])part([side*.80,.32,end*1.10],[.56,.17,.56],'#27343b',7,'round',0,Math.PI/2);
+ part([side*.53,.66,-1.86],[.43,.17,.07],'#fff0c6',9);
+ part([side*.53,.67,1.86],[.40,.16,.07],'#da5140',9);
+ }
+ }
+}
+function transient(){
+ let q=[];
+ streetLife(q);
+ if(waypoint){
+ let [x,z]=waypoint;
+ obj(q,[x,.075,z],[3.2,.04,3.2],'#fa89cf',9,0,0,0,0,0,'ring');
+ obj(q,[x,3.0+Math.sin(elapsed*2)*.25,z],[.48,.48,.48],'#fa89cf',9,0,0,0,0,0,'ball');
+ }
+ if(run&&!run.complete){
+ run.nodes.forEach(([x,z],i)=>{
+ let c=i<run.index?'#76efb4':i===run.index?'#ffd070':'#70899c';
+ obj(q,[x,.10,z],[5,.045,5],c,9,0,0,0,0,0,'ring');
+ if(i===run.index){
+ obj(q,[x,2.5,z],[.20,.20,.20],c,9,elapsed,0,0,0,0,'ball');
+ obj(q,[x,3.0+Math.sin(elapsed*2)*.3,z],[.8,.8,.8],c,9,elapsed,0,0,0,0,'ball');
+ }
+ });
+ }
+ for(let p of particles)q.push(p);
+ for(let p of people)if(!(p.down>0))pedestrian(q,p);
+ for(let s of shots){
+ if(s.beam){
+ let d=sub(s.end,s.p),len=Math.hypot(...d);if(len<.01)continue;
+ let n=norm(d),a=Math.atan2(n[0],n[2]),b=Math.acos(clamp(n[1],-1,1));
+ obj(q,mul(add(s.p,s.end),.5),[.035,len,.035],'#ffe0a1',9,a,b,0,0,0,'round');
+ }else{
+ obj(q,s.p,[.36,.36,.36],'#ffbb64',9,0,0,0,0,0,'ball');
+ let d=norm(sub(s.end,s.start)),a=Math.atan2(d[0],d[2]),b=Math.acos(clamp(d[1],-1,1));
+ obj(q,sub(s.p,mul(d,.7)),[.20,1.5,.20],'#ffd68a',9,a,b,0,0,0,'round');
+ for(let i=1;i<=4;i++)obj(q,sub(s.p,mul(d,i*.65)),[.22+i*.10,.22+i*.10,.22+i*.10],'#8c8781',4,0,0,0,0,0,'ball');
+ }
+ }
+ for(let b of bursts){
+ let t=b.age/b.life,sz=b.r*(.18+.82*t);
+ obj(q,add(b.p,[0,.06,0]),[sz*2,.05,sz*2],'#ffc778',9,0,0,0,0,0,'ring');
+ let s=b.r*(1-t)*.7;
+ if(s>.02)obj(q,b.p,[s,s,s],'#ff9d46',9,0,0,0,0,0,'ball');
+ }
+ if(tank)vehicle(q);
+ return q;
+}
+const sun=()=>norm(zones[zone].sun);
+let lightVP=new Float32Array(16),shadowCenter=[Infinity,0,Infinity],visibleKey='';
+function inRenderArea(o,cx,cz){
+ let dx=Math.max(0,Math.abs(o.p[0]-cx)-o.s[0]/2);
+ let dz=Math.max(0,Math.abs(o.p[2]-cz)-o.s[2]/2);
+ return dx*dx+dz*dz<235*235;
+}
+function resize(){
+ let dpr=Math.min(window.devicePixelRatio||1,1.5)*quality;
+ let w=Math.max(1,Math.floor(innerWidth*dpr)),h=Math.max(1,Math.floor(innerHeight*dpr));
+ if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+ resizeTargets(w,h);
+}
+window.addEventListener('resize',resize);
+function render(time){
+ let dt=lastTime?Math.min(.05,(time-lastTime)/1000):.016;lastTime=time;elapsed+=dt;frames++;
+ let simDt=slowMotion&&!(run&&!run.complete)?dt*.25:dt;
+ if(!paused&&!mapOpen){crowdTime+=simDt;if(playing)updatePeople(simDt);}
+ if(playing&&!paused&&!mapOpen){
+ updatePlayer(simDt);updateEffects(simDt);fireWait-=simDt;
+ if(firing&&fireWait<=0){fire();fireWait=toolsList[active].rate;}
+ if(run&&!run.complete){run.time=Math.max(0,run.time-dt);if(run.time===0)endRun(false);else if(frames%6===0)updateMission();}
+ }
+ if(noticeTime>0){noticeTime-=dt;if(noticeTime<=0)$('notice').style.opacity=0;}
+ shake*=Math.exp(-dt*8);
+ let cp,dir;
+ if(!playing){cp=[0,7.5,66];dir=norm(sub([20,8,23],cp));}
+ else{
+ dir=[Math.sin(yaw)*Math.cos(pitch),Math.sin(pitch),-Math.cos(yaw)*Math.cos(pitch)];
+ cp=tank?add(sub(player,mul(dir,6.3)),[0,2.6,0]):add(player,[0,headBob,0]);
+ if(shake>.002){cp[1]+=Math.sin(time*.085)*shake*.3;dir=norm(add(dir,[Math.sin(time*.072)*shake*.10,Math.cos(time*.081)*shake*.15,0]));}
+ }
+ viewEye=cp;direction=dir;
+ let right=norm(cross(dir,[0,1,0])),up=norm(cross(right,dir));
+ let asp=canvas.width/canvas.height, fov=70*Math.PI/180;
+ let vp=mm(persp(fov,asp,.08,520),view(cp,add(cp,dir)));
+ let z=zones[zone],sunDir=sun();
+ let night=timePreset===2?1:0,evening=timePreset===1?.85:timePreset===2?1:.18;
+ let fog=timePreset===2?[.09,.13,.22]:timePreset===1?[.54,.44,.50]:z.theme==='metro'?[.60,.70,.78]:z.fog;
+ let cx=Math.round(cp[0]/48)*48,cz=Math.round(cp[2]/48)*48,key=cx+','+cz;
+ if(key!==visibleKey){visibleKey=key;fixedDirty=true;blockDirty=true;}
+ if(fixedDirty){upload(fixed.filter(o=>!roofGone.has(o.owner)&&inRenderArea(o,cx,cz)),'fixedBuf',gl.STATIC_DRAW);fixedDirty=false;blockDirty=true;}
+ if(blockDirty||dirty){upload(blocks.filter(b=>b.alive&&inRenderArea(b,cx,cz)),'blockBuf',gl.STATIC_DRAW);blockDirty=false;dirty=false;shadowDirty=true;}
+ let moving=transient();upload(moving,'dynamicBuf',gl.DYNAMIC_DRAW);
+ let center=[Math.round((cp[0]+dir[0]*22)/8)*8,0,Math.round((cp[2]+dir[2]*22)/8)*8];
+ if(Math.hypot(center[0]-shadowCenter[0],center[2]-shadowCenter[2])>1)shadowDirty=true;
+ if(shadowDirty||(moving.length&&frames%12===0)){
+ shadowCenter=center;
+ let eye=add(center,mul(sunDir,155));
+ lightVP=mm(ortho(-85,85,-85,85,1,330),view(eye,center));
+ gl.bindFramebuffer(gl.FRAMEBUFFER,shadowFbo);gl.viewport(0,0,2048,2048);
+ gl.enable(gl.DEPTH_TEST);gl.depthMask(true);gl.clear(gl.DEPTH_BUFFER_BIT);
+ gl.useProgram(depth);mat(depth,'VP',lightVP);gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(1.4,2);
+ drawBatch('fixedBuf');drawBatch('blockBuf');drawBatch('dynamicBuf');
+ gl.disable(gl.POLYGON_OFFSET_FILL);gl.bindFramebuffer(gl.FRAMEBUFFER,null);shadowDirty=false;
+ }
+ gl.bindFramebuffer(gl.FRAMEBUFFER,sceneFbo);gl.viewport(0,0,canvas.width,canvas.height);
+ gl.disable(gl.DEPTH_TEST);gl.clearColor(...fog,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ gl.useProgram(sky);uni3(sky,'Dir',dir);uni3(sky,'Right',right);uni3(sky,'Up',up);uni3(sky,'Sun',sunDir);uni3(sky,'Fog',fog);
+ uni1(sky,'Aspect',asp);uni1(sky,'Spread',Math.tan(fov/2));uni1(sky,'Time',elapsed);uni1(sky,'Evening',evening);uni1(sky,'Night',night);
+ gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3);
+ gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+ gl.useProgram(scene);mat(scene,'VP',vp);mat(scene,'Light',lightVP);
+ uni3(scene,'Eye',cp);uni3(scene,'Sun',sunDir);uni3(scene,'Fog',fog);uni1(scene,'Evening',evening);uni1(scene,'Night',night);
+ uni1(scene,'Clock',elapsed);
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,shadowTex);gl.uniform1i(loc(scene,'Shadow'),0);
+ gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,atlasTex);gl.uniform1i(loc(scene,'Atlas'),1);
+ let lights=new Float32Array(16);
+ for(let i=0;i<Math.min(4,bursts.length);i++){
+ let b=bursts[bursts.length-1-i];lights.set([...b.p,Math.max(0,1-b.age/b.life)*b.r*.22],i*4);
+ }
+ gl.uniform4fv(loc(scene,'Lights[0]'),lights);
+ drawBatch('fixedBuf');drawBatch('blockBuf');drawBatch('dynamicBuf');
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disable(gl.DEPTH_TEST);gl.useProgram(post);
+ gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,sceneColor);gl.uniform1i(loc(post,'ColorTex'),0);
+ gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,sceneDepth);gl.uniform1i(loc(post,'DepthTex'),1);
+ gl.uniform2f(loc(post,'Pixel'),1/canvas.width,1/canvas.height);uni1(post,'HDR',hdr?1:0);
+ gl.bindVertexArray(null);gl.drawArrays(gl.TRIANGLES,0,3);
+ if(playing&&frames%6===0)drawMap();
+ if(playing&&frames%6===0)$('talkHint').hidden=!nearbyPerson();
+ if(playing&&frames%6===0){
+ let deg=((yaw*180/Math.PI)%360+360)%360,card=['N','NE','E','SE','S','SW','W','NW'][Math.round(deg/45)%8];
+ $('bearing').textContent=card+' · '+Math.round(deg)+'°';$('ticks').textContent='·  ·  '+card+'  ·  ·';
+ }
+ requestAnimationFrame(render);
+}
+function drawMap(){
+ let c=$('mini'),g=c.getContext('2d'),w=c.width,h=c.height;
+ g.fillStyle='#344a59';g.fillRect(0,0,w,h);
+ g.save();g.translate(w/2,h/2);g.rotate(-yaw);g.scale(2.05,2.05);g.translate(-player[0],-player[2]);
+ let ix=Math.floor(player[0]/48),iz=Math.floor(player[2]/48);
+ for(let i=ix-2;i<=ix+2;i++)for(let j=iz-2;j<=iz+2;j++){
+ if(i< -5||i>=5||j< -5||j>=5)continue;
+ g.fillStyle=zones[zone].theme==='harbor'&&i===-5?'#286a81':isParkBlock(i,j)?'#467b58':'#65747d';
+ g.fillRect((i+.5)*48-18,(j+.5)*48-18,36,36);
+ }
+ g.fillStyle='#a7aaac';
+ for(let b of nearbyBlocks(player[0],player[2],55))if(b.alive&&b.level===0)g.fillRect(b.p[0]-b.s[0]/2,b.p[2]-b.s[2]/2,b.s[0],b.s[2]);
+ function mark(x,z,col){g.fillStyle=col;g.beginPath();g.arc(x,z,2.3,0,Math.PI*2);g.fill();}
+ if(run&&!run.complete)run.nodes.forEach(([x,z],i)=>mark(x,z,i===run.index?'#ffd36d':'#80b98a'));
+ if(waypoint)mark(...waypoint,'#fa89cf');
+ g.restore();g.fillStyle='#8be6ff';g.beginPath();g.moveTo(w/2,h/2-12);g.lineTo(w/2-8,h/2+7);g.lineTo(w/2,h/2+3);g.lineTo(w/2+8,h/2+7);g.closePath();g.fill();
+}
+setupTools();cityButtons('startCities','start');generate(0);resize();requestAnimationFrame(render);
+})();
+
+</script>
+</body></html>
